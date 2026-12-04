@@ -1,0 +1,310 @@
+[
+  {
+    "id": "prob_2025_dic",
+    "title": "Diciembre 2025 (P1) - Cilindro con Oxígeno, Muelle, Topes y Fricción",
+    "tipo": "cerrado",
+    "temas": [
+      2,
+      3
+    ],
+    "image": "assets/images/exam_2025_dic_p1_p0.png",
+    "enunciado": "Un cilindro rígido de altura $H$, y adiabático excepto en su base inferior, de área $0.03\\text{ m}^2$, tiene confinados $30\\text{ g}$ de oxígeno que ocupan $17.2\\text{ L}$ mediante un émbolo, de capacidad térmica específica $500\\text{ J kg}^{-1}\\text{ K}^{-1}$ y densidad $7850\\text{ kg/m}^3$. El émbolo, de masa $2.3\\text{ kg}$, es adiabático en sus caras superior e inferior. El émbolo se encuentra unido por medio de un muelle a un punto exterior, situado a una distancia $H$ de la base inferior del cilindro. El muelle es adiabático, de masa despreciable, constante elástica $7\\text{ kN m}^{-1}$, y longitud natural $27\\text{ cm}$. Existen dos topes rígidos y adiabáticos que evitan que el émbolo choque con el anclaje del muelle. En el estado inicial, el émbolo no está en contacto con los topes. Partiendo de este estado inicial de equilibrio, su base inferior se pone en contacto con una fuente térmica hasta que el oxígeno alcanza el equilibrio térmico ($T_2 = 500\\text{ K}, V_2 = 19.5\\text{ L}$). El trabajo mecánico disipado por fricción en el movimiento del émbolo representa el $5\\%$ del trabajo que el gas comunica al émbolo, y en reposo la fuerza de fricción se considera despreciable. Condiciones del ambiente: $300\\text{ K}$ y $100\\text{ kPa}$.",
+    "conceptosClave": [
+      "Balance estático de fuerzas con muelle comprimido y topes rígidos",
+      "Gas ideal diatómico $O_2$ ($M = 32\\text{ kg/kmol}$, $c_v = 2.5 R$)",
+      "Disipación mecánica externa $W_{fricc} = 0.05\\, W_{gas\\to e}$",
+      "Producción de entropía $\\sigma = \\Delta S_{gas} + \\Delta S_e - Q_{fuente}/T_{fuente}$"
+    ],
+    "guidedQuestions": [
+      {
+        "question": "1. Calcular la presión del gas en el estado inicial.",
+        "answer": "135.96 kPa (~136.0 kPa)",
+        "explanation": "Aplicando $p_1 = m R_{O2} T_1 / V_1$ con $R_{O2} = 8314.46/32 = 259.83\\text{ J/(kg}\\cdot\\text{K)}$, $m = 0.030\\text{ kg}$, $T_1 = 300\\text{ K}$ y $V_1 = 0.0172\\text{ m}^3$: $p_1 = 135963\\text{ Pa} = 135.96\\text{ kPa}$."
+      },
+      {
+        "question": "2. Obtener en el estado de equilibrio inicial la elongación del muelle (aclarando si está comprimido o expandido) y la altura $H$ del cilindro.",
+        "answer": "Δx₁ = 15.09 cm (comprimido) | H = 70.22 cm",
+        "explanation": "$F_{muelle} = (p_1 - p_{amb})A - m_e g = 1056.3\\text{ N} \\implies \\Delta x_1 = 15.09\\text{ cm}$ (comprimido). Con $h_{gas,1} = V_1/A = 57.33\\text{ cm}$ y $e = m_e/(\\rho_e A) = 0.98\\text{ cm}$, resulta $H = 57.33 + 0.98 + (27 - 15.09) = 70.22\\text{ cm}$."
+      },
+      {
+        "question": "3. Sabiendo que en el estado final de equilibrio la temperatura del gas es $500\\text{ K}$ y ocupa $19.5\\text{ L}$, obtener la fuerza total que los topes realizan sobre el émbolo.",
+        "answer": "1380.7 N",
+        "explanation": "En el estado final $p_2 = 0.030\\cdot 259.83\\cdot 500 / 0.0195 = 199.87\\text{ kPa}$. El desplazamiento hasta los topes es $\\Delta h = (0.0195 - 0.0172)/0.03 = 7.67\\text{ cm}$, siendo la compresión total $\\Delta x_2 = 15.09 + 7.67 = 22.75\\text{ cm}$. Del equilibrio: $F_{topes} = (p_2 - p_{amb})A - m_e g - k\\Delta x_2 = 1380.7\\text{ N}$."
+      },
+      {
+        "question": "4-5. Calcular el trabajo que el gas comunica al émbolo, el calor comunicado al gas por la fuente térmica y el incremento de temperatura del émbolo.",
+        "answer": "W_g→e = 350.8 J | Q_fuente = 4248.2 J | ΔT_e = 0.0153 K",
+        "explanation": "Con $0.95 W_{g\\to e} = (p_{amb} A + m_e g)\\Delta h + \\frac{1}{2}k(\\Delta x_2^2 - \\Delta x_1^2) = 333.27\\text{ J}$, resulta $W_{g\\to e} = 350.8\\text{ J}$ y $W_{fricc} = 17.54\\text{ J}$. Por 1º Principio al gas: $Q = \\Delta U_{gas} + W_{g\\to e} = 3897.4 + 350.8 = 4248.2\\text{ J}$, y $\\Delta T_e = 17.54 / (2.3 \\cdot 500) = 0.0153\\text{ K}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_2024_enero",
+    "title": "Enero 2024 (P1) - Gas Real p(v+a/T)=RT, Émbolo con Fricción y Muelle",
+    "tipo": "cerrado",
+    "temas": [
+      2,
+      3,
+      5
+    ],
+    "image": "assets/images/exam_2024_enero_p1_p0.png",
+    "enunciado": "Un cilindro rígido, de $30\\text{ cm}$ de diámetro y aislado térmicamente, se dispone horizontalmente con una parte abierta al ambiente (de temperatura $300\\text{ K}$ y presión $100\\text{ kPa}$). Confinado por un émbolo, hay un gas con ecuación térmica de estado $p(v + a/T) = RT$, donde $a = 1.08\\text{ m}^3\\text{ K kg}^{-1}$, masa molar $120\\text{ kg kmol}^{-1}$, y capacidad calorífica $c_p(T, 100\\text{ kPa}) = 500(1 + T/1000)\\text{ J kg}^{-1}\\text{ K}^{-1}$. El émbolo, de acero y $5\\text{ cm}$ de espesor, tiene las superficies en contacto con el ambiente y con el gas adiabáticas, y cuando desliza respecto del cilindro lo hace con fricción. Para evitar que el émbolo tope con la base, se dispone un muelle ideal de constante elástica $100\\text{ kN/m}$. En las condiciones iniciales de equilibrio todo el conjunto está a temperatura ambiente, el gas ocupa $10\\text{ L}$, una fuerza exterior de $25000\\text{ N}$ actúa sobre el émbolo y la distancia entre la cara del émbolo en contacto con el gas y el extremo libre del muelle es de $4\\text{ cm}$. Se aumenta la fuerza exterior hasta alcanzarse una presión final de $1\\text{ MPa}$ con una irreversibilidad total de $1000\\text{ J}$.",
+    "conceptosClave": [
+      "Ecuación térmica no ideal $p(v + a/T) = RT$",
+      "Cálculo exacto de $\\Delta u$ y $\\Delta s$ mediante $c_p(T, p_0)$ y derivadas cruzadas",
+      "Irreversibilidad $I = T_\\infty \\sigma = 1000\\text{ J}$ concentrada en la fricción del émbolo",
+      "Balance energético conjunto gas + émbolo + muelle"
+    ],
+    "guidedQuestions": [
+      {
+        "question": "a. Calcular la masa de gas confinada en el cilindro.",
+        "answer": "236.87 g (0.2369 kg)",
+        "explanation": "Área $A = \\pi \\cdot 0.15^2 = 0.070686\\text{ m}^2$. $p_1 = 100\\text{ kPa} + 25000/A = 453.68\\text{ kPa}$. Con $R = 8314.46/120 = 69.29\\text{ J/(kg}\\cdot\\text{K)}$, $v_1 = R T_1/p_1 - a/T_1 = 0.042217\\text{ m}^3/\\text{kg} \\implies m = 0.010 / 0.042217 = 0.2369\\text{ kg}$."
+      },
+      {
+        "question": "b. Fuerza exterior que se ejerce sobre el émbolo en el estado de equilibrio final.",
+        "answer": "67.24 kN",
+        "explanation": "Al ser el gas adiabático y sin disipación interna ($\\Delta s_{gas}=0$), la temperatura final es $T_2 = 328.45\\text{ K}$ y $V_2 = 4.612\\text{ L}$. El émbolo avanza $7.62\\text{ cm}$ (comprime el muelle $3.62\\text{ cm}$ tras recorrer los $4\\text{ cm}$ libres), resultando $F_{ext,2} = (p_2 - p_{amb})A + k\\Delta x_{muelle} = 67.24\\text{ kN}$."
+      },
+      {
+        "question": "c-d. Incremento de temperatura del émbolo (con $I=1000\\text{ J}$) y trabajo ejercido por la fuerza exterior.",
+        "answer": "ΔT_e = 0.0721 K | W_ext = 4081.6 J",
+        "explanation": "Con $m_e = 7850 \\cdot A \\cdot 0.05 = 27.74\\text{ kg}$, $\\Delta T_e \\approx 1000/(27.74 \\cdot 500) = 0.0721\\text{ K}$. Del balance global: $W_{ext} = \\Delta U_{gas} + m_e c_e \\Delta T_e + \\frac{1}{2}k\\Delta x_m^2 - p_{amb}(V_1 - V_2) = 4081.6\\text{ J}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_5_octubre",
+    "title": "PEI 23-24 (5 Octubre) - Elevador Hidráulico de Avioneta con CO₂",
+    "tipo": "cerrado",
+    "temas": [
+      2,
+      3
+    ],
+    "image": "assets/images/exam_enunciado_5_octubre_p0.png",
+    "enunciado": "El dispositivo de la figura se utiliza para elevar una avioneta mediante dos émbolos de acero. El émbolo E1 tiene un diámetro de $0.4\\text{ m}$, masa de $5.5\\text{ kg}$ y todas sus caras son adiabáticas excepto las que están en contacto con el cilindro; su movimiento está restringido por un muelle de masa despreciable y constante elástica $10^4\\text{ N/m}$. El émbolo E2 tiene todas sus caras adiabáticas. El cilindro tiene todas sus paredes adiabáticas y está abierto al ambiente ($300\\text{ K}, 100\\text{ kPa}$) por su parte superior. Entre los dos émbolos hay un fluido hidráulico incompresible de masa despreciable, y entre E2 y el cilindro hay $10\\text{ g}$ de $\\text{CO}_2$ (modelo gas perfecto). Inicialmente todo el conjunto está a temperatura ambiente y E1 no toca el muelle. Se apoya sobre E1 una avioneta de $1200\\text{ kg}$ hasta alcanzar un nuevo equilibrio. Luego se aplica una fuerza $F$ sobre E2 para elevar el avión, comprimiéndose el muelle $5\\text{ cm}$ y alcanzando el gas una temperatura de $230\\text{ K}$. Durante este último proceso la fricción entre E1 y el cilindro disipa el $10\\%$ del trabajo realizado por la fuerza sobre E2.",
+    "conceptosClave": [
+      "Transmisión hidrostática incompresible $p_{L} = p_{CO2}$",
+      "Expansión/compresión isoentrópica de gas perfecto ($\\text{CO}_2, \\gamma \\approx 1.29$)",
+      "Cálculo de elevación $\\Delta y = (V_3 - V_2)/A_1$",
+      "Calentamiento por fricción en émbolo E1 ($\\Delta T = 0.05\\text{ K}$)"
+    ],
+    "guidedQuestions": [
+      {
+        "question": "1-2. Calcular el volumen inicial del CO₂ y el volumen, temperatura y desplazamiento de E1 tras apoyar la avioneta.",
+        "answer": "V₁ = 5.60 L | V₂ = 3.40 L | T₂ = 349.3 K | x₁ = 1.8 cm",
+        "explanation": "$p_1 = p_{amb} + m_{E1}g/A_1 = 100.43\\text{ kPa} \\implies V_1 = 5.60\\text{ L}$. Al apoyar la avioneta, $p_2 = 194.1\\text{ kPa}$, y por compresión adiabática $V_2 = 3.40\\text{ L}$, $T_2 = 349.3\\text{ K}$ y $x_1 = (V_1 - V_2)/A_1 = 0.018\\text{ m}$."
+      },
+      {
+        "question": "3-5. Elevación de la avioneta, incremento de temperatura del émbolo E1 y producción de entropía.",
+        "answer": "Elevación = 8.7 cm | ΔT_E1 = 0.05 K | σ_p = 0.46 J/K",
+        "explanation": "Al expandir el gas hasta $T_3 = 230\\text{ K}$ ($V_3 = 14.3\\text{ L}$), la elevación de E1 tras comprimir el muelle es $x_2 = (V_3 - V_2)/A_1 = 0.087\\text{ m}$ ($8.7\\text{ cm}$). La fricción disipa $150.9\\text{ J}$, calentando E1 en $0.05\\text{ K}$ con $\\sigma_p = 0.46\\text{ J/K}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_ext_jun_24",
+    "title": "Extraordinario Junio 2024 (P2) - Agua Bifásica con Muelle y Fuerza Exterior",
+    "tipo": "cerrado",
+    "temas": [
+      2,
+      3,
+      6
+    ],
+    "image": "assets/images/exam_extra_23_24_p1.png",
+    "enunciado": "Un cilindro rígido y aislado térmicamente, de $33\\text{ cm}$ de diámetro, se dispone verticalmente con su parte superior abierta al ambiente (presión $75\\text{ kPa}$ y temperatura $100^\\circ\\text{C}$). Confinada por un émbolo de acero de $5\\text{ mm}$ de espesor, hay $5.2\\text{ g}$ de agua. El émbolo es adiabático, desliza sin fricción y se encuentra unido a un punto fijo de la base inferior mediante un muelle adiabático y perfectamente elástico de constante elástica $75\\text{ kN/m}$ y longitud natural $20\\text{ cm}$. En el estado inicial el agua se encuentra a $0.5\\text{ bar}$. A partir de las condiciones iniciales de equilibrio, se quita el aislamiento de la base inferior del cilindro y se actúa sobre el émbolo desplazándolo $10\\text{ cm}$ hacia arriba de forma reversible mediante una fuerza exterior.",
+    "conceptosClave": [
+      "Tablas de saturación y vapor húmedo de agua (Tema 6)",
+      "Relación entre geometría $V_1 = A l_1$ y fuerza elástica del muelle",
+      "Cálculo del título $x$ y masa líquida $m_L = (1-x)m_w$",
+      "Balance térmico reversible con el ambiente a $100^\\circ\\text{C}$"
+    ],
+    "guidedQuestions": [
+      {
+        "question": "a-c. Volumen específico inicial, masa de agua líquida, temperatura, energía interna y entropía inicial.",
+        "answer": "v₁ = 2.81 m³/kg | m_L = 0.692 g (x = 0.867) | θ₁ = 81.3 °C | u₁ = 2198.6 kJ/kg | s₁ = 6.70 kJ/kgK",
+        "explanation": "Del equilibrio mecánico $p_1 = p_\\infty + m_e g/A + (k/A)(l_1 - l_0)$ con $l_1 = V_1/A$ se obtiene $l_1 = 0.171\\text{ m}$, $V_1 = 0.0146\\text{ m}^3$ y $v_1 = 2.81\\text{ m}^3/\\text{kg}$. En tablas a $0.5\\text{ bar}$: $\\theta_{sat} = 81.3^\\circ\\text{C}$, $x = 0.867 \\implies m_L = 0.692\\text{ g}$."
+      },
+      {
+        "question": "d-f. Presión final, fuerza aplicada $F_2$, calor intercambiado $Q_{12}$ y trabajo $W_{F,e}$.",
+        "answer": "p₂ = 0.3846 bar | F₂ = 8482 N | Q₁₂ = 2.17 kJ | W_F,e = 265 J",
+        "explanation": "Al subir $x = 0.1\\text{ m}$, $v_2 = 4.452\\text{ m}^3/\\text{kg}$ a $100^\\circ\\text{C}$, resultando $p_2 = 0.3846\\text{ bar}$ y $F_2 = 8482\\text{ N}$. Como es reversible con el ambiente a $100^\\circ\\text{C}$, $Q_{12} = m_w T_\\infty (s_2 - s_1) = 2.17\\text{ kJ}$ y $W_{F,e} = 265\\text{ J}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_ext_jun_26",
+    "title": "Extraordinario Junio 2026 (P1) - Propano (Redlich-Kwong) y Rueda de Paletas",
+    "tipo": "cerrado",
+    "temas": [
+      2,
+      3,
+      5
+    ],
+    "image": "assets/images/exam_extra_25_26_p1.png",
+    "enunciado": "Un recipiente cilíndrico vertical aislado térmicamente contiene $2\\text{ kg}$ de propano ($\\text{C}_3\\text{H}_8$) a temperatura $T_1 = 300\\text{ K}$ que ocupa un volumen específico $v_1 = 0.085\\text{ m}^3\\text{ kg}^{-1}$. La apertura superior está cerrada por un émbolo adiabático que se puede mover libremente y sin rozamiento. A partir del equilibrio inicial se enciende una rueda de paletas interna que realiza un trabajo sobre el gas de $W_{pal} = 50\\text{ kJ}$ y, al mismo tiempo, se quita parte del aislamiento de la cara inferior poniéndola en contacto con una fuente térmica externa a $T_{FT} = 380\\text{ K}$ hasta el nuevo equilibrio. Ecuación de Redlich-Kwong: $p = \\frac{RT}{v-b} - \\frac{a}{\\sqrt{T}\\,v(v+b)}$ con $R = 188.53\\text{ J kg}^{-1}\\text{ K}^{-1}$, $c_v(T_1, v) = 1480 + 1.357/v\\text{ J kg}^{-1}\\text{ K}^{-1}$, $a = 9401.3\\text{ m}^6\\text{ Pa K}^{1/2}\\text{ kg}^{-2}$, $b = 1.421\\times 10^{-3}\\text{ m}^3\\text{ kg}^{-1}$.",
+    "conceptosClave": [
+      "Ecuación cúbica de estado de Redlich-Kwong (Tema 5)",
+      "Cálculo de $\\Delta u$ y $\\Delta s$ por integración de dos tramos (isotermo + isócoro)",
+      "Proceso isóbaro impuesto por el equilibrio del émbolo libre",
+      "Producción de entropía $\\sigma_p = \\Delta S - Q/T_{FT}$"
+    ],
+    "guidedQuestions": [
+      {
+        "question": "a-b. Calcular la presión inicial $p_1$ y el volumen específico final $v_2$.",
+        "answer": "p₁ = 602.8 kPa | v₂ = 0.1134 m³/kg",
+        "explanation": "Evaluando Redlich-Kwong en $(300\\text{ K}, 0.085)$ da $p_1 = 602.8\\text{ kPa}$ (un $10.4\\%$ menor que el ideal). Al ser proceso isóbaro ($p_2 = p_1$) y $T_2 = 380\\text{ K}$, despejando de la ecuación de estado resulta $v_2 = 0.1134\\text{ m}^3/\\text{kg}$."
+      },
+      {
+        "question": "c-d. Trabajo realizado por el émbolo $W_{E,G}$, calor $Q$ intercambiado y producción de entropía $\\sigma_p$.",
+        "answer": "W_E,G = -34.22 kJ | Q = 227.66 kJ | σ_p = 0.2218 kJ/K",
+        "explanation": "El gas realiza $34.22\\text{ kJ}$ contra el émbolo ($W_{E,G} = -34.22\\text{ kJ}$). Integrando $\\Delta U = 243.44\\text{ kJ}$, del 1º Principio: $Q = \\Delta U - W_{pal} - W_{E,G} = 227.66\\text{ kJ}$. La producción de entropía vale $\\sigma_p = 0.8209 - 227.66/380 = 0.2218\\text{ kJ/K}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_nov_2023",
+    "title": "Noviembre 2023 (P1) - Plataforma de Metano con Turbina de Gas y Tobera",
+    "tipo": "abierto",
+    "temas": [
+      3,
+      4
+    ],
+    "image": "assets/images/exam_prob1_nov_2023_p0.png",
+    "enunciado": "En una plataforma marina de extracción de metano ($\\text{CH}_4$) se desean extraer $10\\text{ kg/s}$ de este gas mediante un compresor C2 de rendimiento adiabático $0.85$ que multiplica la presión del metano por $2.5$ (entrando a $280\\text{ K}$). Dicho compresor es accionado por una turbina de gas que consta de un compresor C1 (rendimiento adiabático $0.85$ y relación de presiones $5$), una cámara de combustión CC (pérdida de presión del $5\\%$ y temperatura de salida $1300\\text{ K}$) y una turbina T (rendimiento adiabático $0.90$) que acciona ambos compresores. C1 toma aire del exterior ($290\\text{ K}$ y $101\\text{ kPa}$). El aire de salida de T pasa por una tobera (TOB) de área de salida $0.2\\text{ m}^2$ que descarga al ambiente con una pérdida de presión estática del $2\\%$. La velocidad es despreciable en todas las corrientes excepto a la salida de la tobera.",
+    "conceptosClave": [
+      "Ciclo Brayton abierto acoplado mecánicamente a compresor de proceso ($W_T = W_{C1} + W_{C2}$)",
+      "Propiedades térmicas del metano ($\\gamma \\approx 1.305, c_p \\approx 2219\\text{ J/kgK}$)",
+      "Cálculo acoplado de tobera de descarga al ambiente",
+      "Generación de entropía total con foco a $1500\\text{ K}$"
+    ],
+    "guidedQuestions": [
+      {
+        "question": "a-b. Potencia que consume el compresor C2 y gasto másico de aire.",
+        "answer": "W_C2 = 1744.6 kW | m_aire = 8.01 kg/s",
+        "explanation": "Para $\\text{CH}_4$ a $280\\text{ K}$ y $r_p = 2.5$: $T_{b,s} = 346.1\\text{ K}$, $T_b = 357.8\\text{ K} \\implies \\dot{W}_{C2} = 10 \\cdot 2.219 \\cdot (357.8 - 280) = 1744.6\\text{ kW}$. Con pérdida estática del $2\\%$ en la tobera ($p_4 = 101/0.98 = 103.06\\text{ kPa}$), la turbina expande hasta $T_4 = 884.0\\text{ K}$, dando $\\dot{m}_{aire} = 8.01\\text{ kg/s}$."
+      },
+      {
+        "question": "c-d. Rendimiento de la tobera y entropía producida por unidad de tiempo (fuente a $1500\\text{ K}$).",
+        "answer": "η_tob = 0.977 (97.7%) | σ_dot = 5.12 kW/K",
+        "explanation": "Con $T_5 = 879.0\\text{ K}$ y $T_{5s} = 878.9\\text{ K}$ en la descarga a $0.2\\text{ m}^2$, $\\eta_{tob} = 0.977$. La generación total de entropía incluyendo la cámara de combustión respecto a $1500\\text{ K}$ es $5.12\\text{ kW/K}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_pei_24_25",
+    "title": "Noviembre 2024 (PEI 24-25) - Turbina de Gas de Dos Etapas con Recalentamiento",
+    "tipo": "abierto",
+    "temas": [
+      3,
+      4
+    ],
+    "image": "assets/images/exam_pei_24_25_p1.png",
+    "enunciado": "Una turbina de gas utiliza aire de una corriente a velocidad $w_\\infty = 125\\text{ m s}^{-1}$ en un ambiente a $100\\text{ kPa}$ y $25^\\circ\\text{C}$. El aire entra al compresor C a través de un difusor de rendimiento adiabático $0.98$ y sección de entrada $0.2\\text{ m}^2$. Tras el compresor, el aire pasa por un cambiador de calor (C.C.) donde aumenta su temperatura en $80\\text{ K}$ antes de entrar en la cámara de combustión y expandirse en una primera turbina T1 ($\\eta_{ad} = 0.95$) que mueve únicamente el compresor. A la salida de T1 entra de nuevo en la cámara de combustión y se expande en una segunda turbina T2 ($\\eta_{ad} = 0.97$) que entrega $1.5\\text{ MW}$ al eje. Tras T2 el aire cede calor en el cambiador C.C. ($T_6 = T_8 = 600\\text{ K}$) y descarga al ambiente con gasto volumétrico $8\\text{ m}^3\\text{ s}^{-1}$. Ambas turbinas tienen las mismas temperaturas de entrada y salida, y la caída de presión en C.C. y cámara de combustión es del $5\\%$.",
+    "conceptosClave": [
+      "Ciclo Brayton regenerativo con recalentamiento entre dos turbinas T1 y T2",
+      "Gasto másico calculado en la sección de descarga ($\\dot{V}_9 = 8\\text{ m}^3/\\text{s}$)",
+      "Igualdad de saltos entálpicos en T1 y T2",
+      "Rendimiento térmico de planta y producción de entropía con foco a $1000\\text{ K}$"
+    ],
+    "guidedQuestions": [
+      {
+        "question": "1-3. Gasto másico, condiciones tras el difusor ($T_2, p_2$) y temperatura a la entrada de T2.",
+        "answer": "m_dot = 5.36 kg/s | T₂ = 305.8 K, p₂ = 109.1 kPa | T₇ = 878.5 K",
+        "explanation": "A partir de $\\dot{V}_9 = 8\\text{ m}^3/\\text{s}$ a presión ambiente y temperatura calculada tras el cambiador se obtiene $\\dot{m} = 5.36\\text{ kg/s}$. Con $w_\\infty=125\\text{ m/s}$ y $\\eta_{dif}=0.98$ resulta $T_2 = 305.8\\text{ K}, p_2 = 109.1\\text{ kPa}$. De $\\dot{W}_{T2} = 1.5\\text{ MW} = \\dot{m} c_p (T_7 - 600)$ sale $T_7 = 878.5\\text{ K}$."
+      },
+      {
+        "question": "4-6. Presión a la entrada de T1, rendimiento de la planta y producción de entropía.",
+        "answer": "p₅ = 1033.4 kPa | η_planta = 56.5% | σ_dot = 8.56 kW/K",
+        "explanation": "Combinando los rendimientos de T1 ($0.95$) y T2 ($0.97$) con las caídas de presión del $5\\%$ se obtiene $p_5 = 1033.4\\text{ kPa}$, rendimiento de planta $\\eta = 1.5\\text{ MW} / 2.655\\text{ MW} = 56.5\\%$ y $\\dot{\\sigma}_p = 8.56\\text{ kW/K}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_ord_24_25",
+    "title": "Ordinario Enero 2025 (P2) - Ensayo de Turbocompresor con Cambiador Agua-Aire",
+    "tipo": "abierto",
+    "temas": [
+      3,
+      4
+    ],
+    "image": "assets/images/exam_ord_24_25_p1.png",
+    "enunciado": "Para ensayos de un turbocompresor de avión: un difusor D toma aire de una corriente ($T_\\infty = 288\\text{ K}$, $p_\\infty = 95\\text{ kPa}$, $w_\\infty = 125\\text{ m/s}$) y pasa por un compresor C ($\\eta_{ad} = 0.81$). El aire se enfría en un cambiador de calor CC (donde pierde un $10\\%$ de presión) utilizando agua líquida ($0.2\\text{ kg/s}$ a $288\\text{ K}$, incremento de temperatura $42^\\circ\\text{C}$, sin pérdida de presión en agua). A la salida de CC el gasto másico de aire es $0.4\\text{ kg/s}$, la presión estática $500\\text{ kPa}$ y el gasto volumétrico $0.1\\text{ m}^3/\\text{s}$ (velocidad despreciable en puntos 2, 3 y 4). La turbina T, que mueve el compresor, toma $0.45\\text{ kg/s}$ de aire de un depósito a $350\\text{ kPa}$ y $780\\text{ K}$ y descarga al ambiente por un tubo circular de $8.5\\text{ cm}$ de diámetro.",
+    "conceptosClave": [
+      "Magnitudes de remanso en difusor de entrada ($T_{0\\infty}, p_{0\\infty}$)",
+      "Balance térmico en intercambiador bifásico aire-agua",
+      "Acoplamiento compresor-turbina con distintos gastos másicos ($\\dot{m}_1 \\neq \\dot{m}_5$)",
+      "Cálculo de velocidad de salida y rendimiento adiabático de turbina"
+    ],
+    "guidedQuestions": [
+      {
+        "question": "a-c. ¿Cuánto valen $T_2$, $T_3$, $p_3$ y $p_2$?",
+        "answer": "T₂ = 295.7 K | T₃ = 523.3 K | p₃ = 555.6 kPa | p₂ = 102 kPa",
+        "explanation": "$T_2 = T_{0\\infty} = 288 + 125^2/(2\\cdot 1005) = 295.7\\text{ K}$. En CC: $p_3 = 500/0.9 = 555.6\\text{ kPa}$, $T_4 = p_4\\dot{V}_4/(R_g\\dot{m}_1) = 435.5\\text{ K}$, y del balance con el agua $T_3 = 523.3\\text{ K}$. Del rendimiento del compresor ($0.81$), $p_2 = 102\\text{ kPa}$."
+      },
+      {
+        "question": "d-f. ¿Cuáles son $T_{06}$, $w_6$, $\\eta_T$ y la producción de entropía $\\dot{\\sigma}_p$?",
+        "answer": "T₀₆ = 577.7 K | w₆ = 136.4 m/s | η_T = 0.863 | σ_dot = 115.0 W/K",
+        "explanation": "De $\\dot{W}_C = \\dot{W}_T$ sale $T_{06} = 577.7\\text{ K}$. Resolviendo continuidad y remanso en la sección de salida ($8.5\\text{ cm}$) se obtiene $w_6 = 136.4\\text{ m/s}$, $\\eta_T = 0.863$ y $\\dot{\\sigma}_p = 115.0\\text{ W/K}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_ord_25_26",
+    "title": "Ordinario Enero 2026 - Sistema de Acondicionamiento de Cabina Aeronáutica",
+    "tipo": "abierto",
+    "temas": [
+      3,
+      4
+    ],
+    "image": "assets/images/exam_ord_25_26_p1.png",
+    "enunciado": "Sistema de acondicionamiento de cabina para una aeronave volando a $250\\text{ m/s}$ en atmósfera en calma ($20\\text{ kPa}, 220\\text{ K}$). Funciona eléctricamente mediante un compresor C1 ($\\eta_{ad} = 0.85$, consumo $140\\text{ kW}$) que toma aire tras un difusor D ($\\Delta p_0 = 2\\%$), sale a $p_{03} = 120\\text{ kPa}$ y se enfría en CC1 hasta $T_{04} = 310\\text{ K}$. Pasa luego al compresor C2 (incremento $p_0$ de $1.5$), se enfría en CC2 y se expande en turbina T ($\\eta_{ad} = 0.92$) hasta $p_{07} = 90\\text{ kPa}$ para presurizar cabina. Una corriente secundaria de refrigeración entra por difusor Dr ($\\Delta p_0 = 2\\%$), atraviesa CC2 y CC1 (en CC1 sube $45^\\circ\\text{C}$) y descarga por una tobera Tob ($\\eta_{ad} = 0.95$) a temperatura estática de $285\\text{ K}$. Ambas corrientes sufren caída del $5\\%$ de presión de remanso en cada cambiador.",
+    "conceptosClave": [
+      "Ciclo bootstrap aeronáutico (aire sangrado / eléctrico + turbina de refrigeración)",
+      "Cálculo de presiones y temperaturas de remanso a través de 7 estaciones",
+      "Intercambiadores cruzados CC1 y CC2 con caídas de presión de remanso del 5%",
+      "Balance de entropía total en dos corrientes abiertas"
+    ],
+    "guidedQuestions": [
+      {
+        "question": "1-3. Relación de compresión de C1 y gastos másicos principal y de refrigeración.",
+        "answer": "rp_C1 = 3.85 (T₀₃ = 390 K) | m_dot = 1.0 kg/s | m_r = 1.78 kg/s",
+        "explanation": "$T_{0\\infty} = 251.1\\text{ K}$, $p_{0\\infty} = 31.77\\text{ kPa}$, $p_{02} = 31.13\\text{ kPa} \\implies p_{03}/p_{02} = 3.85$, $T_{03} = 390\\text{ K}$. Con $\\dot{W}_{elec}=140\\text{ kW}$ da $\\dot{m}=1.0\\text{ kg/s}$ y del balance en CC1 resulta $\\dot{m}_r = 1.78\\text{ kg/s}$."
+      },
+      {
+        "question": "4-8. $T_{0c}$, $T_{07}$, $T_{06}$, rendimiento de C2 y producción total de entropía.",
+        "answer": "T₀c = 267.47 K | T₀₇ = 280.87 K | T₀₆ = 327.67 K | η_C2 = 0.813 | σ_dot = 277 W/K",
+        "explanation": "Desde la tobera ($T_{0d} = 312.47\\text{ K}$) se obtiene $T_{0c} = 267.47\\text{ K}$. Combinando C2-T y CC2 resulta $T_{07} = 280.87\\text{ K}$, $T_{06} = 327.67\\text{ K}$, $T_{05} = 356.81\\text{ K}$, $\\eta_{C2} = 0.813$ y $\\dot{\\sigma}_p = 277\\text{ W/K}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_pei_25_26",
+    "title": "Diciembre 2025 (PEI 25-26) - Banco de Ensayo de Chorro de Aire con Bypass",
+    "tipo": "mixto",
+    "temas": [
+      3,
+      4
+    ],
+    "image": "assets/images/exam_pei_25_26_p1.png",
+    "enunciado": "Se requieren $12\\text{ m}^3/\\text{s}$ de un chorro de aire para una aplicación industrial. Un compresor que consume $880\\text{ kW}$ toma aire de un ambiente en calma a $22^\\circ\\text{C}$ y $100\\text{ kPa}$ a través de un filtro cuya caída de presión es del $3\\%$. A la salida del compresor ($\\pi_C = 2.15$), el $85\\%$ del aire se enfría en un cambiador de calor alimentado por agua antes de mezclarse de nuevo con el $15\\%$ restante derivado mediante un bypass, fijándose la temperatura a la entrada de la tobera en $46^\\circ\\text{C}$ ($319\\text{ K}$). La tobera tiene sección de salida $0.039\\text{ m}^2$. En el bypass y en el cambiador tanto el aire como el agua sufren una caída de presión del $10\\%$. La corriente de agua es de $0.018\\text{ m}^3/\\text{s}$, entra a $14^\\circ\\text{C}$ y descarga a presión ambiente. Energía cinética despreciable excepto a la salida de la tobera y sin variación de entalpía en el filtro.",
+    "conceptosClave": [
+      "Instalación mixta de compresión, enfriamiento aire-agua y bypass de flujo",
+      "Cálculo de gasto másico desde sección de tobera ($15.38\\text{ kg/s}$)",
+      "Balance térmico en intercambiador aire-agua ($508.5\\text{ kW}$)",
+      "Balance de entropía combinado aire + agua ($\\dot{\\sigma}_p = 495\\text{ W/K}$)"
+    ],
+    "guidedQuestions": [
+      {
+        "question": "1-3. Presión a la entrada de la tobera, gasto másico de aire, temperatura de salida de tobera y temperatura tras el compresor.",
+        "answer": "p₈ = 187.7 kPa | m_dot = 15.38 kg/s | T₉ = 271.9 K | T₃ = 351.9 K",
+        "explanation": "$p_8 = 0.9 \\cdot 2.15 \\cdot 0.97 \\cdot 100 = 187.7\\text{ kPa}$. Con $\\dot{V}_9 = 12\\text{ m}^3/\\text{s}$ y $A_9 = 0.039\\text{ m}^2$ ($w_9 = 307.7\\text{ m/s}$), resulta $\\dot{m} = 15.38\\text{ kg/s}$ y $T_9 = 271.9\\text{ K}$. Del consumo del compresor ($880\\text{ kW}$) sale $T_3 = 351.9\\text{ K}$."
+      },
+      {
+        "question": "4-6. Calor extraído por el agua, temperatura de salida del agua, rendimiento de la tobera y producción de entropía.",
+        "answer": "Q_CC = 508.5 kW | T_b = 294.8 K | η_tob = 0.897 | σ_dot = 495 W/K",
+        "explanation": "El aire cede $\\dot{Q}_{CC} = 508.5\\text{ kW}$ al agua ($18\\text{ kg/s}$), elevándola a $T_b = 294.8\\text{ K}$. El rendimiento de la tobera es $\\eta_{89} = 0.897$ y la producción total de entropía vale $495\\text{ W/K}$."
+      }
+    ]
+  }
+]
