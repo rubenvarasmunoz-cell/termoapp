@@ -9,6 +9,7 @@
 window.TermoMascot = {
   isOpen: false,
   bubbleTimer: null,
+  consecutiveErrors: 0,
   pendingImageBase64: null,
   pendingImageMime: null,
 
@@ -24,7 +25,15 @@ window.TermoMascot = {
     '¡Exacto! Ni un émbolo sin rozamiento va tan suave como tus cálculos.',
     '¡Crack! Hoy generas menos entropía que un cambio de fase reversible.',
     '¡Impecable! La Primera Ley te da un 10 y la Segunda te invita a un café.',
-    '¡Soberbio! Hasta la tobera de Mach te aplaude la expansión.'
+    '¡Soberbio! Hasta la tobera de Mach te aplaude la expansión.',
+    '¿Sabes qué le dijo un gas ideal a otro? "Contigo no hay atracción ni repulsión, pero nos entendemos por $pv = RT$". ¡Acertaste!',
+    '¡Máquina! Ni un compresor con $\\eta_C = 1$ trabaja tan limpio como tú.',
+    '¡De libro! Si fueras un proceso, serías completamente reversible y sin rozamiento.',
+    '¡Brillante! Has clavado la entalpía mejor que una tabla de vapor saturado.',
+    '¡Espectacular! Hasta Joule dejaría de girar las paletas para aplaudirte.',
+    '¡Top! Tienes el punto crítico más dominado que el diagrama $T$-$s$ del agua.',
+    '¡Fenomenal! Eso ha sido más preciso que un manómetro en el punto triple.',
+    '¡Chapeau! Hoy ni la ecuación de Clapeyron te hace sudar.'
   ],
 
   roastQuotes: [
@@ -39,7 +48,15 @@ window.TermoMascot = {
     '¡Uf! Ese desvío supera hasta la tolerancia de un manómetro roto.',
     '¡Repasa, melón isentrópico! Has metido un número con más fugas que una pared diatérmana.',
     '¿Eso es una respuesta o un proceso irreversible de choque contra el tope?',
-    '¡Cuidado! Si entregas eso en ETSIAE te mandan a medir el punto triple con un mechero.'
+    '¡Cuidado! Si entregas eso en ETSIAE te mandan a medir el punto triple con un mechero.',
+    '¿Sabes la diferencia entre ese resultado y un gas perfecto? Que el gas al menos cumple $pv = RT$.',
+    '¡Vaya cuadro! Tienes más calor disipado por fricción que un freno de avión aterrizando.',
+    '¡No das una! Ni aproximando $\\gamma = 1$ te cuadra ese disparate.',
+    '¡Despierta! Has puesto las unidades más perdidas que un título de vapor en el punto crítico.',
+    '¡Ay dolor! Si Kelvin y Planck vieran esa cuenta se ponían a llorar.',
+    '¡Casi... pero no! Eso está tan lejos del 4% como Plutón del punto de ebullición del agua.',
+    '¿Te has dejado el $c_p$ en casa o has integrado con los ojos cerrados?',
+    '¡Venga ya! Con esa eficiencia no mueves ni un molinillo de papel.'
   ],
 
   init() {
@@ -53,7 +70,7 @@ window.TermoMascot = {
       <!-- VENTANA FLOTANTE DE IA CONSULTORA -->
       <div
         id="mascot-chat-window"
-        class="hidden pointer-events-auto w-[340px] sm:w-[390px] h-[470px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-7rem)] rounded-2xl bg-white/95 backdrop-blur-xl border-2 border-sky-300 shadow-2xl flex flex-col overflow-hidden animate-fade-in"
+        class="hidden pointer-events-auto w-[340px] sm:w-[390px] h-[450px] max-w-[calc(100vw-2rem)] max-h-[calc(100vh-8.5rem)] rounded-2xl bg-white/95 backdrop-blur-xl border-2 border-sky-300 shadow-2xl flex flex-col overflow-hidden animate-fade-in"
       >
         <div class="bg-gradient-to-r from-sky-600 to-blue-600 text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
           <div class="flex items-center gap-2.5">
@@ -134,14 +151,14 @@ window.TermoMascot = {
         id="mascot-avatar-btn"
         type="button"
         title="Pincha para abrir el Consultor IA"
-        class="pointer-events-auto group relative flex items-center justify-center rounded-full p-1 bg-gradient-to-br from-sky-400 to-blue-600 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200"
+        class="pointer-events-auto group relative flex items-center justify-center rounded-full p-1.5 bg-gradient-to-br from-sky-400 to-blue-600 shadow-xl hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200"
       >
         <img
-          src="assets/images/mascot_avatar.jpg?v=20261204f"
+          src="assets/images/mascot_avatar.jpg?v=20261204g"
           alt="Mascota TermoETSIAE"
-          class="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover object-top border-2 border-white bg-white"
+          class="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover object-top border-2 border-white bg-white"
         />
-        <span class="absolute -bottom-1 -left-1 px-2 py-0.5 rounded-full bg-white text-sky-800 border border-sky-300 text-[10px] font-extrabold shadow-md group-hover:bg-sky-600 group-hover:text-white transition">
+        <span class="absolute -bottom-1 -left-1 px-2.5 py-0.5 rounded-full bg-white text-sky-800 border border-sky-300 text-[11px] font-extrabold shadow-md group-hover:bg-sky-600 group-hover:text-white transition">
           💬 IA
         </span>
       </button>
@@ -249,14 +266,25 @@ window.TermoMascot = {
     const textEl = document.getElementById('mascot-bubble-text');
     if (!bubble || !textEl) return;
 
-    const pool = isCorrect ? this.winQuotes : this.roastQuotes;
-    const quote = pool[Math.floor(Math.random() * pool.length)];
+    let quote = '';
+    if (isCorrect) {
+      this.consecutiveErrors = 0;
+      quote = this.winQuotes[Math.floor(Math.random() * this.winQuotes.length)];
+    } else {
+      this.consecutiveErrors += 1;
+      if (this.consecutiveErrors >= 3) {
+        quote = 'te voy a arrancar el prepucio';
+      } else {
+        quote = this.roastQuotes[Math.floor(Math.random() * this.roastQuotes.length)];
+      }
+    }
 
     bubble.className = isCorrect
       ? 'pointer-events-auto relative max-w-[300px] rounded-2xl px-4 py-3 text-xs md:text-sm font-semibold shadow-xl border-2 bg-emerald-50 border-emerald-400 text-emerald-950 animate-fade-in select-text'
       : 'pointer-events-auto relative max-w-[300px] rounded-2xl px-4 py-3 text-xs md:text-sm font-semibold shadow-xl border-2 bg-rose-50 border-rose-400 text-rose-950 animate-fade-in select-text';
 
-    textEl.innerHTML = `${isCorrect ? '😄 ' : '🤨 '}${quote}`;
+    const prefix = isCorrect ? '😄 ' : (this.consecutiveErrors >= 3 ? '🤬 ' : '🤨 ');
+    textEl.innerHTML = `${prefix}${quote}`;
     bubble.classList.remove('hidden');
 
     if (window.renderMathInElement) {
