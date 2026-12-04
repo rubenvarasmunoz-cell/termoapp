@@ -16,7 +16,7 @@ window.Mode3Exam = {
 
   async init() {
     try {
-      const resp = await fetch('data/exams_bank.json?v=20261204d');
+      const resp = await fetch('data/exams_bank.json?v=20261204e');
       this.exams = await resp.json();
     } catch (e) {
       console.error('Error cargando exámenes oficiales:', e);
@@ -300,9 +300,21 @@ window.Mode3Exam = {
               <div class="text-xs font-extrabold uppercase tracking-wider text-sky-800">📄 Texto Completo del Enunciado</div>
               ${this.formatEnunciado(exam.enunciado)}
             </div>
-            <div class="border border-sky-200 rounded-xl overflow-hidden bg-white max-h-[460px] flex justify-center p-2">
-              <img src="${exam.fullImage}" alt="Examen Completo" class="object-contain max-h-[440px]" />
+            ${
+              exam.figureImage
+                ? `
+            <div class="border-2 border-sky-200 rounded-xl overflow-hidden bg-white p-3 shadow-sm">
+              <div class="text-xs font-bold text-sky-800 pb-2 flex items-center justify-between">
+                <span>📐 Figura / Esquema del Examen</span>
+                <a href="${exam.figureImage}" target="_blank" class="text-sky-700 hover:text-sky-900 underline font-semibold">🔍 Ampliar a pantalla completa</a>
+              </div>
+              <a href="${exam.figureImage}" target="_blank" title="Clic para ampliar figura">
+                <img src="${exam.figureImage}" alt="Figura del Examen" class="w-full min-h-[260px] max-h-[680px] object-contain mx-auto hover:opacity-95 transition" />
+              </a>
             </div>
+            `
+                : ''
+            }
           </div>
         </div>
 

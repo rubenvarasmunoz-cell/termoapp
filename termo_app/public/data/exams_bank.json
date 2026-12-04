@@ -70,7 +70,8 @@
         "hint": "Primer Principio al gas: $Q = \\Delta U_{gas} + W_{gas\\to e}$, con $c_v = 2.5 R_{O2} = 649.57\\text{ J/(kg}\\cdot\\text{K)}$.",
         "explicacion": "$\\Delta U_{gas} = 0.030 \\cdot 649.57 \\cdot (500 - 300) = 3897.4\\text{ J} \\implies Q = 3897.4 + 350.8 = 4248.2\\text{ J}$."
       }
-    ]
+    ],
+    "figureImage": null
   },
   {
     "id": "exam_2024_enero",
@@ -124,7 +125,8 @@
         "hint": "Balance energético global: $W_{ext} = \\Delta U_{gas} + m_e c_e \\Delta T_e + \\frac{1}{2}k \\Delta x_m^2 - p_{amb}(V_1 - V_2)$.",
         "explicacion": "$W_{ext} = 3554.7 + 1000.6 + 65.5 - 538.8 = 4081.6\\text{ J}$."
       }
-    ]
+    ],
+    "figureImage": "assets/images/diagram_2024_enero_p1.png"
   },
   {
     "id": "exam_pei_23_24",
@@ -187,7 +189,8 @@
         "hint": "El gas evoluciona isoentrópicamente, luego la producción de entropía recae en el émbolo: $\\sigma_p = m_{E1} c_e \\ln(T_3/T_2)$.",
         "explicacion": "$\\sigma_p = 5.5 \\cdot 500 \\cdot \\ln(300.05/300) = 0.46\\text{ J/K}$."
       }
-    ]
+    ],
+    "figureImage": "assets/images/diagram_5_octubre.png"
   },
   {
     "id": "exam_extra_jun24",
@@ -261,7 +264,8 @@
         "hint": "Balance global: $Q_{12} - p_\\infty A x + W_{F,e} = m_w(u_2-u_1) + m_e g x + \\frac{1}{2}k[(l_2-l_0)^2 - (l_1-l_0)^2]$.",
         "explicacion": "Sustituyendo $\\Delta U_w = 1.633\\text{ kJ}$ y la energía potencial/elástica resulta $W_{F,e} = 265\\text{ J}$."
       }
-    ]
+    ],
+    "figureImage": "assets/images/diagram_ext_jun_24.png"
   },
   {
     "id": "exam_extra_jun26",
@@ -315,7 +319,8 @@
         "hint": "Calcula $\\Delta S = 0.8209\\text{ kJ/K}$ por dos tramos y aplica $\\sigma_p = \\Delta S - Q/T_{FT}$.",
         "explicacion": "$\\sigma_p = 0.8209 - 227.66/380 = 0.2218\\text{ kJ/K}$."
       }
-    ]
+    ],
+    "figureImage": null
   },
   {
     "id": "exam_nov_2023",
@@ -368,7 +373,8 @@
         "hint": "$\\dot{\\sigma} = \\dot{m}_{aire}\\Delta s_{aire} + \\dot{m}_{CH4}\\Delta s_{CH4} - \\dot{Q}_{CC}/1500$.",
         "explicacion": "$\\dot{\\sigma} = 8.93 + 0.54 - 6528/1500 = 5.12\\text{ kW/K}$."
       }
-    ]
+    ],
+    "figureImage": "assets/images/diagram_nov_2023.png"
   },
   {
     "id": "exam_ord_24_25",
@@ -441,7 +447,8 @@
         "hint": "Con $w_6 = 136.4\\text{ m/s}$, calcula $p_{06} = 100.52\\text{ kPa}$ y $\\eta_T = (T_{06}/T_{05}-1)/((p_{06}/p_{05})^{0.2857}-1)$.",
         "explicacion": "$\\eta_T = 0.863$ ($86.3\\%$) y producción de entropía global $\\dot{\\sigma}_p = 115.0\\text{ W/K}$."
       }
-    ]
+    ],
+    "figureImage": "assets/images/diagram_ord_24_25.png"
   },
   {
     "id": "exam_ord_25_26",
@@ -514,7 +521,8 @@
         "hint": "Con $T_{06}=327.67\\text{ K}$ y $T_{05}=356.81\\text{ K}$, aplica la fórmula de rendimiento del compresor para $r_p=1.5$.",
         "explicacion": "$\\eta_{C2} = (1.5^{0.2857} - 1)/(356.81/310 - 1) = 0.813$."
       }
-    ]
+    ],
+    "figureImage": "assets/images/diagram_ord_25_26.png"
   },
   {
     "id": "exam_pei_25_26",
@@ -577,6 +585,7 @@
         "hint": "$\\eta_{89} = \\frac{1 - T_9/T_8}{1 - (p_9/p_8)^{(\\gamma-1)/\\gamma}}$ con $T_8 = 319\\text{ K}, T_9 = 271.9\\text{ K}$.",
         "explicacion": "$\\eta_{89} = 0.897$."
       }
-    ]
+    ],
+    "figureImage": "assets/images/diagram_pei_25_26.png"
   }
 ]

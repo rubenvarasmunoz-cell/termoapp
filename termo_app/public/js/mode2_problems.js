@@ -16,7 +16,7 @@ window.Mode2Problems = {
 
   async init() {
     try {
-      const resp = await fetch('data/problems_bank.json?v=20261204d');
+      const resp = await fetch('data/problems_bank.json?v=20261204e');
       this.problems = await resp.json();
     } catch (e) {
       console.error('Error cargando banco de problemas:', e);
@@ -332,9 +332,13 @@ window.Mode2Problems = {
             </span>
             <span class="ml-2 text-xs text-slate-600 font-mono">Temas: ${p.temas.join(', ')}</span>
           </div>
-          <a href="${p.image}" target="_blank" class="text-xs text-sky-700 hover:text-sky-900 font-semibold underline flex items-center gap-1">
-            🔍 Abrir enunciado original a pantalla completa
-          </a>
+          ${
+            p.figureImage
+              ? `<a href="${p.figureImage}" target="_blank" class="text-xs text-sky-700 hover:text-sky-900 font-semibold underline flex items-center gap-1">
+                  🔍 Abrir figura a pantalla completa
+                </a>`
+              : ''
+          }
         </div>
 
         <h2 class="text-lg md:text-xl font-extrabold text-sky-950 mb-4">${p.title}</h2>
@@ -347,21 +351,27 @@ window.Mode2Problems = {
           ${this.formatEnunciado(p.enunciado)}
         </div>
 
-        <!-- IMAGEN DEL ENUNCIADO / FIGURA -->
-        <div class="mb-6 rounded-2xl overflow-hidden border border-sky-200 bg-sky-50/80 p-2 shadow-inner">
-          <div class="text-xs font-semibold text-sky-800 px-3 py-1 flex items-center justify-between">
-            <span>📷 Figura y Enunciado Oficial del Examen</span>
-            <span class="text-slate-500">Haz clic en la imagen para ampliar</span>
+        ${
+          p.figureImage
+            ? `
+        <!-- FIGURA AMPLIADA DEL EXAMEN (SOLO SI EXISTE DIBUJO) -->
+        <div class="mb-6 rounded-2xl overflow-hidden border-2 border-sky-200 bg-sky-50/80 p-3 shadow-sm">
+          <div class="text-xs font-bold text-sky-800 px-2 pb-2 flex items-center justify-between">
+            <span>📐 Figura / Esquema del Enunciado</span>
+            <span class="text-slate-500 font-normal">Haz clic en la figura para abrir a pantalla completa</span>
           </div>
-          <a href="${p.image}" target="_blank" title="Clic para ampliar imagen">
+          <a href="${p.figureImage}" target="_blank" title="Clic para ampliar figura">
             <img 
-              src="${p.image}" 
+              src="${p.figureImage}" 
               alt="${p.title}" 
-              class="w-full max-h-[520px] object-contain rounded-xl hover:opacity-95 transition bg-white border border-sky-100"
+              class="w-full min-h-[260px] max-h-[680px] object-contain rounded-xl hover:opacity-95 transition bg-white border border-sky-100 p-3"
               loading="lazy"
             />
           </a>
         </div>
+        `
+            : ''
+        }
 
         ${conceptosHtml}
 
