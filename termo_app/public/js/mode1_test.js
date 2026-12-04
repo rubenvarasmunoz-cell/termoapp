@@ -15,7 +15,7 @@ window.Mode1Test = {
 
   async init() {
     try {
-      const resp = await fetch('data/test_questions.json');
+      const resp = await fetch('data/test_questions.json?v=20261204c');
       this.questions = await resp.json();
     } catch (e) {
       console.error('Error cargando preguntas de test:', e);
@@ -136,9 +136,9 @@ window.Mode1Test = {
 
     if (this.filteredQuestions.length === 0) {
       container.innerHTML = `
-        <div class="text-center py-12 bg-slate-900/60 rounded-2xl border border-slate-800 p-8">
-          <p class="text-slate-400 text-lg mb-4">No hay preguntas disponibles para los temas seleccionados.</p>
-          <p class="text-sm text-slate-500">Selecciona al menos un tema en los filtros superiores para comenzar.</p>
+        <div class="sky-card text-center py-12 rounded-2xl p-8">
+          <p class="text-sky-900 font-semibold text-lg mb-2">No hay preguntas disponibles para los temas seleccionados.</p>
+          <p class="text-sm text-slate-600">Selecciona al menos un tema en los filtros superiores para comenzar.</p>
         </div>
       `;
       return;
@@ -152,21 +152,22 @@ window.Mode1Test = {
     const letters = ['a', 'b', 'c', 'd'];
 
     q.options.forEach((optText, optIdx) => {
-      let btnClass = 'bg-slate-800/80 hover:bg-slate-700/80 border-slate-700 text-slate-200';
-      let badgeClass = 'bg-slate-700 text-slate-300';
+      let btnClass = 'bg-sky-50/90 hover:bg-sky-100 border-sky-200 text-slate-800';
+      let badgeClass = 'bg-sky-200 text-sky-900 font-bold';
       let icon = '';
 
       if (isAnswered) {
         if (optIdx === q.correctIndex) {
-          btnClass = 'bg-emerald-950/60 border-emerald-500 text-emerald-200 ring-1 ring-emerald-500';
+          btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500';
           badgeClass = 'bg-emerald-600 text-white font-bold';
           icon = '✓';
         } else if (optIdx === selectedOption) {
-          btnClass = 'bg-rose-950/60 border-rose-500 text-rose-200 ring-1 ring-rose-500';
+          btnClass = 'bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500';
           badgeClass = 'bg-rose-600 text-white font-bold';
           icon = '✗';
         } else {
-          btnClass = 'bg-slate-900/40 border-slate-800 text-slate-500 opacity-60';
+          btnClass = 'bg-slate-50 border-slate-200 text-slate-500 opacity-75';
+          badgeClass = 'bg-slate-200 text-slate-500';
         }
       }
 
@@ -189,38 +190,38 @@ window.Mode1Test = {
     if (isAnswered) {
       const isCorrect = selectedOption === q.correctIndex;
       explanationHtml = `
-        <div class="mt-6 p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-950/30 border-emerald-500/40' : 'bg-rose-950/30 border-rose-500/40'} animate-fade-in">
-          <div class="flex items-center gap-2 mb-2 font-bold ${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
-            <span class="text-xl">${isCorrect ? '🎉 ¡Respuesta Correcta!' : '⚠️ Respuesta Incorrecta'}</span>
+        <div class="mt-6 p-5 rounded-2xl border ${isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'} animate-fade-in">
+          <div class="flex items-center gap-2 mb-2 font-bold ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+            <span class="text-lg">${isCorrect ? '🎉 ¡Respuesta Correcta!' : '⚠️ Respuesta Incorrecta'}</span>
           </div>
           
           <div class="mb-4">
-            <h5 class="text-xs uppercase tracking-wider font-semibold text-slate-400 mb-1">¿Por qué es así?</h5>
-            <p class="text-slate-300 text-sm md:text-base leading-relaxed katex-render">
+            <h5 class="text-xs uppercase tracking-wider font-bold text-slate-600 mb-1">¿Por qué es así?</h5>
+            <p class="text-slate-800 text-sm md:text-base leading-relaxed katex-render">
               ${q.explanation}
             </p>
           </div>
 
-          <div class="pt-3 border-t border-slate-800 flex items-start gap-2">
-            <span class="text-cyan-400 text-xs font-semibold shrink-0">📖 En el temario:</span>
-            <span class="text-xs font-medium text-cyan-300/90">${q.syllabusReference}</span>
+          <div class="pt-3 border-t ${isCorrect ? 'border-emerald-200' : 'border-rose-200'} flex items-start gap-2">
+            <span class="text-sky-800 text-xs font-bold shrink-0">📖 En el temario:</span>
+            <span class="text-xs font-semibold text-sky-900">${q.syllabusReference}</span>
           </div>
         </div>
       `;
     }
 
     container.innerHTML = `
-      <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 md:p-8 backdrop-blur-sm shadow-xl">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-slate-800">
-          <span class="px-3 py-1 bg-cyan-950/60 border border-cyan-700/50 text-cyan-300 text-xs font-semibold rounded-full">
+      <div class="sky-card rounded-2xl p-6 md:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-sky-200">
+          <span class="px-3 py-1 bg-sky-100 border border-sky-300 text-sky-900 text-xs font-bold rounded-full">
             ${q.temaTitle}
           </span>
-          <span class="px-2.5 py-0.5 bg-slate-800 border border-slate-700 text-amber-300 text-xs font-mono rounded-full">
+          <span class="px-2.5 py-0.5 bg-amber-100 border border-amber-300 text-amber-900 text-xs font-mono font-semibold rounded-full">
             📄 ${q.source || q.id}
           </span>
         </div>
 
-        <h3 class="text-base md:text-lg font-semibold text-slate-100 mb-6 leading-relaxed katex-render">
+        <h3 class="text-base md:text-lg font-bold text-sky-950 mb-6 leading-relaxed katex-render">
           ${q.question}
         </h3>
 
@@ -232,7 +233,6 @@ window.Mode1Test = {
       </div>
     `;
 
-    // Renderizar fórmulas con KaTeX si está disponible
     if (window.renderMathInElement) {
       window.renderMathInElement(container, {
         delimiters: [

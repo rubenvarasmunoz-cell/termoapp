@@ -1,22 +1,24 @@
 /* ============================================================
    ESTILOS PERSONALIZADOS - TERMODINÁMICA AEROESPACIAL (ETSIAE)
+   Temática: Cielo Azul, Nubes y Aviación
    ============================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg-main: #070c18;
-  --bg-card: #0f172a;
-  --border-card: #1e293b;
-  --accent-cyan: #06b6d4;
-  --accent-blue: #3b82f6;
-  --accent-purple: #8b5cf6;
+  --sky-top: #7dd3fc;
+  --sky-mid: #bae6fd;
+  --sky-low: #e0f2fe;
+  --sky-mist: #f8fcff;
+  --ink-navy: #0c2340;
+  --accent-sky: #0284c7;
+  --accent-blue: #2563eb;
 }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg-main);
-  color: #f1f5f9;
+  background-color: var(--sky-low);
+  color: var(--ink-navy);
   overflow-x: hidden;
 }
 
@@ -24,20 +26,20 @@ code, pre, .font-mono {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Scrollbar moderno */
+/* Scrollbar celeste suave */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #090f1d;
+  background: #e0f2fe;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #7dd3fc;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #38bdf8;
 }
 
 /* Animaciones */
@@ -50,42 +52,96 @@ code, pre, .font-mono {
   animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes cloudDriftSlow {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(28px) translateY(-6px); }
+}
+
+@keyframes cloudDriftReverse {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(-24px) translateY(5px); }
+}
+
+@keyframes planeCruise {
+  0% { transform: translateX(-8vw) translateY(8px); opacity: 0; }
+  10% { opacity: 0.75; }
+  90% { opacity: 0.75; }
+  100% { transform: translateX(108vw) translateY(-18px); opacity: 0; }
+}
+
+.cloud-drift-slow {
+  animation: cloudDriftSlow 18s ease-in-out infinite;
+}
+
+.cloud-drift-reverse {
+  animation: cloudDriftReverse 22s ease-in-out infinite;
+}
+
+.plane-cruise-1 {
+  animation: planeCruise 42s linear infinite;
+}
+
+.plane-cruise-2 {
+  animation: planeCruise 58s linear -24s infinite;
+}
+
+/* Fondo cielo azul luminoso con retícula aeronáutica sutil */
+.sky-aviation-bg {
+  background-color: #e0f2fe;
+  background-image:
+    linear-gradient(180deg, #60a5fa 0%, #7dd3fc 20%, #bae6fd 52%, #e0f2fe 82%, #f8fcff 100%),
+    linear-gradient(to right, rgba(14, 116, 144, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 116, 144, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+}
+
+/* Tarjetas nube traslúcidas */
+.sky-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(186, 230, 253, 0.95);
+  box-shadow: 0 10px 30px -10px rgba(14, 116, 144, 0.14);
+}
+
 /* Pestañas de navegación */
 .nav-tab-active {
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.2));
-  border-color: rgba(6, 182, 212, 0.6);
-  color: #38bdf8 !important;
-  box-shadow: 0 4px 15px -3px rgba(6, 182, 212, 0.25);
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  border-color: #0284c7;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.45);
 }
 
 .nav-tab-inactive {
-  background: transparent;
-  border-color: transparent;
-  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(186, 230, 253, 0.8);
+  color: #0c4a6e;
 }
 .nav-tab-inactive:hover {
-  background: rgba(30, 41, 59, 0.6);
-  color: #e2e8f0;
+  background: #e0f2fe;
+  border-color: #7dd3fc;
+  color: #082f49;
 }
 
 /* Filtros activos de tipo de sistema */
 .active-type-filter {
   background-color: #0284c7 !important;
-  border-color: #38bdf8 !important;
+  border-color: #0369a1 !important;
   color: #ffffff !important;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
 }
 
 /* Ajustes KaTeX */
 .katex-display {
-  margin: 0.75em 0 !important;
+  margin: 0.6em 0 !important;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.2em 0;
 }
 
 .katex {
-  font-size: 1.05em;
+  font-size: 1.04em;
+  color: inherit;
 }
 
 /* Ocultar flechas nativas de inputs numéricos para no solapar la unidad */
@@ -97,13 +153,4 @@ input[type="number"]::-webkit-inner-spin-button {
 input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
-}
-
-/* Efectos visuales de fondo aeroespacial */
-.aerospace-grid-bg {
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.12) 0%, transparent 60%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 100% 100%, 40px 40px, 40px 40px;
 }

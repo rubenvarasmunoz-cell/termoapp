@@ -32,9 +32,9 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
   async loadCourseDocuments() {
     try {
       const [kbRes, testRes, examRes] = await Promise.all([
-        fetch('data/knowledge_base.json'),
-        fetch('data/test_questions.json'),
-        fetch('data/exams_bank.json')
+        fetch('data/knowledge_base.json?v=20261204c'),
+        fetch('data/test_questions.json?v=20261204c'),
+        fetch('data/exams_bank.json?v=20261204c')
       ]);
       if (kbRes.ok) this.knowledgeBase = await kbRes.json();
       if (testRes.ok) this.testQuestions = await testRes.json();
@@ -49,7 +49,6 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
     }
   },
 
-  // Búsqueda léxica ponderada sobre termo2017.pdf, tests y exámenes
   retrieveRelevantDocs(query, topK = 4) {
     if (!query || !this.docsLoaded) return [];
     const stopWords = new Set(['como', 'para', 'sobre', 'entre', 'cual', 'donde', 'cuando', 'porque', 'tiene', 'puedo', 'quiero', 'hacer', 'este', 'esta', 'unos', 'unas', 'que', 'del', 'los', 'las', 'por', 'con', 'una', 'uno', 'son']);
@@ -63,7 +62,6 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
 
     const scored = [];
 
-    // 1. Buscar en termo2017.pdf (190 páginas)
     this.knowledgeBase.forEach((chunk) => {
       const normText = (chunk.section + ' ' + chunk.text)
         .toLowerCase()
@@ -83,7 +81,6 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
       }
     });
 
-    // 2. Buscar en exámenes resueltos
     this.examsBank.forEach((ex) => {
       const normEx = (ex.title + ' ' + ex.enunciado)
         .toLowerCase()
@@ -102,7 +99,6 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
       }
     });
 
-    // 3. Buscar en preguntas de test
     this.testQuestions.forEach((tq) => {
       const normTq = (tq.question + ' ' + tq.explanation)
         .toLowerCase()
@@ -210,24 +206,24 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
     if (!chatContainer) return;
 
     chatContainer.innerHTML = `
-      <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-800/60 border border-slate-700/80 mb-4 animate-fade-in">
-        <div class="w-8 h-8 rounded-full bg-cyan-600 flex items-center justify-center text-white shrink-0 font-bold text-sm shadow">
+      <div class="flex items-start gap-3 p-4 rounded-2xl bg-sky-50/95 border border-sky-200 mb-4 animate-fade-in">
+        <div class="w-8 h-8 rounded-full bg-sky-600 flex items-center justify-center text-white shrink-0 font-bold text-sm shadow">
           🤖
         </div>
-        <div class="flex-1 text-sm text-slate-200 leading-relaxed space-y-2">
-          <p class="font-bold text-cyan-400">¡Hola! Soy TermoBot ETSIAE, conectado a los documentos del curso.</p>
+        <div class="flex-1 text-sm text-slate-700 leading-relaxed space-y-2">
+          <p class="font-bold text-sky-900">¡Hola! Soy TermoBot ETSIAE, conectado a los documentos del curso.</p>
           <p>
-            Puedo consultar automáticamente los apuntes de <code>termo2017.pdf</code>, los tests y los exámenes resueltos, y <strong>analizar capturas de pantalla</strong> que subas o pegues con <code>Ctrl+V</code>.
+            Puedo consultar automáticamente los apuntes de <code class="px-1.5 py-0.5 bg-sky-100 text-sky-900 rounded text-xs">termo2017.pdf</code>, los tests y los exámenes resueltos, y <strong class="text-sky-950">analizar capturas de pantalla</strong> que subas o pegues con <code class="px-1.5 py-0.5 bg-sky-100 text-sky-900 rounded text-xs">Ctrl+V</code>.
           </p>
-          <div id="ai-docs-status" class="text-[11px] font-mono text-emerald-400">Cargando índice de documentos...</div>
+          <div id="ai-docs-status" class="text-[11px] font-mono text-emerald-700 font-semibold">Cargando índice de documentos...</div>
           <div class="pt-2 flex flex-wrap gap-2">
-            <button onclick="AITutor.askPrompt('¿Cómo se deduce la ecuación de la energía interna y el trabajo con fricción en un émbolo?')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-cyan-300 border border-slate-600 transition">
+            <button onclick="AITutor.askPrompt('¿Cómo se deduce la ecuación de la energía interna y el trabajo con fricción en un émbolo?')" class="text-xs px-3 py-1.5 rounded-lg bg-white hover:bg-sky-100 text-sky-800 font-medium border border-sky-300 transition shadow-sm">
               💬 Ecuación energía interna y émbolo
             </button>
-            <button onclick="AITutor.askPrompt('Explícame el teorema de Clausius y la desigualdad de entropía en los apuntes')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-cyan-300 border border-slate-600 transition">
+            <button onclick="AITutor.askPrompt('Explícame el teorema de Clausius y la desigualdad de entropía en los apuntes')" class="text-xs px-3 py-1.5 rounded-lg bg-white hover:bg-sky-100 text-sky-800 font-medium border border-sky-300 transition shadow-sm">
               💬 Teorema de Clausius y entropía
             </button>
-            <button onclick="AITutor.askPrompt('¿Qué dice el temario sobre Redlich-Kwong, Van der Waals y relaciones de Maxwell?')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-cyan-300 border border-slate-600 transition">
+            <button onclick="AITutor.askPrompt('¿Qué dice el temario sobre Redlich-Kwong, Van der Waals y relaciones de Maxwell?')" class="text-xs px-3 py-1.5 rounded-lg bg-white hover:bg-sky-100 text-sky-800 font-medium border border-sky-300 transition shadow-sm">
               💬 Gases reales y Maxwell
             </button>
           </div>
@@ -272,7 +268,6 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
       if (this.apiKey) {
         botResponse = await this.callGeminiDirect(userText, pendingImgBase64, pendingImgMime, retrievedDocs);
       } else {
-        // Intentar primero el proxy serverless de Netlify si está desplegado con GEMINI_API_KEY
         const netlifyReply = await this.tryNetlifyProxy(userText, pendingImgBase64, pendingImgMime, retrievedDocs);
         if (netlifyReply) {
           botResponse = netlifyReply;
@@ -386,24 +381,24 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
     const msgDiv = document.createElement('div');
     msgDiv.className = `flex items-start gap-3 p-4 rounded-2xl ${
       isUser
-        ? 'bg-cyan-950/40 border border-cyan-800/50 ml-6 md:ml-12'
-        : 'bg-slate-800/60 border border-slate-700/80 mr-6 md:mr-12'
+        ? 'bg-sky-100/95 border border-sky-300 ml-6 md:ml-12'
+        : 'bg-white border border-sky-200 mr-6 md:mr-12 shadow-sm'
     } mb-4 animate-fade-in`;
 
     const avatar = isUser
-      ? `<div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-white shrink-0 font-bold text-xs shadow">Tú</div>`
-      : `<div class="w-8 h-8 rounded-full bg-cyan-600 flex items-center justify-center text-white shrink-0 font-bold text-sm shadow">🤖</div>`;
+      ? `<div class="w-8 h-8 rounded-full bg-sky-700 flex items-center justify-center text-white shrink-0 font-bold text-xs shadow">Tú</div>`
+      : `<div class="w-8 h-8 rounded-full bg-sky-600 flex items-center justify-center text-white shrink-0 font-bold text-sm shadow">🤖</div>`;
 
     let imgHtml = '';
     if (imgSrc) {
-      imgHtml = `<div class="mb-2 max-w-xs rounded-xl overflow-hidden border border-slate-700 bg-black"><img src="${imgSrc}" class="w-full object-contain max-h-48" alt="Captura subida" /></div>`;
+      imgHtml = `<div class="mb-2 max-w-xs rounded-xl overflow-hidden border border-sky-200 bg-white"><img src="${imgSrc}" class="w-full object-contain max-h-48" alt="Captura subida" /></div>`;
     }
 
     msgDiv.innerHTML = `
       ${avatar}
-      <div class="flex-1 text-sm text-slate-200 leading-relaxed overflow-x-auto">
+      <div class="flex-1 text-sm text-slate-800 leading-relaxed overflow-x-auto">
         ${imgHtml}
-        <div class="katex-render prose prose-invert max-w-none text-slate-300">
+        <div class="katex-render max-w-none text-slate-700">
           ${this.formatMarkdown(text)}
         </div>
       </div>
@@ -428,8 +423,8 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
     if (!container) return;
     const div = document.createElement('div');
     div.id = id;
-    div.className = 'flex items-center gap-3 p-3 text-xs text-cyan-400 animate-pulse';
-    div.innerHTML = `<div class="w-6 h-6 rounded-full bg-cyan-600/50 flex items-center justify-center text-xs">🤖</div><span>TermoBot está leyendo los apuntes y analizando tu consulta...</span>`;
+    div.className = 'flex items-center gap-3 p-3 text-xs text-sky-700 font-semibold animate-pulse';
+    div.innerHTML = `<div class="w-6 h-6 rounded-full bg-sky-200 flex items-center justify-center text-xs">🤖</div><span>TermoBot está leyendo los apuntes y analizando tu consulta...</span>`;
     container.appendChild(div);
     container.scrollTop = container.scrollHeight;
   },
@@ -442,10 +437,10 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
   formatMarkdown(text) {
     if (!text) return '';
     return text
-      .replace(/^### (.*$)/gim, '<h4 class="text-base font-bold text-cyan-300 mt-2 mb-1">$1</h4>')
-      .replace(/^## (.*$)/gim, '<h3 class="text-lg font-bold text-cyan-200 mt-3 mb-1">$1</h3>')
-      .replace(/\*\*(.*?)\*\*/gim, '<strong class="text-white font-semibold">$1</strong>')
-      .replace(/`([^`]+)`/gim, '<code class="px-1.5 py-0.5 bg-slate-900 text-cyan-300 rounded text-xs">$1</code>')
+      .replace(/^### (.*$)/gim, '<h4 class="text-base font-bold text-sky-900 mt-2 mb-1">$1</h4>')
+      .replace(/^## (.*$)/gim, '<h3 class="text-lg font-bold text-sky-950 mt-3 mb-1">$1</h3>')
+      .replace(/\*\*(.*?)\*\*/gim, '<strong class="text-sky-950 font-semibold">$1</strong>')
+      .replace(/`([^`]+)`/gim, '<code class="px-1.5 py-0.5 bg-sky-100 text-sky-900 rounded text-xs font-mono">$1</code>')
       .replace(/\n\n/g, '<div class="h-2"></div>')
       .replace(/\n/g, '<br/>');
   }

@@ -11,29 +11,29 @@ window.TermoSimulations = {
       containerEl.innerHTML = `
         <div class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1">
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1">
                 <span>Tiempo proceso $\\log_{10}(t_p)$</span>
-                <span id="sim-rel-tp-val" class="font-mono text-cyan-400 font-bold">0.10 s</span>
+                <span id="sim-rel-tp-val" class="font-mono text-sky-700 font-bold">0.10 s</span>
               </label>
-              <input id="sim-rel-tp" type="range" min="-5" max="3" step="0.1" value="-1" class="w-full accent-cyan-500" />
+              <input id="sim-rel-tp" type="range" min="-5" max="3" step="0.1" value="-1" class="w-full accent-sky-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1">
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1">
                 <span>Pared del recipiente</span>
-                <span id="sim-rel-wall-val" class="font-mono text-amber-400 font-bold">Diatérmana</span>
+                <span id="sim-rel-wall-val" class="font-mono text-amber-700 font-bold">Diatérmana</span>
               </label>
-              <select id="sim-rel-wall" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200">
+              <select id="sim-rel-wall" class="w-full bg-white border border-sky-300 rounded-lg px-2 py-1 text-xs text-slate-800">
                 <option value="diatermana">Diatérmana (permite calor)</option>
                 <option value="adiabatica">Adiabática (aislada)</option>
               </select>
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700 flex flex-col justify-center">
-              <div class="text-[11px] text-slate-400">Régimen resultante:</div>
-              <div id="sim-rel-regime" class="text-xs md:text-sm font-bold text-emerald-400 mt-0.5">Adiabático + Eq. Mecánico</div>
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm flex flex-col justify-center">
+              <div class="text-[11px] text-slate-600 font-medium">Régimen resultante:</div>
+              <div id="sim-rel-regime" class="text-xs md:text-sm font-bold text-emerald-700 mt-0.5">Adiabático + Eq. Mecánico</div>
             </div>
           </div>
-          <canvas id="canvas-sim-relaxation" width="760" height="250" class="w-full rounded-xl border border-slate-800 bg-slate-950"></canvas>
+          <canvas id="canvas-sim-relaxation" width="760" height="250" class="w-full rounded-xl border border-sky-200 bg-sky-50 shadow-inner"></canvas>
         </div>
       `;
       this.relaxation.init(document.getElementById('canvas-sim-relaxation'));
@@ -41,30 +41,30 @@ window.TermoSimulations = {
       containerEl.innerHTML = `
         <div class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1">
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1">
                 <span>Fuente Térmica</span>
-                <span id="topic-piston-heat-val" class="font-mono text-orange-400 font-bold">300 K</span>
+                <span id="topic-piston-heat-val" class="font-mono text-orange-600 font-bold">300 K</span>
               </label>
-              <input id="topic-piston-heat" type="range" min="250" max="650" step="10" value="300" class="w-full accent-orange-500" />
+              <input id="topic-piston-heat" type="range" min="250" max="650" step="10" value="300" class="w-full accent-orange-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1">
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1">
                 <span>Fuerza Exterior</span>
-                <span id="topic-piston-fext-val" class="font-mono text-rose-400 font-bold">0 kN</span>
+                <span id="topic-piston-fext-val" class="font-mono text-rose-600 font-bold">0 kN</span>
               </label>
-              <input id="topic-piston-fext" type="range" min="0" max="25" step="0.5" value="0" class="w-full accent-rose-500" />
+              <input id="topic-piston-fext" type="range" min="0" max="25" step="0.5" value="0" class="w-full accent-rose-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700 text-xs space-y-1">
-              <div class="flex justify-between"><span class="text-slate-400">Presión p:</span><span id="topic-piston-p" class="font-mono text-cyan-400 font-bold">135.2 kPa</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Temp T:</span><span id="topic-piston-t" class="font-mono text-amber-400 font-bold">300.0 K</span></div>
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm text-xs space-y-1">
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Presión p:</span><span id="topic-piston-p" class="font-mono text-sky-700 font-bold">135.2 kPa</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Temp T:</span><span id="topic-piston-t" class="font-mono text-amber-700 font-bold">300.0 K</span></div>
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700 text-xs space-y-1">
-              <div class="flex justify-between"><span class="text-slate-400">Carrera Δx:</span><span id="topic-piston-pos" class="font-mono text-slate-200 font-bold">0.0 cm</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Topes:</span><span id="topic-piston-tope" class="font-mono text-emerald-400 font-bold">LIBRE</span></div>
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm text-xs space-y-1">
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Carrera Δx:</span><span id="topic-piston-pos" class="font-mono text-slate-800 font-bold">0.0 cm</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Topes:</span><span id="topic-piston-tope" class="font-mono text-emerald-700 font-bold">LIBRE</span></div>
             </div>
           </div>
-          <canvas id="canvas-topic-piston" width="760" height="270" class="w-full rounded-xl border border-slate-800 bg-slate-950"></canvas>
+          <canvas id="canvas-topic-piston" width="760" height="270" class="w-full rounded-xl border border-sky-200 bg-sky-50 shadow-inner"></canvas>
         </div>
       `;
       this.piston.init(document.getElementById('canvas-topic-piston'), {
@@ -76,28 +76,28 @@ window.TermoSimulations = {
       containerEl.innerHTML = `
         <div class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="text-xs text-slate-400 block mb-1">Tipo de Ciclo</label>
-              <select id="topic-cycle-type" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-200">
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="text-xs text-slate-600 font-medium block mb-1">Tipo de Ciclo</label>
+              <select id="topic-cycle-type" class="w-full bg-white border border-sky-300 rounded-lg px-2 py-1 text-xs text-slate-800">
                 <option value="carnot">Ciclo de Carnot</option>
                 <option value="brayton">Ciclo Brayton (Turbina Gas)</option>
                 <option value="otto">Ciclo Otto</option>
               </select>
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1"><span>Foco Caliente $T_H$</span><span id="topic-th-val" class="font-mono text-rose-400 font-bold">1200 K</span></label>
-              <input id="topic-th" type="range" min="600" max="1800" step="50" value="1200" class="w-full accent-rose-500" />
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1"><span>Foco Caliente $T_H$</span><span id="topic-th-val" class="font-mono text-rose-600 font-bold">1200 K</span></label>
+              <input id="topic-th" type="range" min="600" max="1800" step="50" value="1200" class="w-full accent-rose-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1"><span>Foco Frío $T_C$</span><span id="topic-tc-val" class="font-mono text-cyan-400 font-bold">300 K</span></label>
-              <input id="topic-tc" type="range" min="200" max="500" step="10" value="300" class="w-full accent-cyan-500" />
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1"><span>Foco Frío $T_C$</span><span id="topic-tc-val" class="font-mono text-sky-700 font-bold">300 K</span></label>
+              <input id="topic-tc" type="range" min="200" max="500" step="10" value="300" class="w-full accent-sky-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700 text-xs flex flex-col justify-center">
-              <div class="flex justify-between"><span class="text-slate-400">Rendimiento $\\eta$:</span><span id="topic-eta-val" class="font-mono text-emerald-400 font-bold">75.0 %</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Trabajo neto:</span><span id="topic-wnet-val" class="font-mono text-amber-400 font-bold">-</span></div>
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm text-xs flex flex-col justify-center">
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Rendimiento $\\eta$:</span><span id="topic-eta-val" class="font-mono text-emerald-700 font-bold">75.0 %</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Trabajo neto:</span><span id="topic-wnet-val" class="font-mono text-amber-700 font-bold">-</span></div>
             </div>
           </div>
-          <canvas id="canvas-topic-cycles" width="760" height="290" class="w-full rounded-xl border border-slate-800 bg-slate-950"></canvas>
+          <canvas id="canvas-topic-cycles" width="760" height="290" class="w-full rounded-xl border border-sky-200 bg-sky-50 shadow-inner"></canvas>
         </div>
       `;
       this.cycles.init(document.getElementById('canvas-topic-cycles'), {
@@ -108,24 +108,24 @@ window.TermoSimulations = {
       containerEl.innerHTML = `
         <div class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1"><span>Rel. Presiones $r_p$</span><span id="topic-turbo-rp-val" class="font-mono text-cyan-400 font-bold">5.0</span></label>
-              <input id="topic-turbo-rp" type="range" min="2" max="15" step="0.5" value="5" class="w-full accent-cyan-500" />
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1"><span>Rel. Presiones $r_p$</span><span id="topic-turbo-rp-val" class="font-mono text-sky-700 font-bold">5.0</span></label>
+              <input id="topic-turbo-rp" type="range" min="2" max="15" step="0.5" value="5" class="w-full accent-sky-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1"><span>Rend. Compresor $\\eta_C$</span><span id="topic-turbo-etac-val" class="font-mono text-blue-400 font-bold">85 %</span></label>
-              <input id="topic-turbo-etac" type="range" min="0.65" max="0.98" step="0.01" value="0.85" class="w-full accent-blue-500" />
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1"><span>Rend. Compresor $\\eta_C$</span><span id="topic-turbo-etac-val" class="font-mono text-blue-700 font-bold">85 %</span></label>
+              <input id="topic-turbo-etac" type="range" min="0.65" max="0.98" step="0.01" value="0.85" class="w-full accent-blue-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1"><span>Rend. Turbina $\\eta_T$</span><span id="topic-turbo-etat-val" class="font-mono text-purple-400 font-bold">90 %</span></label>
-              <input id="topic-turbo-etat" type="range" min="0.70" max="0.98" step="0.01" value="0.90" class="w-full accent-purple-500" />
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1"><span>Rend. Turbina $\\eta_T$</span><span id="topic-turbo-etat-val" class="font-mono text-purple-700 font-bold">90 %</span></label>
+              <input id="topic-turbo-etat" type="range" min="0.70" max="0.98" step="0.01" value="0.90" class="w-full accent-purple-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700 text-xs space-y-1">
-              <div class="flex justify-between"><span class="text-slate-400">Potencia Neta:</span><span id="topic-turbo-wnet" class="font-mono text-emerald-400 font-bold">-</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Rend. Global:</span><span id="topic-turbo-eta" class="font-mono text-amber-400 font-bold">-</span></div>
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm text-xs space-y-1">
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Potencia Neta:</span><span id="topic-turbo-wnet" class="font-mono text-emerald-700 font-bold">-</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Rend. Global:</span><span id="topic-turbo-eta" class="font-mono text-amber-700 font-bold">-</span></div>
             </div>
           </div>
-          <canvas id="canvas-topic-turbo" width="760" height="260" class="w-full rounded-xl border border-slate-800 bg-slate-950"></canvas>
+          <canvas id="canvas-topic-turbo" width="760" height="260" class="w-full rounded-xl border border-sky-200 bg-sky-50 shadow-inner"></canvas>
         </div>
       `;
       this.turbomachinery.init(document.getElementById('canvas-topic-turbo'), {
@@ -138,20 +138,20 @@ window.TermoSimulations = {
       containerEl.innerHTML = `
         <div class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1"><span>Temperatura Reducida $T/T_c$</span><span id="sim-rg-tr-val" class="font-mono text-cyan-400 font-bold">1.05</span></label>
-              <input id="sim-rg-tr" type="range" min="0.80" max="1.60" step="0.05" value="1.05" class="w-full accent-cyan-500" />
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1"><span>Temperatura Reducida $T/T_c$</span><span id="sim-rg-tr-val" class="font-mono text-sky-700 font-bold">1.05</span></label>
+              <input id="sim-rg-tr" type="range" min="0.80" max="1.60" step="0.05" value="1.05" class="w-full accent-sky-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1"><span>Presión Reducida $p/p_c$</span><span id="sim-rg-pr-val" class="font-mono text-amber-400 font-bold">1.00</span></label>
-              <input id="sim-rg-pr" type="range" min="0.1" max="3.0" step="0.1" value="1.0" class="w-full accent-amber-500" />
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1"><span>Presión Reducida $p/p_c$</span><span id="sim-rg-pr-val" class="font-mono text-amber-700 font-bold">1.00</span></label>
+              <input id="sim-rg-pr" type="range" min="0.1" max="3.0" step="0.1" value="1.0" class="w-full accent-amber-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700 text-xs space-y-1">
-              <div class="flex justify-between"><span class="text-slate-400">Factor $Z$ (VdW):</span><span id="sim-rg-z" class="font-mono text-emerald-400 font-bold">0.375</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Régimen:</span><span id="sim-rg-desc" class="font-bold text-purple-300">Atracción dominante (Z &lt; 1)</span></div>
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm text-xs space-y-1">
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Factor $Z$ (VdW):</span><span id="sim-rg-z" class="font-mono text-emerald-700 font-bold">0.375</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Régimen:</span><span id="sim-rg-desc" class="font-bold text-purple-700">Atracción dominante (Z &lt; 1)</span></div>
             </div>
           </div>
-          <canvas id="canvas-sim-realgas" width="760" height="270" class="w-full rounded-xl border border-slate-800 bg-slate-950"></canvas>
+          <canvas id="canvas-sim-realgas" width="760" height="270" class="w-full rounded-xl border border-sky-200 bg-sky-50 shadow-inner"></canvas>
         </div>
       `;
       this.realgas.init(document.getElementById('canvas-sim-realgas'));
@@ -159,24 +159,24 @@ window.TermoSimulations = {
       containerEl.innerHTML = `
         <div class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1"><span>Presión $p$</span><span id="sim-ph-p-val" class="font-mono text-cyan-400 font-bold">1.0 bar</span></label>
-              <input id="sim-ph-p" type="range" min="0.2" max="15.0" step="0.2" value="1.0" class="w-full accent-cyan-500" />
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1"><span>Presión $p$</span><span id="sim-ph-p-val" class="font-mono text-sky-700 font-bold">1.0 bar</span></label>
+              <input id="sim-ph-p" type="range" min="0.2" max="15.0" step="0.2" value="1.0" class="w-full accent-sky-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700">
-              <label class="flex justify-between text-xs text-slate-300 mb-1"><span>Título de vapor $x$</span><span id="sim-ph-x-val" class="font-mono text-amber-400 font-bold">0.50</span></label>
-              <input id="sim-ph-x" type="range" min="0" max="1" step="0.02" value="0.50" class="w-full accent-amber-500" />
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm">
+              <label class="flex justify-between text-xs text-slate-700 font-semibold mb-1"><span>Título de vapor $x$</span><span id="sim-ph-x-val" class="font-mono text-amber-700 font-bold">0.50</span></label>
+              <input id="sim-ph-x" type="range" min="0" max="1" step="0.02" value="0.50" class="w-full accent-amber-600" />
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700 text-xs space-y-1">
-              <div class="flex justify-between"><span class="text-slate-400">$T_{sat}(p)$:</span><span id="sim-ph-tsat" class="font-mono text-rose-400 font-bold">99.6 °C</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Volumen $v$:</span><span id="sim-ph-v" class="font-mono text-emerald-400 font-bold">0.847 m³/kg</span></div>
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm text-xs space-y-1">
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">$T_{sat}(p)$:</span><span id="sim-ph-tsat" class="font-mono text-rose-600 font-bold">99.6 °C</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Volumen $v$:</span><span id="sim-ph-v" class="font-mono text-emerald-700 font-bold">0.847 m³/kg</span></div>
             </div>
-            <div class="p-3 rounded-xl bg-slate-800/70 border border-slate-700 text-xs space-y-1">
-              <div class="flex justify-between"><span class="text-slate-400">Fracción Líq.:</span><span id="sim-ph-liq" class="font-mono text-blue-400 font-bold">50 %</span></div>
-              <div class="flex justify-between"><span class="text-slate-400">Fracción Vap.:</span><span id="sim-ph-vap" class="font-mono text-purple-400 font-bold">50 %</span></div>
+            <div class="p-3 rounded-xl bg-sky-50/95 border border-sky-200 shadow-sm text-xs space-y-1">
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Fracción Líq.:</span><span id="sim-ph-liq" class="font-mono text-blue-700 font-bold">50 %</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-medium">Fracción Vap.:</span><span id="sim-ph-vap" class="font-mono text-purple-700 font-bold">50 %</span></div>
             </div>
           </div>
-          <canvas id="canvas-sim-phase" width="760" height="270" class="w-full rounded-xl border border-slate-800 bg-slate-950"></canvas>
+          <canvas id="canvas-sim-phase" width="760" height="270" class="w-full rounded-xl border border-sky-200 bg-sky-50 shadow-inner"></canvas>
         </div>
       `;
       this.phase.init(document.getElementById('canvas-sim-phase'));
@@ -210,21 +210,21 @@ window.TermoSimulations = {
       if (wallValEl) wallValEl.textContent = this.wall === 'diatermana' ? 'Diatérmana' : 'Adiabática';
 
       let regime = '';
-      let regimeCol = '#34d399';
+      let regimeCol = '#059669';
       if (tp < this.tauM * 5) {
         regime = 'Desequilibrio total (Onda de choque, fuertemente irreversible)';
-        regimeCol = '#f43f5e';
+        regimeCol = '#dc2626';
       } else if (this.wall === 'adiabatica' || tp < this.tauT * 0.3) {
         regime = 'τ_t ≫ t_p ≫ τ_m → ADIABÁTICO (Q = 0) + Eq. Mecánico';
-        regimeCol = '#fbbf24';
+        regimeCol = '#d97706';
       } else {
         regime = 't_p ≫ τ_t ≫ τ_m → ISOTERMO (T = T_ent) + Cuasiestático';
-        regimeCol = '#34d399';
+        regimeCol = '#059669';
       }
       const regEl = document.getElementById('sim-rel-regime');
       if (regEl) { regEl.textContent = regime; regEl.style.color = regimeCol; }
 
-      ctx.fillStyle = '#070c18';
+      ctx.fillStyle = '#f0f9ff';
       ctx.fillRect(0, 0, w, h);
 
       // Eje logarítmico de tiempos: -5 a +3
@@ -232,11 +232,11 @@ window.TermoSimulations = {
       const xMap = (lg) => padX + ((lg + 5) / 8) * (w - 2 * padX);
 
       // Zonas coloreadas
-      ctx.fillStyle = 'rgba(244, 63, 94, 0.14)';
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.12)';
       ctx.fillRect(xMap(-5), 40, xMap(-3.5) - xMap(-5), h - 90);
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.12)';
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
       ctx.fillRect(xMap(-3.5), 40, xMap(0.6) - xMap(-3.5), h - 90);
-      ctx.fillStyle = 'rgba(52, 211, 153, 0.14)';
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.12)';
       ctx.fillRect(xMap(0.6), 40, xMap(3) - xMap(0.6), h - 90);
 
       // Línea base
@@ -252,7 +252,7 @@ window.TermoSimulations = {
         const x = xMap(lg);
         ctx.strokeStyle = '#64748b';
         ctx.beginPath(); ctx.moveTo(x, yLine - 6); ctx.lineTo(x, yLine + 6); ctx.stroke();
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = '#475569';
         ctx.font = '11px JetBrains Mono, monospace';
         ctx.fillText(`10^${lg}s`, x - 14, yLine + 24);
       }
@@ -268,23 +268,23 @@ window.TermoSimulations = {
         ctx.font = 'bold 12px Inter, sans-serif';
         ctx.fillText(label, x - 30, yOff);
       };
-      drawMarker(-4, 'τ_m (10⁻⁴ s)', '#38bdf8', 32);
-      drawMarker(1, 'τ_t (10 s)', '#a855f7', 32);
+      drawMarker(-4, 'τ_m (10⁻⁴ s)', '#0369a1', 32);
+      drawMarker(1, 'τ_t (10 s)', '#6d28d9', 32);
 
       // Marcador móvil t_p
       const xTp = xMap(this.logTp);
       ctx.fillStyle = regimeCol;
       ctx.beginPath(); ctx.arc(xTp, yLine, 9, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.stroke();
       ctx.font = 'bold 13px Inter, sans-serif';
       ctx.fillText(`t_p`, xTp - 8, yLine - 16);
 
       // Etiquetas de zona
-      ctx.fillStyle = '#fda4af'; ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = '#be123c'; ctx.font = 'bold 11px Inter, sans-serif';
       ctx.fillText('Choque / Irrev.', xMap(-4.9), h - 22);
-      ctx.fillStyle = '#fcd34d';
+      ctx.fillStyle = '#b45309';
       ctx.fillText('Zona Adiabática (τ_t ≫ t_p ≫ τ_m)', xMap(-2.4), h - 22);
-      ctx.fillStyle = '#6ee7b7';
+      ctx.fillStyle = '#047857';
       ctx.fillText(this.wall === 'diatermana' ? 'Zona Isoterma (t_p ≫ τ_t)' : 'Adiabática por pared', xMap(0.9), h - 22);
     }
   },
@@ -396,24 +396,24 @@ window.TermoSimulations = {
       const { canvas, ctx } = this;
       if (!canvas || !ctx) return;
       const w = canvas.width, h = canvas.height;
-      ctx.fillStyle = '#0f172a';
+      ctx.fillStyle = '#f0f9ff';
       ctx.fillRect(0, 0, w, h);
       const midX = w / 2;
       this.drawPV(0, 0, midX, h);
       this.drawTS(midX, 0, midX, h);
-      ctx.strokeStyle = '#334155';
+      ctx.strokeStyle = '#bae6fd';
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(midX, 10); ctx.lineTo(midX, h - 10); ctx.stroke();
     },
 
     drawPV(x0, y0, pw, ph) {
       const ctx = this.ctx, pad = 42, gw = pw - pad * 2, gh = ph - pad * 2;
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(x0 + pad, y0 + pad); ctx.lineTo(x0 + pad, y0 + ph - pad); ctx.lineTo(x0 + pw - pad / 2, y0 + ph - pad); ctx.stroke();
-      ctx.fillStyle = '#94a3b8'; ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = '#475569'; ctx.font = '11px Inter, sans-serif';
       ctx.fillText('p [kPa]', x0 + pad + 4, y0 + pad - 8);
       ctx.fillText('v [m³/kg]', x0 + pw - pad - 10, y0 + ph - pad + 22);
-      ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillStyle = '#0369a1';
       ctx.fillText(`p-v (${this.cycleType.toUpperCase()})`, x0 + pad + 15, y0 + pad + 12);
 
       const tScale = Math.min(1, Math.max(0.3, (this.TH - this.TC) / 1400));
@@ -426,7 +426,7 @@ window.TermoSimulations = {
         pts = [{ v: 0.85, p: 0.15, name: '1' }, { v: 0.25, p: 0.48, name: '2' }, { v: 0.25, p: 0.48 + 0.4*tScale, name: '3' }, { v: 0.85, p: 0.30, name: '4' }];
       }
       const mapX = (v) => x0 + pad + v * gw, mapY = (p) => y0 + ph - pad - p * gh;
-      ctx.fillStyle = 'rgba(14, 165, 233, 0.15)';
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.18)';
       ctx.beginPath(); ctx.moveTo(mapX(pts[0].v), mapY(pts[0].p));
       for (let i = 1; i < pts.length; i++) ctx.lineTo(mapX(pts[i].v), mapY(pts[i].p));
       ctx.closePath(); ctx.fill();
@@ -438,25 +438,25 @@ window.TermoSimulations = {
 
       pts.forEach((pt) => {
         const px = mapX(pt.v), py = mapY(pt.p);
-        ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.fillText(pt.name, px + 7, py - 5);
+        ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.fillText(pt.name, px + 7, py - 5);
       });
 
       const t = (this.animTime % 4), seg = Math.floor(t), segT = t - seg;
       const pA = pts[seg], pB = pts[(seg + 1) % 4];
-      ctx.fillStyle = '#fbbf24'; ctx.beginPath();
+      ctx.fillStyle = '#d97706'; ctx.beginPath();
       ctx.arc(mapX(pA.v + (pB.v - pA.v) * segT), mapY(pA.p + (pB.p - pA.p) * segT), 5.5, 0, Math.PI * 2);
       ctx.fill();
     },
 
     drawTS(x0, y0, pw, ph) {
       const ctx = this.ctx, pad = 42, gw = pw - pad * 2, gh = ph - pad * 2;
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(x0 + pad, y0 + pad); ctx.lineTo(x0 + pad, y0 + ph - pad); ctx.lineTo(x0 + pw - pad / 2, y0 + ph - pad); ctx.stroke();
-      ctx.fillStyle = '#94a3b8'; ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = '#475569'; ctx.font = '11px Inter, sans-serif';
       ctx.fillText('T [K]', x0 + pad + 4, y0 + pad - 8);
       ctx.fillText('s [kJ/kgK]', x0 + pw - pad - 15, y0 + ph - pad + 22);
-      ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillStyle = '#a855f7';
+      ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillStyle = '#6d28d9';
       ctx.fillText(`T-s (${this.cycleType.toUpperCase()})`, x0 + pad + 15, y0 + pad + 12);
 
       const tTop = Math.min(0.92, Math.max(0.35, this.TH / 1800));
@@ -474,15 +474,15 @@ window.TermoSimulations = {
       ctx.beginPath(); ctx.moveTo(mapX(pts[0].s), mapY(pts[0].T));
       for (let i = 1; i < pts.length; i++) ctx.lineTo(mapX(pts[i].s), mapY(pts[i].T));
       ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(mapX(pts[0].s), mapY(pts[0].T));
       for (let i = 1; i < pts.length; i++) ctx.lineTo(mapX(pts[i].s), mapY(pts[i].T));
       ctx.closePath(); ctx.stroke();
 
       pts.forEach((pt) => {
         const px = mapX(pt.s), py = mapY(pt.T);
-        ctx.fillStyle = '#c084fc'; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.fillText(pt.name, px + 7, py - 5);
+        ctx.fillStyle = '#7c3aed'; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.fillText(pt.name, px + 7, py - 5);
       });
     }
   },
@@ -606,7 +606,7 @@ window.TermoSimulations = {
       const elTope = document.getElementById(this.ids.topeId);
       if (elTope) {
         elTope.textContent = (this.pistonPos >= maxStopPos - 0.005) ? 'EN TOPE RÍGIDO' : 'LIBRE';
-        elTope.className = (this.pistonPos >= maxStopPos - 0.005) ? 'text-amber-400 font-bold' : 'text-emerald-400 font-bold';
+        elTope.className = (this.pistonPos >= maxStopPos - 0.005) ? 'text-amber-700 font-bold' : 'text-emerald-700 font-bold';
       }
     },
 
@@ -614,12 +614,12 @@ window.TermoSimulations = {
       const { canvas, ctx } = this;
       if (!canvas || !ctx) return;
       const w = canvas.width, h = canvas.height;
-      ctx.fillStyle = '#0b1329'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#e0f2fe'; ctx.fillRect(0, 0, w, h);
       const cylX = w * 0.08, cylY = h * 0.22, cylW = w * 0.84, cylH = h * 0.56;
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(cylX - 14, cylY - 14, cylW + 28, cylH + 28);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(cylX, cylY, cylW, cylH);
+      ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cylX - 14, cylY - 14, cylW + 28, cylH + 28);
+      ctx.fillStyle = '#f8fafc'; ctx.fillRect(cylX, cylY, cylW, cylH);
 
-      ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
       for (let ix = cylX - 10; ix < cylX + cylW + 15; ix += 18) {
         ctx.beginPath(); ctx.moveTo(ix, cylY - 14); ctx.lineTo(ix + 12, cylY); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(ix, cylY + cylH); ctx.lineTo(ix + 12, cylY + cylH + 14); ctx.stroke();
@@ -638,21 +638,21 @@ window.TermoSimulations = {
       });
 
       const pistonThick = 24;
-      ctx.fillStyle = '#94a3b8'; ctx.fillRect(pX - pistonThick / 2, cylY, pistonThick, cylH);
-      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(pX - pistonThick / 2, cylY, pistonThick, cylH);
+      ctx.fillStyle = '#64748b'; ctx.fillRect(pX - pistonThick / 2, cylY, pistonThick, cylH);
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2; ctx.strokeRect(pX - pistonThick / 2, cylY, pistonThick, cylH);
       ctx.fillStyle = '#ef4444';
       ctx.fillRect(pX - pistonThick / 2, cylY - 3, pistonThick, 6);
       ctx.fillRect(pX - pistonThick / 2, cylY + cylH - 3, pistonThick, 6);
 
-      ctx.fillStyle = '#64748b'; ctx.fillRect(pX + pistonThick / 2, cylY + cylH / 2 - 8, cylW * 0.4, 16);
+      ctx.fillStyle = '#475569'; ctx.fillRect(pX + pistonThick / 2, cylY + cylH / 2 - 8, cylW * 0.4, 16);
       const springStartX = pX + pistonThick / 2, springEndX = cylX + cylW * 0.78, springY = cylY + cylH / 2, coils = 12, springLen = springEndX - springStartX;
-      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(springStartX, springY);
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(springStartX, springY);
       for (let c = 0; c <= coils; c++) ctx.lineTo(springStartX + (c / coils) * springLen, springY + (c % 2 === 0 ? -14 : 14));
       ctx.lineTo(springEndX, springY); ctx.stroke();
 
       const stopX = cylX + 0.65 * cylW;
       ctx.fillStyle = '#f59e0b'; ctx.fillRect(stopX, cylY, 12, 26); ctx.fillRect(stopX, cylY + cylH - 26, 12, 26);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 10px Inter, sans-serif'; ctx.fillText('TOPE', stopX - 4, cylY + 38);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 10px Inter, sans-serif'; ctx.fillText('TOPE', stopX - 4, cylY + 38);
 
       if (this.fExt > 0) {
         ctx.strokeStyle = '#ef4444'; ctx.fillStyle = '#ef4444'; ctx.lineWidth = 4;
@@ -662,7 +662,7 @@ window.TermoSimulations = {
         ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillText(`F_ext = ${this.fExt.toFixed(1)} kN`, arrowX - 60, springY - 48);
       }
       if (this.heatInput > 300) {
-        ctx.fillStyle = '#ea580c'; ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillText('🔥 Fuente Térmica Q_in', cylX + 25, cylY + cylH + 26);
+        ctx.fillStyle = '#c2410c'; ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillText('🔥 Fuente Térmica Q_in', cylX + 25, cylY + cylH + 26);
       }
     }
   },
@@ -705,7 +705,7 @@ window.TermoSimulations = {
       const elWnet = document.getElementById(this.ids.wnetId); if (elWnet) elWnet.textContent = (wNet / 1e6).toFixed(2) + ' MW';
       const elEta = document.getElementById(this.ids.etaId); if (elEta) elEta.textContent = (etaGlobal * 100).toFixed(1) + ' %';
 
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#f0f9ff'; ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = '#475569'; ctx.fillRect(w * 0.25, h * 0.48, w * 0.45, 12);
 
       ctx.fillStyle = '#0284c7'; ctx.beginPath(); ctx.moveTo(w*0.20, h*0.30); ctx.lineTo(w*0.30, h*0.38); ctx.lineTo(w*0.30, h*0.62); ctx.lineTo(w*0.20, h*0.70); ctx.closePath(); ctx.fill();
@@ -717,12 +717,12 @@ window.TermoSimulations = {
       ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.moveTo(w*0.78, h*0.40); ctx.lineTo(w*0.90, h*0.45); ctx.lineTo(w*0.90, h*0.55); ctx.lineTo(w*0.78, h*0.60); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#ffffff'; ctx.fillText('Tobera', w * 0.81, h * 0.52);
 
-      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(w * 0.10, h * 0.50); ctx.lineTo(w * 0.19, h * 0.50); ctx.stroke();
-      ctx.fillStyle = '#38bdf8'; ctx.font = '11px Inter, sans-serif'; ctx.fillText(`T1=290 K`, w * 0.08, h * 0.43);
-      ctx.fillStyle = '#93c5fd'; ctx.fillText(`T2=${T2.toFixed(0)} K`, w * 0.31, h * 0.48);
-      ctx.fillStyle = '#fb923c'; ctx.fillText(`T3=1300 K`, w * 0.54, h * 0.28);
-      ctx.fillStyle = '#c084fc'; ctx.fillText(`T4=${T4.toFixed(0)} K`, w * 0.72, h * 0.42);
+      ctx.fillStyle = '#0369a1'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.fillText(`T1=290 K`, w * 0.08, h * 0.43);
+      ctx.fillStyle = '#1d4ed8'; ctx.fillText(`T2=${T2.toFixed(0)} K`, w * 0.31, h * 0.48);
+      ctx.fillStyle = '#c2410c'; ctx.fillText(`T3=1300 K`, w * 0.54, h * 0.28);
+      ctx.fillStyle = '#6d28d9'; ctx.fillText(`T4=${T4.toFixed(0)} K`, w * 0.72, h * 0.42);
       ctx.strokeStyle = '#ea580c'; ctx.beginPath(); ctx.moveTo(w * 0.30, h * 0.40); ctx.lineTo(w * 0.38, h * 0.32); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(w * 0.54, h * 0.32); ctx.lineTo(w * 0.60, h * 0.40); ctx.stroke();
       ctx.strokeStyle = '#10b981'; ctx.beginPath(); ctx.moveTo(w * 0.72, h * 0.50); ctx.lineTo(w * 0.78, h * 0.50); ctx.stroke();
@@ -747,13 +747,13 @@ window.TermoSimulations = {
       const { canvas, ctx } = this;
       if (!canvas || !ctx) return;
       const w = canvas.width, h = canvas.height;
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#f0f9ff'; ctx.fillRect(0, 0, w, h);
 
       // En variables reducidas VdW: Pr = 8*Tr/(3*vr - 1) - 3/vr^2
       const pad = 45, gw = w - pad * 2, gh = h - pad * 2;
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(pad, pad); ctx.lineTo(pad, h - pad); ctx.lineTo(w - pad, h - pad); ctx.stroke();
-      ctx.fillStyle = '#94a3b8'; ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = '#475569'; ctx.font = '11px Inter, sans-serif';
       ctx.fillText('p_r = p/p_c', pad + 6, pad - 8);
       ctx.fillText('v_r = v/v_c', w - pad - 45, h - pad + 20);
 
@@ -767,12 +767,12 @@ window.TermoSimulations = {
       ctx.clip();
 
       // Línea horizontal Pr seleccionada
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.35)'; ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(217, 119, 6, 0.55)'; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(pad, mapY(this.Pr)); ctx.lineTo(w - pad, mapY(this.Pr)); ctx.stroke();
       ctx.setLineDash([]);
 
       // Curva Gas Ideal: Pr = 8*Tr/(3*vr)
-      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
       ctx.beginPath();
       for (let i = 0; i <= 100; i++) {
         const vr = 0.50 + (i / 100) * 3.50;
@@ -783,7 +783,7 @@ window.TermoSimulations = {
       ctx.stroke(); ctx.setLineDash([]);
 
       // Curva Van der Waals
-      ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 3;
+      ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 3;
       ctx.beginPath();
       let bestVr = 1.0, bestDiff = 1e9;
       for (let i = 0; i <= 150; i++) {
@@ -804,14 +804,14 @@ window.TermoSimulations = {
       const zEl = document.getElementById('sim-rg-z'); if (zEl) zEl.textContent = Z.toFixed(3);
       const descEl = document.getElementById('sim-rg-desc');
       if (descEl) {
-        if (Z < 0.96) { descEl.textContent = 'Atracción dominante (Z < 1)'; descEl.style.color = '#c084fc'; }
-        else if (Z > 1.04) { descEl.textContent = 'Covolumen repulsivo (Z > 1)'; descEl.style.color = '#fbbf24'; }
-        else { descEl.textContent = 'Cercano a Gas Ideal (Z ≈ 1)'; descEl.style.color = '#34d399'; }
+        if (Z < 0.96) { descEl.textContent = 'Atracción dominante (Z < 1)'; descEl.style.color = '#7c3aed'; }
+        else if (Z > 1.04) { descEl.textContent = 'Covolumen repulsivo (Z > 1)'; descEl.style.color = '#b45309'; }
+        else { descEl.textContent = 'Cercano a Gas Ideal (Z ≈ 1)'; descEl.style.color = '#059669'; }
       }
 
       // Leyenda
-      ctx.fillStyle = '#38bdf8'; ctx.font = '12px Inter, sans-serif'; ctx.fillText('--- Gas Ideal (Z=1)', w - 210, pad + 15);
-      ctx.fillStyle = '#c084fc'; ctx.fillText('— Van der Waals', w - 210, pad + 34);
+      ctx.fillStyle = '#0284c7'; ctx.font = 'bold 12px Inter, sans-serif'; ctx.fillText('--- Gas Ideal (Z=1)', w - 210, pad + 15);
+      ctx.fillStyle = '#7c3aed'; ctx.fillText('— Van der Waals', w - 210, pad + 34);
     }
   },
 
@@ -832,7 +832,7 @@ window.TermoSimulations = {
       const { canvas, ctx } = this;
       if (!canvas || !ctx) return;
       const w = canvas.width, h = canvas.height;
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#f0f9ff'; ctx.fillRect(0, 0, w, h);
 
       // Aproximación realista para agua saturada entre 0.2 y 15 bar
       const tSatC = 100 * Math.pow(this.pBar, 0.235);
@@ -846,9 +846,9 @@ window.TermoSimulations = {
       const vpEl = document.getElementById('sim-ph-vap'); if (vpEl) vpEl.textContent = (this.xTitle * 100).toFixed(0) + ' %';
 
       const pad = 45, gw = w - pad * 2, gh = h - pad * 2;
-      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+      ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(pad, pad); ctx.lineTo(pad, h - pad); ctx.lineTo(w - pad, h - pad); ctx.stroke();
-      ctx.fillStyle = '#94a3b8'; ctx.font = '11px Inter, sans-serif';
+      ctx.fillStyle = '#475569'; ctx.font = '11px Inter, sans-serif';
       ctx.fillText('T [°C]', pad + 6, pad - 8);
       ctx.fillText('s o log(v) [Estado Bifásico]', w - pad - 140, h - pad + 20);
 
@@ -856,14 +856,14 @@ window.TermoSimulations = {
       const mapX = (u) => pad + u * gw;
       const mapY = (Tnorm) => h - pad - Tnorm * gh;
 
-      ctx.fillStyle = 'rgba(6, 182, 212, 0.12)';
+      ctx.fillStyle = 'rgba(14, 165, 233, 0.14)';
       ctx.beginPath();
       ctx.moveTo(mapX(0.12), mapY(0.1));
       ctx.bezierCurveTo(mapX(0.25), mapY(0.75), mapX(0.42), mapY(0.92), mapX(0.48), mapY(0.92));
       ctx.bezierCurveTo(mapX(0.55), mapY(0.92), mapX(0.75), mapY(0.70), mapX(0.88), mapY(0.1));
       ctx.closePath(); ctx.fill();
 
-      ctx.strokeStyle = '#06b6d4'; ctx.lineWidth = 3;
+      ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(mapX(0.12), mapY(0.1));
       ctx.bezierCurveTo(mapX(0.25), mapY(0.75), mapX(0.42), mapY(0.92), mapX(0.48), mapY(0.92));
@@ -872,7 +872,7 @@ window.TermoSimulations = {
 
       // Punto crítico
       ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.arc(mapX(0.48), mapY(0.92), 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fda4af'; ctx.font = '11px Inter, sans-serif'; ctx.fillText('Punto Crítico (x indet.)', mapX(0.49), mapY(0.92) - 8);
+      ctx.fillStyle = '#be123c'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.fillText('Punto Crítico (x indet.)', mapX(0.49), mapY(0.92) - 8);
 
       // Isóbara actual dentro de la campana
       const Tnorm = Math.min(0.82, Math.max(0.15, (tSatC - 40) / 200));
@@ -881,16 +881,16 @@ window.TermoSimulations = {
       const uCurrent = uLeft + this.xTitle * (uRight - uLeft);
 
       // Línea horizontal de cambio de fase
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
+      ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(mapX(uLeft), mapY(Tnorm)); ctx.lineTo(mapX(uRight), mapY(Tnorm)); ctx.stroke();
 
       // Puntos x=0, x=1 y x actual
       ctx.fillStyle = '#3b82f6'; ctx.beginPath(); ctx.arc(mapX(uLeft), mapY(Tnorm), 5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#a855f7'; ctx.beginPath(); ctx.arc(mapX(uRight), mapY(Tnorm), 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(mapX(uCurrent), mapY(Tnorm), 7, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(mapX(uCurrent), mapY(Tnorm), 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.5; ctx.stroke();
 
-      ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px Inter, sans-serif';
       ctx.fillText(`x=${this.xTitle.toFixed(2)}`, mapX(uCurrent) - 16, mapY(Tnorm) - 12);
     }
   }

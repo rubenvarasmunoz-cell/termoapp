@@ -1,177 +1,830 @@
 [
   {
     "id": 1,
-    "title": "Tema 1: Conceptos Fundamentales y Definiciones",
-    "description": "Sistemas termodinámicos, fronteras, propiedades intensivas y extensivas, equilibrio y tiempos de relajación.",
+    "title": "Tema 1: Introducción, Conceptos y Definiciones",
+    "description": "Sistemas termodinámicos y fronteras, propiedades extensivas/intensivas, equilibrio, procesos cuasiestáticos, tiempos de relajación, principio cero, temperatura y presión.",
     "simId": "relaxation",
     "simTitle": "Simulador de Tiempos de Relajación (τ_m, τ_t vs t_p)",
+    "formularioResumen": [
+      {
+        "nombre": "Densidad y volumen específico",
+        "latex": "\\rho = \\frac{m}{V}, \\qquad v = \\frac{V}{m} = \\frac{1}{\\rho}, \\qquad \\bar{v} = \\frac{V}{n} = M v",
+        "nota": "Propiedades intensivas independientes de la masa"
+      },
+      {
+        "nombre": "Cantidad de materia y masa molar",
+        "latex": "m = n \\cdot M, \\qquad y = \\frac{Y}{m}, \\qquad \\bar{y} = \\frac{Y}{n} = M y",
+        "nota": "Relación entre magnitudes extensivas, específicas y molares"
+      },
+      {
+        "nombre": "Propiedades cíclicas (función de estado)",
+        "latex": "\\oint dY = 0 \\iff \\Delta Y = Y_2 - Y_1 \\text{ (independiente del camino)}",
+        "nota": "Válido para p, T, v, u, h, s; NO para Q ni W"
+      },
+      {
+        "nombre": "Criterios de tiempos de relajación",
+        "latex": "\\tau_m \\sim \\frac{L}{a}, \\qquad \\tau_t \\sim \\frac{L^2}{\\alpha}; \\qquad t_p \\gg \\tau_t \\gg \\tau_m \\implies \\text{Isoterma}, \\qquad \\tau_t \\gg t_p \\gg \\tau_m \\implies \\text{Adiabática } (Q=0)",
+        "nota": "L: longitud característica; a: velocidad del sonido; α: difusividad térmica"
+      },
+      {
+        "nombre": "Escala termométrica de gas ideal y conversiones",
+        "latex": "T = 273.16 \\lim_{p_{pt}\\to 0}\\frac{p}{p_{pt}}, \\qquad T[\\text{K}] = t[^\\circ\\text{C}] + 273.15, \\qquad T[^\\circ\\text{R}] = 1.8\\,T[\\text{K}], \\qquad t[^\\circ\\text{F}] = 1.8\\,t[^\\circ\\text{C}] + 32",
+        "nota": "Punto triple del agua: 273.16 K (0.01 °C)"
+      },
+      {
+        "nombre": "Presión absoluta, manométrica e hidrostática",
+        "latex": "p_{abs} = p_{atm} + p_{man}, \\qquad p_{vac} = p_{atm} - p_{abs}, \\qquad \\frac{dp}{dz} = -\\rho g \\implies \\Delta p = \\rho g h",
+        "nota": "Para fluidos incompresibles en reposo bajo gravedad"
+      }
+    ],
     "sections": [
       {
-        "title": "1.1. Sistema Termodinámico y Tipos de Fronteras",
-        "content": "Un **sistema termodinámico** es la porción de materia o región espacial elegida para su análisis, separada del **entorno** por una **frontera** real o imaginaria.\n- **Sistema Cerrado:** Masa fija dentro de la frontera; solo cruza energía (calor o trabajo).\n- **Sistema Abierto (Volumen de Control):** Permite flujo másico y energético a través de su superficie de control.\n- **Pared Adiabática vs Diatérmana:** La pared adiabática impide el intercambio de calor ($Q=0$); la diatérmana permite el atemperamiento térmico.",
-        "formula": "m_{sist} = \\text{cte} \\; (\\text{Cerrado}) \\qquad \\frac{dm}{dt} = \\sum \\dot{m}_{in} - \\sum \\dot{m}_{out} \\; (\\text{Abierto})"
+        "title": "1.1. Alcance de la Termodinámica, Sistema y Fronteras",
+        "content": "La Termodinámica estudia las transformaciones de la energía y las propiedades de equilibrio de la materia desde un enfoque macroscópico (fenomenológico), complementario al enfoque estadístico microscópico.\n- **Sistema termodinámico:** Porción de materia o región espacial elegida para su estudio. El resto del universo constituye el **entorno** o medio exterior.\n- **Frontera (superficie de control):** Superficie real o imaginaria, fija o deformable, que separa el sistema de su entorno.\n- **Sistema Cerrado (Masa de Control):** Su frontera es impermeable a la materia ($m_{sist} = \\text{cte}$); solo intercambia energía en forma de calor y trabajo.\n- **Sistema Abierto (Volumen de Control):** Permite el flujo másico a través de secciones permeables además de calor y trabajo.\n- **Sistema Aislado:** No intercambia ni materia, ni calor, ni trabajo con el entorno ($dm=0, Q=0, W=0$).\n- **Pared Adiabática vs Diatérmana:** La pared **adiabática** impide toda interacción térmica ($Q=0$); la **diatérmana** permite el paso de calor hasta alcanzar el equilibrio térmico.",
+        "formulas": [
+          {
+            "label": "Sistema Cerrado (masa constante)",
+            "latex": "m_{sist} = \\text{cte}, \\qquad dm_{sist} = 0"
+          },
+          {
+            "label": "Sistema Abierto (balance másico)",
+            "latex": "\\frac{dm_{VC}}{dt} = \\sum \\dot{m}_e - \\sum \\dot{m}_s"
+          }
+        ]
       },
       {
-        "title": "1.2. Propiedades Intensivas, Extensivas y Estado",
-        "content": "Las **propiedades extensivas** ($V, U, H, S, m$) dependen de la extensión del sistema y son aditivas. Las **propiedades intensivas** ($p, T, \\rho, v=V/m$) son locales e independientes del tamaño del sistema. Por el **Postulado de Estado**, un sistema simple compresible queda determinado por 2 propiedades intensivas independientes.",
-        "formula": "v = \\frac{V}{m} = \\frac{1}{\\rho}, \\qquad u = \\frac{U}{m}, \\qquad h = \\frac{H}{m}"
+        "title": "1.2. Propiedades Extensivas, Intensivas, Específicas y Molares",
+        "content": "El estado macroscópico de un sistema se caracteriza mediante sus **propiedades termodinámicas**, cuyo valor depende exclusivamente del estado actual y no de cómo se alcanzó.\n- **Propiedades Extensivas ($Y$):** Dependen del tamaño o cantidad de materia del sistema y son aditivas ($V, m, n, U, H, S, E_c, E_p$).\n- **Propiedades Intensivas:** Son independientes de la extensión del sistema y están definidas localmente en cada punto ($p, T, \\rho$).\n- **Propiedades Específicas ($y$) y Molares ($\\bar{y}$):** Resultan de dividir cualquier propiedad extensiva entre la masa ($m$) o el número de moles ($n$), pasando a ser intensivas.",
+        "formulas": [
+          {
+            "label": "Propiedad específica y molar",
+            "latex": "y = \\frac{Y}{m}, \\qquad \\bar{y} = \\frac{Y}{n} = M y, \\qquad m = n M"
+          },
+          {
+            "label": "Densidad y volumen específico",
+            "latex": "\\rho = \\frac{m}{V} = \\frac{1}{v}, \\qquad v = \\frac{V}{m}, \\qquad \\bar{v} = \\frac{V}{n} = M v"
+          }
+        ]
       },
       {
-        "title": "1.3. Procesos Cuasiestáticos y Tiempos de Relajación",
-        "content": "Para saber si un proceso real es cuasiestático, isotermo o adiabático se compara el tiempo característico del proceso ($t_p$) con los tiempos internos de relajación mecánico ($\\tau_m \\sim L/a$) y térmico ($\\tau_t \\sim L^2/\\alpha$):\n- **$t_p \\gg \\tau_t \\gg \\tau_m$:** El sistema mantiene equilibrio mecánico y térmico con el entorno. Con paredes diatérmanas y $T_{ent}=\\text{cte}$, la evolución es **Isoterma**.\n- **$\\tau_t \\gg t_p \\gg \\tau_m$:** Hay equilibrio mecánico local pero no da tiempo al intercambio térmico; evolución **Adiabática ($Q=0$)** (e irreversible si existen gradientes o disipación).",
-        "formula": "t_p \\gg \\tau_t \\implies \\text{Isoterma} \\qquad \\tau_t \\gg t_p \\implies Q = 0 \\; (\\text{Adiabática})"
+        "title": "1.3. Estado, Equilibrio, Procesos Cuasiestáticos y Cíclicos",
+        "content": "Un sistema está en **equilibrio termodinámico** cuando no experimenta cambios espontáneos al aislarlo, lo que exige equilibrio simultáneo **mecánico** (sin fuerzas ni presiones desbalanceadas), **térmico** (temperatura uniforme), **de fases** y **químico**.\n- **Proceso:** Sucesión de estados que atraviesa un sistema al pasar de un estado inicial $1$ a otro final $2$. Su representación geométrica es la trayectoria.\n- **Proceso Cuasiestático:** Evoluciona tan lentamente que la desviación respecto al equilibrio es infinitesimal en todo instante (todos los estados intermedios son de equilibrio).\n- **Proceso Reversible:** Proceso cuasiestático y **sin efectos disipativos** (fricción, viscosidad, histéresis, mezclas o saltos finitos de $T$ o $p$), de modo que sistema y entorno pueden volver al estado inicial sin dejar huella en el universo.\n- **Proceso Cíclico:** El estado final coincide exactamente con el inicial ($1 \\equiv 2$), por lo que la variación neta de cualquier propiedad (función de estado) es cero.",
+        "formulas": [
+          {
+            "label": "Condición de diferencial exacta (propiedad Y)",
+            "latex": "\\oint dY = 0 \\implies \\int_1^2 dY = Y_2 - Y_1"
+          },
+          {
+            "label": "Diferencia con magnitudes de proceso (calor y trabajo)",
+            "latex": "\\oint \\delta Q \\neq 0, \\qquad \\oint \\delta W \\neq 0 \\quad \\text{(dependen del camino)}"
+          }
+        ]
+      },
+      {
+        "title": "1.4. Criterio de Tiempos de Relajación (τ_m, τ_t vs t_p)",
+        "content": "En problemas reales de examen (como los del Tema 1), la naturaleza térmica y mecánica de una evolución se determina comparando el **tiempo característico del proceso ($t_p$)** con los tiempos de relajación internos:\n- **Tiempo de relajación mecánico ($\\tau_m$):** Tiempo que tarda una perturbación de presión en propagarse y uniformarse en el sistema ($\\tau_m \\sim L/a$, orden de milisegundos en gases).\n- **Tiempo de relajación térmico ($\\tau_t$):** Tiempo necesario para que el sistema difunda el calor y alcance el equilibrio térmico ($\\tau_t \\sim L^2/\\alpha$, mucho mayor que $\\tau_m$ en gases).\n- **Caso 1 ($t_p \\gg \\tau_t \\gg \\tau_m$):** Proceso cuasiestático completo. Con paredes diatérmanas y ambiente a $T_{\\infty} = \\text{cte}$, da tiempo al atemperamiento en cada instante: **evolución isoterma ($T = T_{\\infty}$)**.\n- **Caso 2 ($\\tau_t \\gg t_p \\gg \\tau_m$):** Hay equilibrio mecánico local, pero el proceso es demasiado rápido para transferir calor apreciable incluso con paredes diatérmanas: **evolución adiabática ($Q = 0$)** e **irreversible** si hay compresión rápida con disipación o gradientes.\n- **Caso 3 ($t_p \\lesssim \\tau_m$):** Proceso violento con ondas de presión/choque y fuerte irreversibilidad.",
+        "formulas": [
+          {
+            "label": "Órdenes de magnitud de relajación",
+            "latex": "\\tau_m \\sim \\frac{L}{a}, \\qquad \\tau_t \\sim \\frac{L^2}{\\alpha}, \\qquad \\tau_t \\gg \\tau_m"
+          },
+          {
+            "label": "Regla de clasificación en exámenes",
+            "latex": "t_p \\gg \\tau_t \\implies T = T_{ent} \\text{ (Isoterma)}; \\qquad \\tau_t \\gg t_p \\gg \\tau_m \\implies Q = 0 \\text{ (Adiabática)}"
+          }
+        ]
+      },
+      {
+        "title": "1.5. Principio Cero y Escalas de Temperatura",
+        "content": "El **Principio Cero de la Termodinámica** establece que si dos cuerpos $A$ y $B$ están en equilibrio térmico con un tercer cuerpo $C$ (termómetro), entonces $A$ y $B$ están en equilibrio térmico entre sí. Esto justifica la existencia de la **temperatura** como propiedad empírica.\n- **Termómetro de gas a volumen constante y escala de gas ideal:** Midiendo la presión $p$ del gas en el termómetro a la temperatura problema y $p_{pt}$ en el punto triple del agua ($T_{pt} = 273.16\\text{ K}$), en el límite de densidad nula todos los gases dan la misma temperatura.\n- **Escalas absolutas y relativas:** Kelvin ($\\text{K}$), Celsius ($^\\circ\\text{C}$), Rankine ($^\\circ\\text{R}$) y Fahrenheit ($^\\circ\\text{F}$). Las variaciones $\\Delta T$ coinciden en Kelvin y Celsius ($\\Delta T[\\text{K}] = \\Delta t[^\\circ\\text{C}]$).",
+        "formulas": [
+          {
+            "label": "Temperatura en la escala de gas ideal",
+            "latex": "T = 273.16 \\lim_{p_{pt}\\to 0} \\left(\\frac{p}{p_{pt}}\\right)_V \\quad [\\text{K}]"
+          },
+          {
+            "label": "Conversiones entre escalas",
+            "latex": "T[\\text{K}] = t[^\\circ\\text{C}] + 273.15, \\qquad T[^\\circ\\text{R}] = 1.8\\,T[\\text{K}], \\qquad t[^\\circ\\text{F}] = 1.8\\,t[^\\circ\\text{C}] + 32"
+          }
+        ]
+      },
+      {
+        "title": "1.6. Presión: Absoluta, Manométrica e Hidrostática",
+        "content": "La **presión** es la fuerza normal ejercida por un fluido por unidad de área ($p = \\lim_{\\Delta A \\to 0} \\Delta F_n / \\Delta A$, unidad SI: $1\\text{ Pa} = 1\\text{ N/m}^2$; $1\\text{ bar} = 10^5\\text{ Pa}$; $1\\text{ atm} = 101325\\text{ Pa}$).\n- **Presión absoluta ($p_{abs}$):** Medida respecto al vacío absoluto (es la que entra en TODAS las ecuaciones de estado y relaciones termodinámicas).\n- **Presión manométrica ($p_{man}$) y de vacío ($p_{vac}$):** Diferencia respecto a la presión atmosférica local ($p_{atm}$).\n- **Equilibrio hidrostático y de émbolo:** En un cilindro con émbolo de masa $m_e$ y área $A$ sometido al ambiente $p_\\infty$ y a un muelle comprimido $\\Delta x$, el balance estático de fuerzas determina la presión interior del gas.",
+        "formulas": [
+          {
+            "label": "Presión absoluta, manométrica y de vacío",
+            "latex": "p_{abs} = p_{atm} + p_{man} \\;\\;(p > p_{atm}), \\qquad p_{vac} = p_{atm} - p_{abs} \\;\\;(p < p_{atm})"
+          },
+          {
+            "label": "Hidrostática y equilibrio de émbolo",
+            "latex": "\\frac{dp}{dz} = -\\rho g \\implies \\Delta p = \\rho g h; \\qquad p_{gas} A = p_\\infty A + m_e g + k \\Delta x"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
       {
-        "titulo": "Ejemplo 1.1: Clasificación por Tiempos de Relajación (TEST-T1)",
-        "enunciado": "Un cilindro con paredes diatérmanas de radio $R = 5\\text{ cm}$ contiene aire ($a \\approx 340\\text{ m/s}$, $\\alpha \\approx 2\\times 10^{-5}\\text{ m}^2/\\text{s}$). Se comprime en $t_p = 0.5\\text{ s}$. ¿Cómo es el proceso?",
-        "resolucion": "1. Tiempo mecánico: $\\tau_m \\sim R/a = 0.05/340 \\approx 1.5\\times 10^{-4}\\text{ s}$.\n2. Tiempo térmico: $\\tau_t \\sim R^2/\\alpha = 0.0025/(2\\times 10^{-5}) = 125\\text{ s}$.\n3. Como $\\tau_t (125\\text{ s}) \\gg t_p (0.5\\text{ s}) \\gg \\tau_m (1.5\\times 10^{-4}\\text{ s})$, no hay tiempo para atemperar térmicamente aunque las paredes sean diatérmanas: el proceso es **adiabático** ($Q \\approx 0$)."
+        "titulo": "Ejemplo 1.1: Clasificación por Tiempos de Relajación (TEST-T1 Preg. 2-4)",
+        "enunciado": "Un cilindro con paredes diatérmanas de radio $L = 5\\text{ cm}$ contiene aire ($a \\approx 340\\text{ m/s}$, $\\alpha \\approx 2\\times 10^{-5}\\text{ m}^2/\\text{s}$). Se comprime en $t_p = 0.5\\text{ s}$. Determinar si la evolución es isoterma o adiabática y si es reversible.",
+        "resolucion": "1. Tiempo mecánico: $\\tau_m \\sim \\frac{L}{a} = \\frac{0.05}{340} \\approx 1.47\\times 10^{-4}\\text{ s}$.\n2. Tiempo térmico: $\\tau_t \\sim \\frac{L^2}{\\alpha} = \\frac{0.05^2}{2\\times 10^{-5}} = 125\\text{ s}$.\n3. Como $\\tau_t (125\\text{ s}) \\gg t_p (0.5\\text{ s}) \\gg \\tau_m (1.5\\times 10^{-4}\\text{ s})$, no da tiempo a transferir calor con el exterior aunque las paredes sean diatérmanas: el proceso es **adiabático ($Q \\approx 0$)**, pero **irreversible** al no ser térmicamente cuasiestático."
+      },
+      {
+        "titulo": "Ejemplo 1.2: Presión Inicial en Cilindro Vertical con Émbolo y Muelle",
+        "enunciado": "Un émbolo de acero de masa $m_e = 2.3\\text{ kg}$ y área $A = 0.03\\text{ m}^2$ confina oxígeno estando conectado a un muelle comprimido $\\Delta x = 15.09\\text{ cm}$ de constante $k = 7000\\text{ N/m}$. Si $p_\\infty = 100\\text{ kPa}$, calcular la presión absoluta del oxígeno.",
+        "resolucion": "1. Balance vertical de fuerzas en el émbolo: $p_{gas} A = p_\\infty A + m_e g + k \\Delta x$.\n2. Sustituyendo: $p_{gas} = 100000 + \\frac{2.3 \\cdot 9.81 + 7000 \\cdot 0.1509}{0.03} = 100000 + 35963 = 135.96\\text{ kPa}$."
       }
     ]
   },
   {
     "id": 2,
-    "title": "Tema 2: Primer Principio en Sistemas Cerrados",
-    "description": "Conservación de la energía, ecuación de la energía mecánica, disipación interna y gases ideales.",
+    "title": "Tema 2: Primer Principio de la Termodinámica. Energía",
+    "description": "Concepto de trabajo y calor, balances de energía en frontera, ecuación de la energía mecánica, ecuación de la energía interna, entalpía, gases perfectos, sustancias incompresibles y procesos politrópicos.",
     "simId": "piston",
     "simTitle": "Simulador de Cilindro con Émbolo, Muelle, Topes y Fricción",
+    "formularioResumen": [
+      {
+        "nombre": "Primer Principio (criterio ETSIAE: Q y W entran)",
+        "latex": "\\Delta E = \\Delta U + \\Delta E_c + \\Delta E_p = Q + W, \\qquad dE = \\delta Q + \\delta W",
+        "nota": "Q > 0 calor recibido; W > 0 trabajo comunicado al sistema"
+      },
+      {
+        "nombre": "Frontera o interfaz sin masa entre cuerpos 1 y 2",
+        "latex": "Q_1 + Q_2 = \\epsilon_{12}^\\sigma \\ge 0, \\qquad W_{12} + W_{21} = -\\epsilon_{12}^\\sigma \\le 0",
+        "nota": "ε_12^σ: trabajo mecánico disipado por fricción en la interfaz"
+      },
+      {
+        "nombre": "Ecuación de la Energía Mecánica (sistema deformable)",
+        "latex": "d(E_c + E_p) = \\sum \\delta W_{ext,sist} - \\delta \\epsilon_{im} - \\delta W_d, \\qquad \\delta W_d = -p\\,dV + \\sum_r x_r\\,dX_r",
+        "nota": "Si dE_m = 0 y sist. simple compresible: δW_ext = δε_im - p dV"
+      },
+      {
+        "nombre": "Ecuación de la Energía Interna",
+        "latex": "dU = \\sum \\delta Q_j + \\delta \\epsilon_{im} + \\delta W_d \\implies \\Delta U = \\sum Q_j + \\epsilon_{im} - \\int_1^2 p\\,dV",
+        "nota": "ε_im ≥ 0 es la disipación mecánica interna en calor"
+      },
+      {
+        "nombre": "Entalpía y Trabajo de Muelle",
+        "latex": "H = U + pV, \\qquad h = u + pv, \\qquad W_{muelle} = \\frac{1}{2}k(\\Delta x_2^2 - \\Delta x_1^2)",
+        "nota": "Δx es la deformación respecto a la longitud natural l_0"
+      },
+      {
+        "nombre": "Gas Perfecto y Relación de Mayer",
+        "latex": "p v = R_g T, \\quad R_g = \\frac{R_u}{M}, \\quad c_p - c_v = R_g, \\quad \\gamma = \\frac{c_p}{c_v}, \\quad c_v = \\frac{R_g}{\\gamma-1}, \\quad c_p = \\frac{\\gamma R_g}{\\gamma-1}",
+        "nota": "R_u = 8314.46 J/(kmol·K); Δu = c_v ΔT; Δh = c_p ΔT"
+      },
+      {
+        "nombre": "Sustancia Incompresible (sólidos y líquidos)",
+        "latex": "v = \\text{cte}, \\qquad c_p = c_v = c, \\qquad \\Delta u = c\\,\\Delta T, \\qquad \\Delta h = c\\,\\Delta T + v\\,\\Delta p",
+        "nota": "Trabajo reversible de compresión δW_d = -p dV = 0"
+      },
+      {
+        "nombre": "Procesos Reversibles en Gas Perfecto",
+        "latex": "\\text{Adiabático: } pV^\\gamma = \\text{cte}, \\; T V^{\\gamma-1} = \\text{cte}, \\; T p^{\\frac{1-\\gamma}{\\gamma}} = \\text{cte}; \\qquad \\text{Politrópico: } pV^n = \\text{cte}, \\; W = \\frac{p_2 V_2 - p_1 V_1}{n-1}",
+        "nota": "Isotermo (n=1): W = -m R_g T ln(V_2/V_1); Isóbaro (n=0): Q = ΔH; Isócoro (n=∞): W = 0"
+      }
+    ],
     "sections": [
       {
-        "title": "2.1. Ecuaciones de Energía Total e Interna",
-        "content": "El Primer Principio establece la conservación de la energía total $E = U + E_c + E_p$:\n$$\\Delta U + \\Delta E_c + \\Delta E_p = Q + W_{ext}$$\nSeparando la **ecuación de la energía mecánica** ($d(E_c + E_p) = \\sum \\delta W_{ext,sist} - \\delta \\epsilon_{im} - \\delta W_d$) y restándola queda la **ecuación de la energía interna**:\n$$dU = \\sum \\delta Q_i + \\delta \\epsilon_{im} + \\delta W_d$$",
-        "formula": "\\Delta U = \\sum Q_j + \\epsilon_{im} - \\int p\\,dV"
+        "title": "2.1. Trabajo, Calor y Criterio de Signos ETSIAE",
+        "content": "En el convenio utilizado en los apuntes de la ETSIAE (`termo2017.pdf` y `teoria_termo.pdf`), **toda energía que entra al sistema es positiva** ($Q > 0$ calor absorbido, $W > 0$ trabajo comunicado al sistema desde el exterior) y toda energía que sale es negativa.\n- **Trabajo mecánico:** $\\delta W = \\vec{F}\\cdot d\\vec{r}$. Cuando un pistón se expande ($dV > 0$), el gas empuja al entorno, luego el trabajo recibido por el gas es $\\delta W_d = -p\\,dV < 0$.\n- **Trabajo generalizado cuasiestático (sistema reversible):** Suma del trabajo de compresión-expansión más otros modos reversibles (elástico, tensión superficial, polarización).\n- **Trabajo de eje / rueda de paletas ($\\dot{W}_{pal}$) y eléctrico ($\\delta W_{el} = V I\\,dt$):** Siempre se aportan al fluido ($W > 0$) e implican disipación viscosa o efecto Joule.",
+        "formulas": [
+          {
+            "label": "Trabajo de deformación y generalizado",
+            "latex": "\\delta W_d = -p\\,dV, \\qquad \\delta W_d^{gen} = -p\\,dV + \\sum_r x_r\\,dX_r"
+          },
+          {
+            "label": "Trabajo en expansión/compresión reversible",
+            "latex": "W_d = -\\int_{V_1}^{V_2} p\\,dV, \\qquad W_{muelle} = \\frac{1}{2}k(\\Delta x_2^2 - \\Delta x_1^2)"
+          }
+        ]
       },
       {
-        "title": "2.2. Trabajo Exterior, Fricción y Muelles",
-        "content": "En un cilindro con émbolo, muelle elástico ($k$) y fricción ($\\epsilon_{fricc}$), el equilibrio de fuerzas en reposo satisface:\n$$p_{gas} A = p_{amb} A + m_e g + k \\Delta x + F_{topes}$$\nEl trabajo comunicado por el gas al émbolo es $W_{g\\to e} = \\int p_{gas}\\,dV$, del cual una fracción disipada por fricción calienta las superficies en contacto ($Q_{fricc} = m_e c_e \\Delta T_e$).",
-        "formula": "\\delta W_{ext,sist} = \\delta \\epsilon_{im} - p\\,dV \\qquad W_{muelle} = \\frac{1}{2}k(\\Delta x_2^2 - \\Delta x_1^2)"
+        "title": "2.2. Primer Principio y Balance en la Frontera de Separación",
+        "content": "El **Primer Principio** establece que durante cualquier proceso de una masa de control existe una propiedad extensiva llamada **energía total** $E = U + E_c + E_p$ tal que su variación iguala al calor neto y trabajo neto que cruzan la frontera.\n- **Energía cinética y potencial:** $E_c = \\frac{1}{2}m w^2$, $E_p = m g z$.\n- **Aplicación a la interfaz sin masa entre dos cuerpos 1 y 2 (con fricción):** La superficie de contacto tiene masa nula ($\\Delta E_\\sigma = 0$), pero si hay rozamiento ($W_{12} + W_{21} = -\\epsilon_{12}^\\sigma < 0$), la energía mecánica disipada se convierte íntegramente en calor repartido entre ambos cuerpos ($Q_1 + Q_2 = \\epsilon_{12}^\\sigma \\ge 0$).",
+        "formulas": [
+          {
+            "label": "Primer Principio (masa de control)",
+            "latex": "\\Delta E = \\Delta U + \\Delta E_c + \\Delta E_p = Q + W, \\qquad dE = \\delta Q + \\delta W"
+          },
+          {
+            "label": "Balance térmico y mecánico en interfaz 1-2",
+            "latex": "Q_1 + Q_2 = \\epsilon_{12}^\\sigma \\ge 0, \\qquad W_{12} + W_{21} = -\\epsilon_{12}^\\sigma \\le 0"
+          }
+        ]
       },
       {
-        "title": "2.3. Gases Perfectos y Relación de Mayer",
-        "content": "Un gas perfecto cumple $p v = R T$ y capacidades térmicas constantes. Para él, $du = c_v\\,dT$ y $dh = c_p\\,dT$:\n$$c_p - c_v = R = \\frac{R_u}{M}, \\qquad \\gamma = \\frac{c_p}{c_v}, \\qquad c_v = \\frac{R}{\\gamma - 1}, \\qquad c_p = \\frac{\\gamma R}{\\gamma - 1}$$",
-        "formula": "c_p - c_v = R, \\qquad \\Delta U = m c_v \\Delta T, \\qquad \\Delta H = m c_p \\Delta T"
+        "title": "2.3. Ecuación de la Energía Mecánica y Ecuación de la Energía Interna",
+        "content": "Separando las interacciones puramente mecánicas de las térmicas en un sistema deformable se obtienen las dos ecuaciones fundamentales del Tema 2 (preguntas 1, 2 y 3 de `teoria_termo.pdf`):\n1. **Ecuación de la Energía Mecánica (EEM):** Relaciona la variación de energía mecánica macroscópica ($E_c + E_p$) con el trabajo exterior, el trabajo de deformación $\\delta W_d$ y la disipación mecánica interna $\\delta \\epsilon_{im} \\ge 0$.\n2. **Ecuación de la Energía Interna (EEI):** Restando la EEM del Primer Principio desaparecen $E_c, E_p$ y $W_{ext}$, quedando el balance de energía interna $U$.\n- **Caso importante ($dE_c = dE_p = 0$):** En un gas o sistema en reposo, $\\delta W_{ext,sist} = \\delta \\epsilon_{im} - p\\,dV$. Si además no hay disipación ($\\delta \\epsilon_{im} = 0$), resulta $W_{ext} = -\\int p\\,dV + \\sum x_r dX_r$.",
+        "formulas": [
+          {
+            "label": "Ecuación de la Energía Mecánica (EEM)",
+            "latex": "d(E_c + E_p) = \\sum \\delta W_{ext,sist} - \\delta \\epsilon_{im} - \\delta W_d"
+          },
+          {
+            "label": "Ecuación de la Energía Interna (EEI)",
+            "latex": "dU = \\sum_{j=1}^n \\delta Q_j + \\delta \\epsilon_{im} + \\delta W_d \\implies \\Delta U = \\sum_{j=1}^n Q_j + \\epsilon_{im} - \\int_1^2 p\\,dV"
+          }
+        ]
+      },
+      {
+        "title": "2.4. Entalpía, Gases Perfectos y Sustancias Incompresibles",
+        "content": "Para estudiar procesos a presión constante y volúmenes de control se define la **entalpía** $H = U + pV$ ($h = u + pv$).\n- **Capacidades térmicas específicas:** $c_v = (\\partial u / \\partial T)_v$ y $c_p = (\\partial h / \\partial T)_p$.\n- **Gas Ideal vs Gas Perfecto:** En todo gas ideal ($pv = R_g T$), $u=u(T)$ y $h=h(T)$ dependen solo de $T$ (Ley de Joule) y se cumple la **Relación de Mayer** $c_p(T) - c_v(T) = R_g$. En un **gas perfecto**, además $c_v$ y $c_p$ son constantes ($\\gamma = 5/3$ monoatómico; $\\gamma \\approx 1.4$ aire/diatómico a temperatura ambiente).\n- **Sustancias Incompresibles (líquidos y sólidos):** Su densidad y volumen específico son constantes ($dv = 0$), por lo que $c_p = c_v = c$, $\\Delta u = c\\Delta T$, y el término $v\\Delta p$ aparece solo en $\\Delta h$.",
+        "formulas": [
+          {
+            "label": "Entalpía y calores específicos",
+            "latex": "H = U + pV, \\qquad c_v = \\left(\\frac{\\partial u}{\\partial T}\\right)_v, \\qquad c_p = \\left(\\frac{\\partial h}{\\partial T}\\right)_p"
+          },
+          {
+            "label": "Gas Perfecto (Mayer y energías)",
+            "latex": "R_g = \\frac{R_u}{M}, \\quad c_p - c_v = R_g, \\quad c_v = \\frac{R_g}{\\gamma-1}, \\quad c_p = \\frac{\\gamma R_g}{\\gamma-1}, \\quad \\Delta U = m c_v \\Delta T, \\quad \\Delta H = m c_p \\Delta T"
+          },
+          {
+            "label": "Sustancia Incompresible",
+            "latex": "\\Delta u = c\\,(T_2 - T_1), \\qquad \\Delta h = c\\,(T_2 - T_1) + v\\,(p_2 - p_1)"
+          }
+        ]
+      },
+      {
+        "title": "2.5. Procesos Reversibles en Gases Perfectos y Politrópicos",
+        "content": "Combinando el Primer Principio ($dU = \\delta Q - p\\,dV$) con la ecuación de gas perfecto se obtienen las expresiones cerradas para los procesos reversibles clásicos:\n- **Isócoro ($V = \\text{cte}, n=\\infty$):** $W = 0$, $Q = \\Delta U = m c_v (T_2 - T_1)$.\n- **Isóbaro ($p = \\text{cte}, n=0$):** $W = -p(V_2 - V_1) = -m R_g(T_2 - T_1)$, $Q = \\Delta H = m c_p (T_2 - T_1)$.\n- **Isotermo ($T = \\text{cte}, n=1$):** $\\Delta U = \\Delta H = 0$, $W = -Q = -m R_g T \\ln(V_2/V_1) = m R_g T \\ln(p_2/p_1)$.\n- **Adiabático reversible (Isoentrópico, $Q=0, n=\\gamma$):** Sigue la ley de Poisson $p V^\\gamma = \\text{cte}$ y $W = \\Delta U = m c_v(T_2 - T_1)$.\n- **Politrópico general ($p V^n = \\text{cte}$):** Modela procesos reales cuasiestáticos con intercambio parcial de calor; su calor específico aparente es $c_n = c_v \\frac{n-\\gamma}{n-1}$.",
+        "formulas": [
+          {
+            "label": "Relaciones de Poisson (adiabático reversible)",
+            "latex": "p V^\\gamma = \\text{cte} \\iff \\frac{T_2}{T_1} = \\left(\\frac{V_1}{V_2}\\right)^{\\gamma-1} = \\left(\\frac{p_2}{p_1}\\right)^{\\frac{\\gamma-1}{\\gamma}}"
+          },
+          {
+            "label": "Trabajo y calor en proceso isotermo",
+            "latex": "W = -m R_g T \\ln\\frac{V_2}{V_1} = m R_g T \\ln\\frac{p_2}{p_1}, \\qquad Q = -W"
+          },
+          {
+            "label": "Proceso politrópico (n ≠ 1)",
+            "latex": "p V^n = \\text{cte}, \\qquad W = \\frac{p_2 V_2 - p_1 V_1}{n - 1} = \\frac{m R_g (T_2 - T_1)}{n - 1}, \\qquad Q = m c_v \\frac{n-\\gamma}{n-1}(T_2 - T_1)"
+          }
+        ]
+      },
+      {
+        "title": "2.6. Postulado de Estado y Sistema Simple Compresible",
+        "content": "El **Postulado de Estado** afirma que el número de propiedades intensivas independientes necesarias para fijar el estado de equilibrio estable de una masa homogénea es igual a $1$ más el número de modos de trabajo cuasiestático relevantes ($N = 1 + r$).\nPara un **sistema simple compresible** (sin efectos eléctricos, magnéticos, gravitatorios ni capilares apreciables), el único modo de trabajo reversible es la compresión/expansión ($r=1$), luego **bastan 2 propiedades intensivas independientes** (por ejemplo $(p, T)$, $(p, v)$ o $(T, v)$) para fijar completamente todas las demás ($u, h, s$).",
+        "formulas": [
+          {
+            "label": "Regla del Postulado de Estado",
+            "latex": "N = 1 + r \\implies N = 2 \\text{ para sistema simple compresible } (u = u(T,v))"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
       {
         "titulo": "Ejemplo 2.1: Gas en Cilindro Adiabático Agitado con Paletas (teoria_termo p. 2)",
-        "enunciado": "Un gas perfecto dentro de un cilindro vertical adiabático cerrado por un émbolo móvil de masa $m_e$ se agita con una rueda de paletas hasta duplicar su volumen ($V_2 = 2V_1$). Hallar $T_2/T_1$ y $\\Delta U$.",
-        "resolucion": "1. Equilibrio mecánico del émbolo: $p_1 = p_2 = p_\\infty + m_e g / A$ (isóbaro entre estados de equilibrio).\n2. De $pV = m R T$, a presión igual: $T_2 / T_1 = V_2 / V_1 = 2 \\implies T_2 = 2 T_1$.\n3. Como es adiabático ($Q=0$): $\\Delta U = m c_v T_1 = \\epsilon_i - p_1 V_1$."
+        "enunciado": "Un cilindro adiabático en posición vertical, abierto por arriba al ambiente $p_\\infty$, contiene un gas perfecto confinado por un émbolo adiabático de masa $m_e$ y área $A$. Se agita con una rueda de paletas hasta duplicar el volumen ($V_2 = 2 V_1$). Hallar $T_2/T_1$, $\\Delta U_g$ y el trabajo de las paletas $W_{rp}$.",
+        "resolucion": "1. **Equilibrio mecánico del émbolo:** En ambos estados de equilibrio $p_1 A = p_\\infty A + m_e g = p_2 A \\implies p_2 = p_1$.\n2. **Temperatura final:** Por $p V = m R_g T$ con $p_1 = p_2$ y $V_2 = 2 V_1$: $\\frac{T_2}{T_1} = \\frac{V_2}{V_1} = 2 \\implies T_2 = 2 T_1$.\n3. **Energía interna y paletas:** Por la EEI adiabática ($Q=0$): $\\Delta U_g = \\epsilon_i - \\int p\\,dV = m c_v T_1$. De la EEM al gas: $0 = W_{rp} + W_{e,g} - \\epsilon_i + \\int p\\,dV \\implies W_{rp} = \\Delta U_g - W_{e,g} = m c_p T_1$."
+      },
+      {
+        "titulo": "Ejemplo 2.2: Bloque Deslizando por Plano Inclinado con Fricción (teoria_termo p. 22)",
+        "enunciado": "Un bloque de masa $m$ y capacidad térmica $c$ desciende a velocidad constante $\\omega$ por un plano inclinado recorriendo una longitud $L$ con fuerza de rozamiento constante $F$. Todas las caras del bloque son adiabáticas excepto la de contacto con el plano. Hallar $\\epsilon^\\sigma$ y $\\Delta T$ del bloque.",
+        "resolucion": "1. **Interfaz de fricción:** $W_{12} + W_{21} + \\epsilon^\\sigma = 0$. Con el plano fijo ($W_{21}=0$) y $W_{12} = -FL$: $\\epsilon^\\sigma = F L$.\n2. **Energía en la interfaz:** $Q_1 + Q_2 = \\epsilon^\\sigma = F L$ (siendo $Q_1$ lo que absorbe el plano y $Q_2$ lo que entra al bloque).\n3. **EEI al bloque sólido ($W_d=0, \\epsilon_{im}=0$):** $\\Delta U_2 = m c \\Delta T = Q_2 = F L - Q_1 \\implies \\Delta T = \\frac{F L - Q_1}{m c}$. Si el plano fuese adiabático ($Q_1=0$), entonces $\\Delta T = \\frac{F L}{m c}$."
       }
     ]
   },
   {
     "id": 3,
-    "title": "Tema 3: Segundo Principio y Entropía",
-    "description": "Máquinas térmicas, Carnot, desigualdad de Clausius, balance de entropía y teorema de Gouy-Stodola.",
+    "title": "Tema 3: Segundo Principio de la Termodinámica. Entropía",
+    "description": "Enunciados de Kelvin-Planck y Clausius, máquinas térmicas, ciclo de Carnot, motor endorreversible, desigualdad de Clausius, entropía, ecuaciones de Gibbs, Gouy-Stodola y exergía.",
     "simId": "cycles",
     "simTitle": "Simulador de Ciclos Termodinámicos (Diagramas p-v y T-s)",
+    "formularioResumen": [
+      {
+        "nombre": "Rendimiento Motor y COP Frigorífico / Bomba de Calor",
+        "latex": "\\eta = \\frac{|W|}{|Q_H|} = 1 - \\frac{|Q_C|}{|Q_H|}, \\qquad COP_{MF} = \\frac{|Q_C|}{|W|}, \\qquad COP_{BC} = \\frac{|Q_H|}{|W|} = COP_{MF} + 1 > 1",
+        "nota": "Balance cíclico: |Q_H| = |Q_C| + |W|"
+      },
+      {
+        "nombre": "Máquinas de Carnot (reversibles) y Endorreversible",
+        "latex": "\\eta_C = 1 - \\frac{T_C}{T_H}, \\quad COP_{MF,C} = \\frac{T_C}{T_H - T_C}, \\quad COP_{BC,C} = \\frac{T_H}{T_H - T_C}; \\qquad \\eta_{CA} = 1 - \\sqrt{\\frac{T_C}{T_H}}",
+        "nota": "Curzon-Ahlborn (η_CA): máxima potencia con saltos térmicos externos"
+      },
+      {
+        "nombre": "Teorema y Desigualdad de Clausius",
+        "latex": "\\oint \\frac{\\delta Q}{T_{FT}} \\le 0, \\qquad \\sum_{i=1}^n \\frac{Q_i}{T_{FT,i}} \\le 0 \\quad (= 0 \\text{ si reversible})",
+        "nota": "Q_i > 0 si entra al sistema desde la fuente i"
+      },
+      {
+        "nombre": "Definición de Entropía y Balance en Sistema Cerrado",
+        "latex": "\\Delta S = \\int_1^2 \\left.\\frac{\\delta Q}{T}\\right|_{REV}, \\qquad \\Delta S = \\sum_i \\frac{Q_i}{T_{FT,i}} + \\sigma_p \\quad (\\sigma_p \\ge 0)",
+        "nota": "En sistema aislado (Q=0): ΔS_aisl = σ_p ≥ 0"
+      },
+      {
+        "nombre": "Ecuaciones de Gibbs (relaciones T ds)",
+        "latex": "T\\,ds = du + p\\,dv, \\qquad T\\,ds = dh - v\\,dp",
+        "nota": "Válidas para cualquier sustancia simple compresible entre estados de equilibrio"
+      },
+      {
+        "nombre": "Variación de Entropía en Gas Perfecto y Sólidos/Líquidos",
+        "latex": "\\Delta s = c_v \\ln\\frac{T_2}{T_1} + R_g \\ln\\frac{v_2}{v_1} = c_p \\ln\\frac{T_2}{T_1} - R_g \\ln\\frac{p_2}{p_1} = c_v \\ln\\frac{p_2}{p_1} + c_p \\ln\\frac{v_2}{v_1}; \\qquad \\Delta s_{inc} = c \\ln\\frac{T_2}{T_1}",
+        "nota": "Si Δs = 0 se recuperan las ecuaciones de Poisson"
+      },
+      {
+        "nombre": "Irreversibilidad (Gouy-Stodola) y Exergía / Disponibilidad",
+        "latex": "I = T_\\infty \\sigma_p = W_{max} - W_{real} \\ge 0, \\qquad B = (U - U_\\infty) + p_\\infty(V - V_\\infty) - T_\\infty(S - S_\\infty) + E_c + E_p",
+        "nota": "W_util,max = -ΔB cuando solo interacciona con el ambiente T_∞, p_∞"
+      }
+    ],
     "sections": [
       {
-        "title": "3.1. Enunciados, Carnot y Máquinas Térmicas",
-        "content": "El Segundo Principio impone la direccionalidad de los procesos reales. Ninguna máquina cíclica entre dos focos $T_H$ y $T_C$ supera el rendimiento de Carnot:\n- **Motor Térmico:** $\\eta = \\frac{|W|}{|Q_H|} \\le \\eta_{Carnot} = 1 - \\frac{T_C}{T_H}$\n- **Bomba de Calor y Frigorífica:** $COP_{BC} = \\frac{|Q_H|}{|W|} > 1$, $COP_{MF} = \\frac{|Q_C|}{|W|} = COP_{BC} - 1$.",
-        "formula": "\\eta_{Carnot} = 1 - \\frac{T_C}{T_H}, \\qquad COP_{MF} = COP_{BC} - 1"
+        "title": "3.1. Enunciados del Segundo Principio y Máquinas Térmicas",
+        "content": "El Primer Principio exige conservación de la energía pero no indica en qué sentido ocurren los procesos. El **Segundo Principio** establece la asimetría natural entre trabajo y calor:\n- **Enunciado de Kelvin-Planck:** Es imposible construir una máquina térmica cíclica cuyo único efecto sea absorber calor de una sola fuente térmica y convertirlo íntegramente en trabajo neto ($|W| < |Q_H|$, luego $\\eta < 1$).\n- **Enunciado de Clausius:** Es imposible construir un dispositivo cíclico cuyo único efecto sea transferir calor de un cuerpo frío a otro más caliente sin aportar trabajo exterior.\n- **Equivalencia:** Violar cualquiera de los dos enunciados permite construir un dispositivo que viola el otro.\n- **Coeficientes de operación:** Para máquinas que operan entre dos focos $T_H > T_C$, se relaciona el rendimiento de motor ($\\eta$), el $COP_{MF}$ (enfriar) y el $COP_{BC}$ (calentar).",
+        "formulas": [
+          {
+            "label": "Motor térmico",
+            "latex": "\\eta = \\frac{|W|}{|Q_H|} = \\frac{|Q_H| - |Q_C|}{|Q_H|} = 1 - \\frac{|Q_C|}{|Q_H|} < 1"
+          },
+          {
+            "label": "Frigorífica y Bomba de calor",
+            "latex": "COP_{MF} = \\frac{|Q_C|}{|W|}, \\qquad COP_{BC} = \\frac{|Q_H|}{|W|} = 1 + COP_{MF} > 1"
+          }
+        ]
       },
       {
-        "title": "3.2. Desigualdad de Clausius y Entropía",
-        "content": "Para cualquier ciclo térmico con $n$ fuentes se cumple $\\sum_i \\frac{Q_i}{T_{FT,i}} \\le 0$. La variación de entropía entre dos estados de equilibrio es independiente del camino y se evalúa por cualquier trayectoria reversible:\n$$\\Delta S = \\int_1^2 \\left.\\frac{\\delta Q}{T}\\right|_{REV}$$\nPara un gas perfecto: $\\Delta s = c_v \\ln\\frac{T_2}{T_1} + R \\ln\\frac{v_2}{v_1} = c_p \\ln\\frac{T_2}{T_1} - R \\ln\\frac{p_2}{p_1}$.",
-        "formula": "\\Delta S = \\int \\frac{\\delta Q}{T_{FT}} + \\sigma_p \\qquad (\\sigma_p \\ge 0)"
+        "title": "3.2. Ciclo de Carnot, Teoremas de Carnot y Motor Endorreversible",
+        "content": "El **ciclo de Carnot** consta de dos procesos isotermos reversibles (a $T_H$ y $T_C$) y dos adiabáticos reversibles (isoentrópicos). Es un rectángulo en el diagrama $T-s$.\n- **1º Teorema de Carnot:** Ninguna máquina térmica irreversible entre dos fuentes $T_H$ y $T_C$ puede tener mayor rendimiento que una reversible entre las mismas fuentes ($\\eta_{irrev} < \\eta_{rev}$).\n- **2º Teorema de Carnot:** Todas las máquinas reversibles entre las mismas dos fuentes $T_H$ y $T_C$ tienen idéntico rendimiento, independiente del fluido de trabajo. Esto define la **escala termodinámica absoluta de temperaturas** ($|Q_H|/|Q_C| = T_H/T_C$).\n- **Motor Endorreversible (Curzon-Ahlborn):** Un motor internamente reversible que intercambia calor con saltos térmicos finitos con las fuentes externas alcanza su potencia máxima con el rendimiento $\\eta_{CA}$.",
+        "formulas": [
+          {
+            "label": "Escala Kelvin y límites de Carnot",
+            "latex": "\\left(\\frac{|Q_H|}{|Q_C|}\\right)_{REV} = \\frac{T_H}{T_C} \\implies \\eta_C = 1 - \\frac{T_C}{T_H}, \\quad COP_{MF,C} = \\frac{T_C}{T_H-T_C}, \\quad COP_{BC,C} = \\frac{T_H}{T_H-T_C}"
+          },
+          {
+            "label": "Rendimiento del motor endorreversible",
+            "latex": "\\eta_{CA} = 1 - \\sqrt{\\frac{T_C}{T_H}}"
+          }
+        ]
       },
       {
-        "title": "3.3. Irreversibilidad y Trabajo Máximo",
-        "content": "Por el **Teorema de Gouy-Stodola**, la potencia o energía perdida por irreversibilidades respecto a un ambiente a $T_\\infty$ es proporcional a la entropía generada:\n$$I = T_\\infty \\sigma_p = W_{max} - W_{real} \\ge 0$$",
-        "formula": "I = T_\\infty \\sigma_p \\ge 0"
+        "title": "3.3. Teorema de Clausius y Definición de Entropía",
+        "content": "Aplicando los teoremas de Carnot a un ciclo arbitrario en contacto con infinitos focos térmicos a temperaturas $T_{FT}$ se deduce la **Desigualdad de Clausius**:\n- Si el ciclo es **reversible**, $\\oint (\\delta Q / T)_{REV} = 0$, lo que demuestra que $(\\delta Q / T)_{REV}$ es la diferencial exacta de una nueva función de estado: la **entropía ($S$)**.\n- Para calcular $\\Delta S = S_2 - S_1$ de cualquier proceso real entre 1 y 2, se sustituye la trayectoria real por cualquier trayectoria **reversible** que una los mismos estados de equilibrio.",
+        "formulas": [
+          {
+            "label": "Desigualdad de Clausius",
+            "latex": "\\oint \\frac{\\delta Q}{T_{FT}} \\le 0, \\qquad \\sum_{i=1}^n \\frac{Q_i}{T_{FT,i}} \\le 0"
+          },
+          {
+            "label": "Definición termodinámica de entropía",
+            "latex": "dS = \\left.\\frac{\\delta Q}{T}\\right|_{REV} \\implies \\Delta S = S_2 - S_1 = \\int_1^2 \\left.\\frac{\\delta Q}{T}\\right|_{REV}"
+          }
+        ]
+      },
+      {
+        "title": "3.4. Balance de Entropía en Sistemas Cerrados e Irreversibilidad",
+        "content": "Combinando un proceso real $1 \\to 2$ con un retorno reversible $2 \\to 1$ y aplicando Clausius se obtiene la ecuación del **Segundo Principio para sistemas cerrados**:\n- $\\Delta S = \\int_1^2 \\frac{\\delta Q}{T_{FT}} + \\sigma_p$, donde $\\sigma_p$ es la **entropía producida** por irreversibilidades (fricción, gradientes térmicos finitos, mezclas, expansión libre).\n- **Principio de aumento de entropía:** En todo sistema aislado ($Q=0$), la entropía nunca puede disminuir ($\\Delta S_{aisl} = \\sigma_p \\ge 0$). En un sistema NO aislado, la entropía puede disminuir ($\\Delta S < 0$) si y solo si cede suficiente calor al exterior (condición necesaria pero no suficiente cuando $\\sigma_p > 0$).\n- **Interfaz térmica entre cuerpos a $T_1 > T_2$:** El flujo de calor $\\delta Q$ a través de un salto finito de temperatura genera entropía positiva en la interfaz.",
+        "formulas": [
+          {
+            "label": "Balance de entropía en sistema cerrado",
+            "latex": "dS = \\sum_i \\frac{\\delta Q_i}{T_{FT,i}} + \\delta\\sigma_p, \\qquad \\Delta S = \\sum_i \\frac{Q_i}{T_{FT,i}} + \\sigma_p, \\qquad \\sigma_p \\ge 0"
+          },
+          {
+            "label": "Producción de entropía en interfaz térmica",
+            "latex": "\\delta \\sigma_{p,12} = \\delta Q \\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right) \\ge 0 \\quad (T_1 > T_2)"
+          }
+        ]
+      },
+      {
+        "title": "3.5. Ecuaciones de Gibbs y Variación de Entropía",
+        "content": "Evaluando el primer principio reversible ($\\delta Q_{rev} = T\\,dS$ y $\\delta W_{rev} = -p\\,dV$) para una sustancia simple compresible se obtienen las **dos ecuaciones de Gibbs**, válidas siempre entre estados de equilibrio aunque el proceso real haya sido irreversible.\nIntegrándolas para un **gas perfecto** ($pv = R_g T, du=c_v dT, dh=c_p dT$) se obtienen tres expresiones equivalentes para $\\Delta s$, y para un **sólido o líquido incompresible** ($dv=0$) depende solo de $T$.\nEn un **sólido en contacto con una fuente a $T_2$** partiendo de $T_1$, resulta $\\sigma_p = m c [\\ln(T_2/T_1) + T_1/T_2 - 1] \\ge 0$.",
+        "formulas": [
+          {
+            "label": "Ecuaciones de Gibbs (específicas)",
+            "latex": "T\\,ds = du + p\\,dv, \\qquad T\\,ds = dh - v\\,dp"
+          },
+          {
+            "label": "Entropía de gas perfecto (3 formas)",
+            "latex": "\\Delta s = c_v\\ln\\frac{T_2}{T_1} + R_g\\ln\\frac{v_2}{v_1} = c_p\\ln\\frac{T_2}{T_1} - R_g\\ln\\frac{p_2}{p_1} = c_v\\ln\\frac{p_2}{p_1} + c_p\\ln\\frac{v_2}{v_1}"
+          },
+          {
+            "label": "Entropía de sustancias incompresibles",
+            "latex": "\\Delta s = c \\ln\\frac{T_2}{T_1}"
+          }
+        ]
+      },
+      {
+        "title": "3.6. Energía No Utilizable, Gouy-Stodola y Exergía",
+        "content": "Cuando un sistema evoluciona en presencia de un ambiente de referencia a $(T_\\infty, p_\\infty)$, la generación de entropía destruye capacidad de producir trabajo útil.\n- **Teorema de Gouy-Stodola:** La irreversibilidad total ($I$) equivale al trabajo máximo teórico perdido respecto a una evolución totalmente reversible entre los mismos estados.\n- **Trabajo máximo extraíble de sistemas finitos:** En un conjunto de bloques aislados sin ambiente, el trabajo máximo se logra mediante una evolución **adiabática y reversible** ($\\sigma_p = 0 \\implies \\Delta S_{total} = 0$).\n- **Disponibilidad o Exergía ($B$):** Máximo trabajo útil que puede obtenerse llevando el sistema reversiblemente hasta el equilibrio muerto $(T_\\infty, p_\\infty)$ con el ambiente.",
+        "formulas": [
+          {
+            "label": "Irreversibilidad de Gouy-Stodola",
+            "latex": "I = T_\\infty \\sigma_p = W_{util,max} - W_{util,real} \\ge 0"
+          },
+          {
+            "label": "Disponibilidad / Exergía (sistema cerrado)",
+            "latex": "B = (U - U_\\infty) + p_\\infty(V - V_\\infty) - T_\\infty(S - S_\\infty) + E_c + E_p, \\qquad W_{util,max} = B_1 - B_2"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
       {
-        "titulo": "Ejemplo 3.1: Transferencia de Calor Estacionaria e Irreversibilidad (TEST-T3 preg. 23)",
-        "enunciado": "A través de una pared fluyen estacionariamente $1.2\\text{ kW}$ de calor desde $T_1 = 400\\text{ K}$ hasta el ambiente a $T_\\infty = 300\\text{ K}$. Calcular $\\dot{\\sigma}_p$ e $\\dot{I}$.",
-        "resolucion": "1. Régimen estacionario: $dS/dt = 0 = \\frac{1200}{400} - \\frac{1200}{300} + \\dot{\\sigma}_p$.\n2. Despejando: $\\dot{\\sigma}_p = 4 - 3 = 1\\text{ W/K}$.\n3. Irreversibilidad: $\\dot{I} = T_\\infty \\dot{\\sigma}_p = 300 \\cdot 1 = 300\\text{ W}$."
+        "titulo": "Ejemplo 3.1: Transferencia de Calor Estacionaria e Irreversibilidad (TEST-T3 Preg. 23)",
+        "enunciado": "A través de una pared fluyen estacionariamente $\\dot{Q} = 1.2\\text{ kW}$ de calor desde $T_1 = 400\\text{ K}$ ($127^\\circ\\text{C}$) hasta el ambiente a $T_\\infty = 300\\text{ K}$ ($27^\\circ\\text{C}$). Calcular $\\dot{\\sigma}_p$ e $\\dot{I}$.",
+        "resolucion": "1. **Balance de entropía en la pared (régimen estacionario $\\frac{dS}{dt} = 0$):** $\\dot{\\sigma}_p = \\frac{\\dot{Q}}{T_\\infty} - \\frac{\\dot{Q}}{T_1}$.\n2. $\\dot{\\sigma}_p = \\frac{1200}{300} - \\frac{1200}{400} = 4 - 3 = 1\\text{ W/K}$.\n3. **Gouy-Stodola:** $\\dot{I} = T_\\infty \\dot{\\sigma}_p = 300 \\cdot 1 = 300\\text{ W}$."
+      },
+      {
+        "titulo": "Ejemplo 3.2: Trabajo Máximo entre 3 Bloques Sólidos Aislados (TEST-T3 Preg. 32-33)",
+        "enunciado": "En un recinto aislado se tienen tres bloques sólidos idénticos de capacidad térmica $m c$ a temperaturas iniciales $T$, $2T$ y $4T$. Calcular la temperatura final $T_f$ y el trabajo máximo que puede extraerse.",
+        "resolucion": "1. **Condición de trabajo máximo (proceso adiabático reversible $\\Delta S = 0$):**\n   $$m c \\ln\\frac{T_f}{T} + m c \\ln\\frac{T_f}{2T} + m c \\ln\\frac{T_f}{4T} = m c \\ln\\frac{T_f^3}{8 T^3} = 0 \\implies T_f = 2T$$\n2. **Primer Principio ($Q=0$):** $W_{ext} = \\Delta U = m c [(2T - T) + (2T - 2T) + (2T - 4T)] = -m c T$ (se extrae $|W_{max}| = m c T$)."
       }
     ]
   },
   {
     "id": 4,
-    "title": "Tema 4: Volúmenes de Control y Turbomáquinas",
-    "description": "Flujo estacionario en sistemas abiertos, magnitudes de remanso, toberas, difusores, compresores y turbinas.",
+    "title": "Tema 4: Primer y Segundo Principio en Volúmenes de Control",
+    "description": "Teorema del transporte de Reynolds, conservación de masa, balances de energía y entropía, Bernoulli generalizada, magnitudes de remanso, turbinas, compresores, difusores, toberas, bombas y estrangulamiento.",
     "simId": "turbomachinery",
     "simTitle": "Simulador de Turbina de Gas, Compresor y Tobera",
+    "formularioResumen": [
+      {
+        "nombre": "Conservación de la Masa y Gasto Másico",
+        "latex": "\\frac{dm_{VC}}{dt} = \\sum \\dot{m}_e - \\sum \\dot{m}_s, \\qquad \\dot{m} = \\rho w A = \\frac{p w A}{R_g T} = \\rho \\dot{V}",
+        "nota": "Régimen estacionario 1E-1S: ρ₁ w₁ A₁ = ρ₂ w₂ A₂ = cte"
+      },
+      {
+        "nombre": "Primer Principio en Volumen de Control (Estacionario)",
+        "latex": "\\dot{Q} + \\dot{W}_{eje} = \\sum_s \\dot{m}_s\\left(h_s + \\frac{w_s^2}{2} + g z_s\\right) - \\sum_e \\dot{m}_e\\left(h_e + \\frac{w_e^2}{2} + g z_e\\right)",
+        "nota": "En términos de remanso (1E-1S, Δz≈0): Q̇ + Ẇ_eje = ṁ (h₀₂ - h₀₁)"
+      },
+      {
+        "nombre": "Segundo Principio en Volumen de Control",
+        "latex": "\\frac{dS_{VC}}{dt} = \\sum \\frac{\\dot{Q}_j}{T_{FT,j}} + \\sum \\dot{m}_e s_e - \\sum \\dot{m}_s s_s + \\dot{\\sigma}_p, \\qquad \\dot{\\sigma}_p \\ge 0",
+        "nota": "Estacionario 1E-1S adiabático: σ̇_p = ṁ (s₂ - s₁) ≥ 0"
+      },
+      {
+        "nombre": "Bernoulli Generalizada y Disipación en Conductos",
+        "latex": "w_{eje} = \\int_1^2 v\\,dp + \\frac{w_2^2 - w_1^2}{2} + g(z_2 - z_1) + \\frac{\\dot{\\epsilon}_i}{\\dot{m}}; \\qquad \\int_1^2 v\\,dp = R_g \\frac{T_2 - T_1}{\\ln(p_2/p_1)}\\ln\\frac{T_2}{T_1} \\; (\\text{politrópico})",
+        "nota": "Incompresible reversible sin eje: p/ρ + w²/2 + gz = cte"
+      },
+      {
+        "nombre": "Magnitudes de Remanso (Estancamiento) y Mach",
+        "latex": "h_0 = h + \\frac{w^2}{2}, \\quad M = \\frac{w}{\\sqrt{\\gamma R_g T}}, \\quad T_0 = T + \\frac{w^2}{2 c_p} = T\\left(1 + \\frac{\\gamma-1}{2}M^2\\right), \\quad p_0 = p\\left(\\frac{T_0}{T}\\right)^{\\frac{\\gamma}{\\gamma-1}}",
+        "nota": "En difusor/conducto adiabático: p₀₂/p₀₁ = exp(-σ̇_p/(ṁ R_g)) = exp(-[γ/(γ-1)] σ̇_p/(ṁ c_p))"
+      },
+      {
+        "nombre": "Rendimientos Adiabáticos de Turbomáquinas",
+        "latex": "\\eta_T = \\frac{h_{01}-h_{02}}{h_{01}-h_{02s}} = \\frac{1 - T_{02}/T_{01}}{1 - (p_{02}/p_{01})^{\\frac{\\gamma-1}{\\gamma}}}, \\qquad \\eta_C = \\frac{h_{02s}-h_{01}}{h_{02}-h_{01}} = \\frac{(p_{02}/p_{01})^{\\frac{\\gamma-1}{\\gamma}}-1}{T_{02}/T_{01}-1}",
+        "nota": "Acoplamiento en eje: |Ẇ_T| = Ẇ_C + Ẇ_util"
+      },
+      {
+        "nombre": "Tobera, Difusor, Bomba y Estrangulamiento",
+        "latex": "\\eta_{tob} = \\frac{w_2^2/2}{w_{2s}^2/2} = \\frac{1 - T_2/T_{01}}{1 - (p_2/p_{01})^{\\frac{\\gamma-1}{\\gamma}}}, \\quad \\eta_B = \\frac{(p_2-p_1)/\\rho_L}{h_2-h_1}, \\quad \\Delta T_B = \\frac{\\Delta p}{\\rho_L c_L}\\left(\\frac{1}{\\eta_B}-1\\right), \\quad h_{02}=h_{01} \\text{ (válvula)}",
+        "nota": "Válvula de estrangulamiento: proceso isoentálpico (h₂ = h₁) irreversible"
+      }
+    ],
     "sections": [
       {
-        "title": "4.1. Balances en Flujo Estacionario",
-        "content": "En un volumen de control en régimen permanente ($dm/dt=0, dE/dt=0$):\n$$\\sum \\dot{m}_{in} = \\sum \\dot{m}_{out}, \\qquad \\dot{Q} + \\dot{W}_{eje} = \\sum_{out}\\dot{m}\\left(h + \\frac{w^2}{2} + gz\\right) - \\sum_{in}\\dot{m}\\left(h + \\frac{w^2}{2} + gz\\right)$$\nEn términos de la **entalpía de remanso** $h_0 = h + w^2/2$: $\\dot{Q} + \\dot{W}_{eje} = \\dot{m}(h_{0,out} - h_{0,in})$.",
-        "formula": "\\dot{Q} + \\dot{W}_{eje} = \\dot{m}\\Delta h_0, \\qquad \\dot{m} = \\rho w A"
+        "title": "4.1. Teorema de Transporte de Reynolds y Conservación de la Masa",
+        "content": "Para pasar de las leyes de una masa de control (sistema cerrado) a un **volumen de control (VC)** fijo con entradas y salidas de materia se aplica el teorema del transporte de Reynolds. La tasa de cambio de cualquier propiedad extensiva $Y$ dentro del VC iguala a la variación de la masa móvil menos los flujos convectivos salientes más los entrantes.\n- **Conservación de la masa ($Y=m$):** En **régimen estacionario** ($dm_{VC}/dt = 0$), todo el gasto másico que entra iguala al que sale.\n- **Gasto másico ($\\dot{m}$) y gasto volumétrico ($\\dot{V}$):** Para flujo unidimensional a velocidad normal $w$ en una sección $A$, $\\dot{m} = \\rho w A$.",
+        "formulas": [
+          {
+            "label": "Teorema de Transporte de Reynolds",
+            "latex": "\\left.\\frac{dY}{dt}\\right|_{sist} = \\frac{dY_{VC}}{dt} + \\sum_s \\dot{m}_s y_s - \\sum_e \\dot{m}_e y_e"
+          },
+          {
+            "label": "Conservación de la masa",
+            "latex": "\\frac{dm_{VC}}{dt} = \\sum \\dot{m}_e - \\sum \\dot{m}_s; \\qquad \\dot{m} = \\rho w A = \\frac{p w A}{R_g T} = \\rho \\dot{V}"
+          }
+        ]
       },
       {
-        "title": "4.2. Magnitudes de Remanso y Número de Mach",
-        "content": "Las condiciones de remanso $(T_0, p_0)$ son las que tendría la corriente al frenarse adiabática y reversiblemente hasta velocidad nula:\n$$T_0 = T + \\frac{w^2}{2 c_p} = T\\left(1 + \\frac{\\gamma - 1}{2}M^2\\right), \\qquad p_0 = p\\left(\\frac{T_0}{T}\\right)^{\\frac{\\gamma}{\\gamma-1}}$$",
-        "formula": "M = \\frac{w}{\\sqrt{\\gamma R T}}, \\qquad \\frac{p_0}{p} = \\left(1 + \\frac{\\gamma-1}{2}M^2\\right)^{\\frac{\\gamma}{\\gamma-1}}"
+        "title": "4.2. Primer y Segundo Principio en Volúmenes de Control",
+        "content": "En la frontera permeable de entrada/salida, el fluido realiza un **trabajo de flujo** ($p v = p/\\rho$) para entrar o salir del VC, el cual se agrupa con la energía interna $u$ formando la **entalpía específica** $h = u + pv$.\n- **Primer Principio en VC:** Incluye trabajo de eje ($\\dot{W}_{eje}$), calor ($\\dot{Q}$), trabajo de deformación de paredes móviles ($\\dot{W}_{def}$) y el flujo convectivo de entalpía total ($h + w^2/2 + gz$).\n- **Segundo Principio en VC:** En régimen estacionario ($dS_{VC}/dt = 0$), la producción de entropía por unidad de tiempo es siempre $\\dot{\\sigma}_p \\ge 0$.",
+        "formulas": [
+          {
+            "label": "1º Principio VC (general y estacionario)",
+            "latex": "\\frac{dE_{VC}}{dt} = \\dot{Q} + \\dot{W}_{eje} + \\dot{W}_{def} + \\sum \\dot{m}_e\\left(h_e + \\frac{w_e^2}{2} + g z_e\\right) - \\sum \\dot{m}_s\\left(h_s + \\frac{w_s^2}{2} + g z_s\\right)"
+          },
+          {
+            "label": "2º Principio VC (estacionario)",
+            "latex": "\\dot{\\sigma}_p = \\sum \\dot{m}_s s_s - \\sum \\dot{m}_e s_e - \\sum \\frac{\\dot{Q}_j}{T_{FT,j}} \\ge 0"
+          }
+        ]
       },
       {
-        "title": "4.3. Rendimientos Adiabáticos de Turbomáquinas",
-        "content": "- **Turbina:** $\\eta_T = \\frac{h_{01} - h_{02}}{h_{01} - h_{02s}} < 1 \\implies T_{02} > T_{02s}$.\n- **Compresor:** $\\eta_C = \\frac{h_{02s} - h_{01}}{h_{02} - h_{01}} < 1 \\implies T_{02} > T_{02s}$.\n- **Tobera:** $\\eta_{tob} = \\frac{w_2^2/2}{w_{2s}^2/2} = \\frac{h_{01} - h_2}{h_{01} - h_{2s}}$.",
-        "formula": "\\eta_T = \\frac{1 - T_{02}/T_{01}}{1 - (p_{02}/p_{01})^{\\frac{\\gamma-1}{\\gamma}}}, \\qquad \\eta_C = \\frac{(p_{02}/p_{01})^{\\frac{\\gamma-1}{\\gamma}} - 1}{T_{02}/T_{01} - 1}"
+        "title": "4.3. Ecuación de Bernoulli Generalizada",
+        "content": "Aplicando la ecuación de la energía mecánica en régimen estacionario (1 entrada, 1 salida) se obtiene la **Ecuación de Bernoulli generalizada**, válida tanto para fluidos incompresibles como compresibles:\n- El trabajo por unidad de masa en el eje ($w_{eje} = \\dot{W}_{eje}/\\dot{m}$) invierte parte en vencer la disipación viscosa ($\\dot{\\epsilon}_i/\\dot{m} \\ge 0$), parte en variar la energía cinética/potencial, y el resto en la integral $\\int_1^2 v\\,dp$.\n- Para un flujo **politrópico ($pv^n = \\text{cte}$)** de gas perfecto, la integral $\\int_1^2 v\\,dp$ admite una expresión cerrada muy frecuente en los test (TEST-T4 Preg. 14).",
+        "formulas": [
+          {
+            "label": "Bernoulli generalizada (flujo estacionario)",
+            "latex": "w_{eje} = \\int_1^2 v\\,dp + \\frac{w_2^2 - w_1^2}{2} + g(z_2 - z_1) + \\frac{\\dot{\\epsilon}_i}{\\dot{m}}"
+          },
+          {
+            "label": "Integral politrópica (gas perfecto)",
+            "latex": "\\int_1^2 v\\,dp = \\frac{n}{n-1}R_g(T_2 - T_1) = R_g \\frac{T_2 - T_1}{\\ln(p_2/p_1)}\\ln\\frac{T_2}{T_1}"
+          }
+        ]
+      },
+      {
+        "title": "4.4. Magnitudes de Remanso (Estancamiento) y Mach",
+        "content": "En corrientes compresibles de alta velocidad (toberas, difusores, motores a reacción), se agrupan los términos estáticos y cinéticos en las **magnitudes de remanso o estancamiento ($h_0, T_0, p_0, \\rho_0$)**, definidas como el estado que alcanzaría la corriente al frenarse adiabática y reversiblemente (isoentrópicamente) hasta $w = 0$.\n- **Propiedad clave:** En todo dispositivo **adiabático sin trabajo de eje** (difusores, toberas, tuberías, válvulas), $h_{02} = h_{01}$ (y para gas perfecto $T_{02} = T_{01}$), incluso si hay fricción u ondas de choque; sin embargo, la irreversibilidad siempre reduce la presión de remanso ($p_{02} < p_{01}$).",
+        "formulas": [
+          {
+            "label": "Entalpía, temperatura y presión de remanso",
+            "latex": "h_0 = h + \\frac{w^2}{2}, \\qquad T_0 = T + \\frac{w^2}{2 c_p} = T\\left(1 + \\frac{\\gamma-1}{2}M^2\\right), \\qquad p_0 = p\\left(\\frac{T_0}{T}\\right)^{\\frac{\\gamma}{\\gamma-1}} = p\\left(1 + \\frac{\\gamma-1}{2}M^2\\right)^{\\frac{\\gamma}{\\gamma-1}}"
+          },
+          {
+            "label": "Velocidad del sonido y Mach",
+            "latex": "a = \\sqrt{\\gamma R_g T}, \\qquad M = \\frac{w}{a}, \\qquad \\frac{\\rho_0}{\\rho} = \\left(1 + \\frac{\\gamma-1}{2}M^2\\right)^{\\frac{1}{\\gamma-1}}"
+          },
+          {
+            "label": "Pérdida de presión de remanso por entropía",
+            "latex": "\\frac{p_{02}}{p_{01}} = \\exp\\left(-\\frac{\\dot{\\sigma}_p}{\\dot{m} R_g}\\right) = \\exp\\left(-\\frac{\\gamma}{\\gamma-1}\\frac{\\dot{\\sigma}_p}{\\dot{m} c_p}\\right) \\quad (\\text{si } T_{02}=T_{01})"
+          }
+        ]
+      },
+      {
+        "title": "4.5. Turbinas, Compresores, Toberas, Difusores y Bombas",
+        "content": "Para cuantificar la desviación respecto al dispositivo ideal (adiabático reversible $=$ isoentrópico entre las mismas presiones) se definen los **rendimientos adiabáticos ($\\eta \\le 1$)** usando condiciones totales/de remanso (o estáticas si la velocidad es despreciable):\n- **Turbina (genera trabajo $\\dot{W}_T < 0$):** El salto real es menor que el isoentrópico ($T_{02} > T_{02s}$).\n- **Compresor (consume trabajo $\\dot{W}_C > 0$):** Requiere mayor salto entálpico que el isoentrópico ($T_{02} > T_{02s}$).\n- **Tobera (acelera el fluido $w_2 > w_1, p_2 < p_1$):** Compara la energía cinética real de salida con la isoentrópica.\n- **Difusor (frena el fluido $w_2 < w_1, p_2 > p_1$):** Eleva la presión estática a costa de la energía cinética.\n- **Bomba hidráulica (líquido incompresible):** El trabajo ideal es $v_L\\Delta p = \\Delta p/\\rho_L$; la irreversibilidad calienta el líquido en $\\Delta T$.",
+        "formulas": [
+          {
+            "label": "Turbina y Compresor adiabáticos",
+            "latex": "\\eta_T = \\frac{h_{01}-h_{02}}{h_{01}-h_{02s}}, \\; p_{02}=p_{01}\\left[1 - \\frac{1 - T_{02}/T_{01}}{\\eta_T}\\right]^{\\frac{\\gamma}{\\gamma-1}}; \\qquad \\eta_C = \\frac{h_{02s}-h_{01}}{h_{02}-h_{01}}, \\; p_{02}=p_{01}\\left[1 + \\eta_C\\left(\\frac{T_{02}}{T_{01}}-1\\right)\\right]^{\\frac{\\gamma}{\\gamma-1}}"
+          },
+          {
+            "label": "Tobera y Difusor",
+            "latex": "\\eta_{tob} = \\frac{w_2^2/2}{w_{2s}^2/2} = \\frac{1 - T_2/T_{01}}{1 - (p_2/p_{01})^{\\frac{\\gamma-1}{\\gamma}}}, \\qquad \\eta_D = \\frac{h_{02s}-h_1}{h_{02}-h_1} = \\frac{(p_{02}/p_1)^{\\frac{\\gamma-1}{\\gamma}}-1}{T_{02}/T_1 - 1}"
+          },
+          {
+            "label": "Bomba hidráulica (incompresible)",
+            "latex": "\\eta_B = \\frac{(p_2 - p_1)/\\rho_L}{h_2 - h_1}, \\qquad \\Delta T_B = \\frac{\\Delta p}{\\rho_L c_L}\\left(\\frac{1}{\\eta_B} - 1\\right)"
+          }
+        ]
+      },
+      {
+        "title": "4.6. Cambiadores de Calor y Dispositivos de Estrangulamiento",
+        "content": "- **Cambiadores de calor (CC):** Equipos adiabáticos respecto al exterior ($\\dot{Q}_{ext}=0, \\dot{W}_{eje}=0$) donde dos corrientes sin mezclar (p. ej. aire y agua líquida) intercambian energía térmica: la corriente caliente cede calor ($\\dot{m}_1 c_{p1} \\Delta T_1 < 0$) y la fría lo absorbe ($\\dot{m}_2 c_{p2} \\Delta T_2 > 0$). Si hay pérdida de presión, la entropía crece.\n- **Válvulas de estrangulamiento / tapones porosos:** Proceso adiabático sin trabajo ni variación apreciable de energía cinética, luego la **entalpía se conserva ($h_2 = h_1$)**. Aunque no hay trabajo, es fuertemente irreversible ($p_2 < p_1 \\implies s_2 > s_1$).",
+        "formulas": [
+          {
+            "label": "Cambiador de calor (dos corrientes)",
+            "latex": "\\dot{Q}_{12} = \\dot{m}_1(h_{01,e} - h_{01,s}) = \\dot{m}_2(h_{02,s} - h_{02,e})"
+          },
+          {
+            "label": "Válvula de estrangulamiento",
+            "latex": "h_1 = h_2 \\quad (\\text{gas perfecto: } T_1 = T_2), \\qquad p_2 < p_1, \\qquad s_2 > s_1"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
       {
-        "titulo": "Ejemplo 4.1: Admisión Supersónica/Subsónica en Difusor (Ordinario 24-25)",
-        "enunciado": "Una aeronave vuela a $w_\\infty = 125\\text{ m/s}$ en aire a $T_\\infty = 288\\text{ K}, p_\\infty = 95\\text{ kPa}$. El difusor de admisión frena el flujo hasta velocidad despreciable sin pérdidas. Hallar $T_{0\\infty}$ y $p_{0\\infty}$.",
-        "resolucion": "1. Temperatura de remanso: $T_{0\\infty} = 288 + \\frac{125^2}{2 \\cdot 1005} = 295.77\\text{ K}$.\n2. Presión de remanso: $p_{0\\infty} = 95\\left(\\frac{295.77}{288}\\right)^{3.5} = 104.28\\text{ kPa}$."
+        "titulo": "Ejemplo 4.1: Admisión en Difusor Aeronáutico (Ordinario 24-25)",
+        "enunciado": "Una aeronave vuela a $w_\\infty = 125\\text{ m/s}$ en aire ($c_p = 1005\\text{ J/(kg}\\cdot\\text{K)}, \\gamma = 1.4$) a $T_\\infty = 288\\text{ K}, p_\\infty = 95\\text{ kPa}$. Un difusor frena la corriente hasta velocidad despreciable sin pérdidas. Calcular $T_2$ y $p_2$.",
+        "resolucion": "1. Al frenarse hasta $w_2 \\approx 0$ de forma adiabática e isoentrópica: $T_2 = T_{02} = T_{0\\infty}$ y $p_2 = p_{0\\infty}$.\n2. $T_2 = 288 + \\frac{125^2}{2 \\cdot 1005} = 295.77\\text{ K}$.\n3. $p_2 = 95\\left(\\frac{295.77}{288}\\right)^{3.5} = 104.28\\text{ kPa}$."
+      },
+      {
+        "titulo": "Ejemplo 4.2: Acoplamiento Compresor-Turbina en Turbina de Gas (Noviembre 2023)",
+        "enunciado": "Una turbina T ($\\eta_T = 0.90, T_{03} = 1300\\text{ K}$) acciona un compresor de aire C1 ($T_{01}=290\\text{ K}, r_p=5, \\eta_C=0.85$) con $\\dot{m}_{aire} = 8.01\\text{ kg/s}$ y un compresor auxiliar de metano de $1744.6\\text{ kW}$. Calcular $T_{04}$ tras la turbina.",
+        "resolucion": "1. Compresor C1: $T_{02s} = 290 \\cdot 5^{0.2857} = 459.3\\text{ K} \\implies T_{02} = 290 + \\frac{459.3 - 290}{0.85} = 489.2\\text{ K}$.\n2. Potencia de C1: $\\dot{W}_{C1} = 8.01 \\cdot 1.005 \\cdot (489.2 - 290) = 1603.5\\text{ kW}$.\n3. Balance en el eje: $\\dot{W}_T = \\dot{W}_{C1} + \\dot{W}_{C2} = 1603.5 + 1744.6 = 3348.1\\text{ kW} = \\dot{m}_{aire} c_p (T_{03} - T_{04}) \\implies T_{04} = 1300 - \\frac{3348.1}{8.01 \\cdot 1.005} = 884.0\\text{ K}$."
       }
     ]
   },
   {
     "id": 5,
-    "title": "Tema 5: Gases Reales y Potenciales Termodinámicos",
-    "description": "Factor de compresibilidad Z, Van der Waals, Redlich-Kwong, potenciales U, H, F, G y relaciones de Maxwell.",
+    "title": "Tema 5: Comportamiento pvT, Potenciales y Relaciones Generalizadas",
+    "description": "Factor de compresibilidad Z, ecuaciones de Van der Waals, Redlich-Kwong y Virial, estados correspondientes, coeficientes térmicos α y κ_T, potenciales termodinámicos, relaciones de Maxwell, Δu/Δh/Δs generalizados y Joule-Thomson.",
     "simId": "realgas",
     "simTitle": "Simulador de Isotermas: Gas Ideal vs Van der Waals (Factor Z)",
-    "sections": [
+    "formularioResumen": [
       {
-        "title": "5.1. Gases Reales: Factor Z, Van der Waals y Redlich-Kwong",
-        "content": "El alejamiento del gas ideal se mide con $Z = \\frac{pv}{RT}$ ($Z=1$ en gas ideal y en todo gas cuando $p \\to 0$). Modelos principales:\n- **Van der Waals:** $\\left(p + \\frac{a}{v^2}\\right)(v - b) = R T$, con $Z_c = 3/8 = 0.375$.\n- **Redlich-Kwong:** $p = \\frac{RT}{v-b} - \\frac{a}{\\sqrt{T}\\,v(v+b)}$.",
-        "formula": "Z = \\frac{pv}{RT}, \\qquad \\left(p + \\frac{a}{v^2}\\right)(v-b) = RT"
+        "nombre": "Factor de Compresibilidad y Variables Reducidas",
+        "latex": "Z = \\frac{p v}{R_g T}, \\quad \\lim_{p\\to 0} Z = 1; \\qquad T_r = \\frac{T}{T_c}, \\quad p_r = \\frac{p}{p_c}, \\quad v_r = \\frac{v}{v_c}, \\quad Z = Z^{(0)} + \\omega Z^{(1)}",
+        "nota": "Factor acéntrico Pitzer: ω = -log₁₀(p_r,sat a T_r=0.7) - 1"
       },
       {
-        "title": "5.2. Potenciales Termodinámicos y Relaciones de Maxwell",
-        "content": "Los 4 potenciales fundamentales son $U(S,V)$, $H(S,p)$, $F(T,V)=U-TS$ y $G(T,p)=H-TS$. Sus diferenciales exactas generan las 4 **relaciones de Maxwell**:\n$$\\left(\\frac{\\partial T}{\\partial V}\\right)_S = -\\left(\\frac{\\partial p}{\\partial S}\\right)_V, \\quad \\left(\\frac{\\partial T}{\\partial p}\\right)_S = \\left(\\frac{\\partial V}{\\partial S}\\right)_p, \\quad \\left(\\frac{\\partial S}{\\partial V}\\right)_T = \\left(\\frac{\\partial p}{\\partial T}\\right)_V, \\quad \\left(\\frac{\\partial S}{\\partial p}\\right)_T = -\\left(\\frac{\\partial V}{\\partial T}\\right)_p$$",
-        "formula": "\\left(\\frac{\\partial u}{\\partial v}\\right)_T = T\\left(\\frac{\\partial p}{\\partial T}\\right)_v - p, \\qquad \\left(\\frac{\\partial h}{\\partial p}\\right)_T = v - T\\left(\\frac{\\partial v}{\\partial T}\\right)_p"
+        "nombre": "Van der Waals, Redlich-Kwong y Virial",
+        "latex": "\\left(p + \\frac{a}{v^2}\\right)(v - b) = R_g T \\;\\;(Z_c = \\frac{3}{8}); \\qquad p = \\frac{R_g T}{v - b} - \\frac{a}{\\sqrt{T}\\,v(v+b)}; \\qquad Z = 1 + \\frac{B(T)}{v} + \\frac{C(T)}{v^2} + \\cdots",
+        "nota": "VdW: a = 27 R_g² T_c²/(64 p_c), b = R_g T_c/(8 p_c), T_Boyle = 27/8 T_c"
+      },
+      {
+        "nombre": "Coeficientes Térmicos α, κ_T, κ_s",
+        "latex": "\\alpha = \\frac{1}{v}\\left(\\frac{\\partial v}{\\partial T}\\right)_p, \\qquad \\kappa_T = -\\frac{1}{v}\\left(\\frac{\\partial v}{\\partial p}\\right)_T, \\qquad \\kappa_s = -\\frac{1}{v}\\left(\\frac{\\partial v}{\\partial p}\\right)_s, \\qquad \\left(\\frac{\\partial p}{\\partial T}\\right)_v = \\frac{\\alpha}{\\kappa_T}",
+        "nota": "En gas ideal: α = 1/T, κ_T = 1/p, κ_s = 1/(γ p)"
+      },
+      {
+        "nombre": "Potenciales Termodinámicos (Legendre)",
+        "latex": "dU = T\\,dS - p\\,dV, \\quad dH = T\\,dS + V\\,dp, \\quad dF = -S\\,dT - p\\,dV \\;(F=U-TS), \\quad dG = -S\\,dT + V\\,dp \\;(G=H-TS)",
+        "nota": "Cada potencial tiene sus variables naturales"
+      },
+      {
+        "nombre": "Las 4 Relaciones de Maxwell",
+        "latex": "\\left(\\frac{\\partial T}{\\partial V}\\right)_S = -\\left(\\frac{\\partial p}{\\partial S}\\right)_V, \\quad \\left(\\frac{\\partial T}{\\partial p}\\right)_S = \\left(\\frac{\\partial V}{\\partial S}\\right)_p, \\quad \\left(\\frac{\\partial S}{\\partial V}\\right)_T = \\left(\\frac{\\partial p}{\\partial T}\\right)_V, \\quad \\left(\\frac{\\partial S}{\\partial p}\\right)_T = -\\left(\\frac{\\partial V}{\\partial T}\\right)_p",
+        "nota": "Igualdad de derivadas cruzadas sobre U, H, F y G"
+      },
+      {
+        "nombre": "Relaciones Generalizadas para du, dh y ds",
+        "latex": "du = c_v\\,dT + \\left[T\\left(\\frac{\\partial p}{\\partial T}\\right)_v - p\\right]dv; \\qquad dh = c_p\\,dT + \\left[v - T\\left(\\frac{\\partial v}{\\partial T}\\right)_p\\right]dp; \\qquad ds = \\frac{c_v}{T}dT + \\left(\\frac{\\partial p}{\\partial T}\\right)_v dv = \\frac{c_p}{T}dT - \\left(\\frac{\\partial v}{\\partial T}\\right)_p dp",
+        "nota": "Base para integrar cambios de estado en cualquier gas real"
+      },
+      {
+        "nombre": "Relaciones de c_p, c_v y Coeficiente de Joule-Thomson",
+        "latex": "\\left(\\frac{\\partial c_v}{\\partial v}\\right)_T = T\\left(\\frac{\\partial^2 p}{\\partial T^2}\\right)_v, \\quad \\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -T\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p, \\quad c_p - c_v = \\frac{T v \\alpha^2}{\\kappa_T}, \\quad \\mu_{JT} = \\left(\\frac{\\partial T}{\\partial p}\\right)_h = \\frac{v(\\alpha T - 1)}{c_p}",
+        "nota": "Curva de inversión Joule-Thomson: μ_JT = 0 ⇔ α T = 1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "5.1. Factor Z, Ecuaciones Cúbicas, Virial y Estados Correspondientes",
+        "content": "Cuando la presión es alta o la temperatura próxima a la saturación, los gases reales se desvían del gas ideal ($Z = \\frac{pv}{R_g T} \\neq 1$): si $Z < 1$ dominan las atracciones moleculares; si $Z > 1$ domina el volumen propio de las moléculas.\n- **Van der Waals:** Corrige presión de cohesión ($a/v^2$) y covolumen ($b$). En el punto crítico ($(\\partial p/\\partial v)_T = (\\partial^2 p/\\partial v^2)_T = 0$), se obtiene $Z_c = 3/8 = 0.375$.\n- **Redlich-Kwong:** Mejora la dependencia térmica del término atractivo con $\\sqrt{T}$, usada en exámenes recientes (`EXTRAORDINARIO-25-26`).\n- **Ecuación del Virial y Estados Correspondientes:** Desarrollo en potencias de $1/v$ o $p$; el segundo coeficiente $B(T)$ de Van der Waals se anula en la **temperatura de Boyle** ($T_B = \\frac{27}{8}T_c$). Para mayor precisión en gases no esféricos se añade el **factor acéntrico de Pitzer ($\\omega$)**.",
+        "formulas": [
+          {
+            "label": "Van der Waals y constantes críticas",
+            "latex": "\\left(p + \\frac{a}{v^2}\\right)(v - b) = R_g T, \\qquad a = \\frac{27}{64}\\frac{R_g^2 T_c^2}{p_c}, \\qquad b = \\frac{1}{8}\\frac{R_g T_c}{p_c}, \\qquad v_c = 3b, \\qquad Z_c = \\frac{3}{8}"
+          },
+          {
+            "label": "Van der Waals reducida y Redlich-Kwong",
+            "latex": "\\left(p_r + \\frac{3}{v_r^2}\\right)(3 v_r - 1) = 8 T_r; \\qquad p = \\frac{R_g T}{v - b} - \\frac{a}{\\sqrt{T}\\,v(v + b)}"
+          },
+          {
+            "label": "Ecuación del Virial y Temperatura de Boyle",
+            "latex": "Z = \\frac{pv}{R_g T} = 1 + \\frac{B(T)}{v} + \\frac{C(T)}{v^2} + \\cdots; \\qquad B_{VdW}(T) = b - \\frac{a}{R_g T} \\implies T_B = \\frac{27}{8}T_c"
+          }
+        ]
+      },
+      {
+        "title": "5.2. Coeficientes Térmicos y Potenciales Termodinámicos",
+        "content": "Las derivadas experimentales básicas del comportamiento $p$-$v$-$T$ son el **coeficiente de dilatación térmica isóbara ($\\alpha$)** y los **coeficientes de compresibilidad isoterma ($\\kappa_T$) e isoentrópica ($\\kappa_s$)**, conectados por la regla de derivación cíclica.\nMediante **Transformaciones de Legendre** de la energía interna $U(S,V)$ se construyen los otros tres potenciales termodinámicos según las variables independientes más cómodas: Entalpía $H(S,p)$, Energía libre de Helmholtz $F(T,V)$ y Energía libre de Gibbs $G(T,p)$.",
+        "formulas": [
+          {
+            "label": "Coeficientes térmicos y relación cíclica",
+            "latex": "\\alpha = \\frac{1}{v}\\left(\\frac{\\partial v}{\\partial T}\\right)_p, \\quad \\kappa_T = -\\frac{1}{v}\\left(\\frac{\\partial v}{\\partial p}\\right)_T, \\quad \\kappa_s = -\\frac{1}{v}\\left(\\frac{\\partial v}{\\partial p}\\right)_s, \\quad \\left(\\frac{\\partial p}{\\partial T}\\right)_v = \\frac{\\alpha}{\\kappa_T}"
+          },
+          {
+            "label": "Los 4 Potenciales Termodinámicos",
+            "latex": "dU = T\\,dS - p\\,dV, \\quad dH = T\\,dS + V\\,dp, \\quad dF = -S\\,dT - p\\,dV, \\quad dG = -S\\,dT + V\\,dp"
+          }
+        ]
+      },
+      {
+        "title": "5.3. Relaciones de Maxwell y Relaciones Generalizadas (du, dh, ds)",
+        "content": "Al ser $dU, dH, dF, dG$ diferenciales exactas, sus derivadas cruzadas deben coincidir (Teorema de Schwarz), generando las **4 Relaciones de Maxwell**. Estas permiten sustituir derivadas inmedibles de entropía por derivadas de $p, v, T$ medibles en laboratorio.\nCon ellas se deducen las diferenciales generales de $u(T,v)$, $h(T,p)$ y $s(T,v)$ o $s(T,p)$, fundamentales para resolver cualquier problema de gas real integrando en **dos tramos** (un tramo isotermo donde actúa la ecuación térmica y un tramo isócoro/isóbaro donde actúa $c_v$ o $c_p$).",
+        "formulas": [
+          {
+            "label": "Relaciones de Maxwell",
+            "latex": "\\left(\\frac{\\partial T}{\\partial V}\\right)_S = -\\left(\\frac{\\partial p}{\\partial S}\\right)_V, \\quad \\left(\\frac{\\partial T}{\\partial p}\\right)_S = \\left(\\frac{\\partial V}{\\partial S}\\right)_p, \\quad \\left(\\frac{\\partial S}{\\partial V}\\right)_T = \\left(\\frac{\\partial p}{\\partial T}\\right)_V, \\quad \\left(\\frac{\\partial S}{\\partial p}\\right)_T = -\\left(\\frac{\\partial V}{\\partial T}\\right)_p"
+          },
+          {
+            "label": "Energía interna y entalpía generalizadas",
+            "latex": "du = c_v\\,dT + \\left[T\\left(\\frac{\\partial p}{\\partial T}\\right)_v - p\\right]dv, \\qquad dh = c_p\\,dT + \\left[v - T\\left(\\frac{\\partial v}{\\partial T}\\right)_p\\right]dp = c_p\\,dT + v(1 - \\alpha T)\\,dp"
+          },
+          {
+            "label": "Entropía generalizada (dos formas)",
+            "latex": "ds = \\frac{c_v}{T}\\,dT + \\left(\\frac{\\partial p}{\\partial T}\\right)_v dv = \\frac{c_p}{T}\\,dT - \\left(\\frac{\\partial v}{\\partial T}\\right)_p dp"
+          }
+        ]
+      },
+      {
+        "title": "5.4. Relaciones Generalizadas para c_p, c_v y Coeficiente de Joule-Thomson",
+        "content": "Aplicando el criterio de diferencial exacta a $ds$ se obtienen la variación de $c_v$ con el volumen y de $c_p$ con la presión, así como la **ecuación generalizada de Mayer** ($c_p - c_v$), válida para cualquier sólido, líquido o gas real.\n- **Observación clave:** En Van der Waals $(\\partial^2 p / \\partial T^2)_v = 0$, por lo que $c_v$ depende únicamente de $T$ igual que en un gas ideal (pero $c_p$ sí depende de $p$).\n- **Coeficiente de Joule-Thomson ($\\mu_{JT}$):** Mide el cambio de temperatura con la presión en una expansión isoentálpica (válvula, $dh=0$). Si $\\mu_{JT} > 0$, el gas se **enfría** al expandirse ($dp < 0$); si $\\mu_{JT} < 0$, se **calienta**. El lugar geométrico $\\mu_{JT} = 0$ es la **curva de inversión**.",
+        "formulas": [
+          {
+            "label": "Dependencia de c_v y c_p y diferencia c_p - c_v",
+            "latex": "\\left(\\frac{\\partial c_v}{\\partial v}\\right)_T = T\\left(\\frac{\\partial^2 p}{\\partial T^2}\\right)_v, \\quad \\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -T\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p, \\quad c_p - c_v = -T \\frac{(\\partial p/\\partial T)_v^2}{(\\partial p/\\partial v)_T} = \\frac{T v \\alpha^2}{\\kappa_T}, \\quad \\frac{c_p}{c_v} = \\frac{\\kappa_T}{\\kappa_s}"
+          },
+          {
+            "label": "Coeficiente de Joule-Thomson y curva de inversión",
+            "latex": "\\mu_{JT} = \\left(\\frac{\\partial T}{\\partial p}\\right)_h = \\frac{1}{c_p}\\left[T\\left(\\frac{\\partial v}{\\partial T}\\right)_p - v\\right] = \\frac{v}{c_p}(\\alpha T - 1), \\qquad \\mu_{JT} = 0 \\iff \\alpha T = 1"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
       {
-        "titulo": "Ejemplo 5.1: Gas Real en Enero 2024: p(v + a/T) = RT",
-        "enunciado": "Un gas cumple $p(v + a/T) = RT$. Obtener la derivada isotérmica $(\\partial h / \\partial p)_T$.",
-        "resolucion": "1. Despejamos $v(T,p) = \\frac{RT}{p} - \\frac{a}{T}$.\n2. Derivamos a presión constante: $\\left(\\frac{\\partial v}{\\partial T}\\right)_p = \\frac{R}{p} + \\frac{a}{T^2}$.\n3. Sustituimos en la identidad termodinámica: $\\left(\\frac{\\partial h}{\\partial p}\\right)_T = v - T\\left(\\frac{\\partial v}{\\partial T}\\right)_p = \\left(\\frac{RT}{p}-\\frac{a}{T}\\right) - \\left(\\frac{RT}{p}+\\frac{a}{T}\\right) = -\\frac{2a}{T}$."
+        "titulo": "Ejemplo 5.1: Cálculo de Δh y Δs para Gas Real de Examen (Enero 2024)",
+        "enunciado": "Un gas real cumple $p\\left(v + \\frac{a}{T}\\right) = R_g T$ y se conoce $c_p(T, p_0)$. Calcular $(\\partial h / \\partial p)_T$, $(\\partial c_p / \\partial p)_T$ y $(\\partial s / \\partial p)_T$.",
+        "resolucion": "1. Despejamos $v(T,p) = \\frac{R_g T}{p} - \\frac{a}{T} \\implies \\left(\\frac{\\partial v}{\\partial T}\\right)_p = \\frac{R_g}{p} + \\frac{a}{T^2}$.\n2. $\\left(\\frac{\\partial h}{\\partial p}\\right)_T = v - T\\left(\\frac{\\partial v}{\\partial T}\\right)_p = \\left(\\frac{R_g T}{p} - \\frac{a}{T}\\right) - \\left(\\frac{R_g T}{p} + \\frac{a}{T}\\right) = -\\frac{2a}{T}$.\n3. $\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -T\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p = -T\\left(-\\frac{2a}{T^3}\\right) = \\frac{2a}{T^2}$ y por Maxwell $\\left(\\frac{\\partial s}{\\partial p}\\right)_T = -\\left(\\frac{\\partial v}{\\partial T}\\right)_p = -\\frac{R_g}{p} - \\frac{a}{T^2}$."
+      },
+      {
+        "titulo": "Ejemplo 5.2: Energía Interna y Entropía de Redlich-Kwong (Extraordinario Junio 2026)",
+        "enunciado": "Para el propano con ecuación de Redlich-Kwong $p = \\frac{R_g T}{v - b} - \\frac{a}{\\sqrt{T}\\,v(v+b)}$, obtener el término isotermo $[T(\\partial p / \\partial T)_v - p]$ en $du$.",
+        "resolucion": "1. Derivamos $p$ respecto a $T$ a $v$ constante: $\\left(\\frac{\\partial p}{\\partial T}\\right)_v = \\frac{R_g}{v - b} + \\frac{a\\,T^{-3/2}}{2\\,v(v+b)}$.\n2. Multiplicamos por $T$ y restamos $p$: $T\\left(\\frac{\\partial p}{\\partial T}\\right)_v - p = \\frac{R_g T}{v - b} + \\frac{a}{2\\sqrt{T}v(v+b)} - \\left(\\frac{R_g T}{v - b} - \\frac{a}{\\sqrt{T}v(v+b)}\\right) = \\frac{3 a}{2\\sqrt{T}\\,v(v+b)}$."
       }
     ]
   },
   {
     "id": 6,
     "title": "Tema 6: Equilibrio y Transiciones de Fase",
-    "description": "Campana de saturación líquido-vapor, regla de fases de Gibbs, título de vapor y ecuación de Clapeyron.",
+    "description": "Potencial químico, relación de Euler y Gibbs-Duhem, criterios de equilibrio y estabilidad térmica/mecánica, regla de las fases de Gibbs, ecuación de Clapeyron y campana de saturación líquido-vapor.",
     "simId": "phase",
     "simTitle": "Simulador de Campana Líquido-Vapor y Regla de la Palanca (Título x)",
-    "sections": [
+    "formularioResumen": [
       {
-        "title": "6.1. Campana de Cambio de Fase y Título de Vapor",
-        "content": "En la zona bifásica líquido-vapor coexisten líquido saturado ($x=0$) y vapor saturado ($x=1$). Por la **regla de las fases de Gibbs** ($L = C - F + 2 = 1 - 2 + 2 = 1$), la presión y la temperatura están ligadas ($T = T_{sat}(p)$). Cualquier propiedad específica se calcula mediante el **título de vapor** $x = m_v / m_{total}$:",
-        "formula": "y = y_L + x(y_V - y_L), \\qquad x = \\frac{v - v_L}{v_V - v_L}"
+        "nombre": "Potencial Químico, Euler y Gibbs-Duhem",
+        "latex": "\\mu_i = \\left(\\frac{\\partial G}{\\partial n_i}\\right)_{T,p,n_j}, \\qquad G = \\sum_i \\mu_i n_i \\;\\;(\\text{pura: } \\mu = g), \\qquad S\\,dT - V\\,dp + \\sum_i n_i\\,d\\mu_i = 0",
+        "nota": "En equilibrio entre fases A y B: T_A=T_B, p_A=p_B, μ_i,A=μ_i,B"
       },
       {
-        "title": "6.2. Ecuación de Clapeyron y Clausius-Clapeyron",
-        "content": "A lo largo de la curva de saturación la igualdad de potenciales químicos ($dg_L = dg_V$) conduce a la **Ecuación de Clapeyron**:\n$$\\frac{dp}{dT} = \\frac{\\Delta s}{\\Delta v} = \\frac{\\Delta h}{T\\,\\Delta v}$$\nLejos del punto crítico ($v_V \\gg v_L$ y vapor ideal), se simplifica a **Clausius-Clapeyron**: $\\ln\\frac{p_2}{p_1} \\approx -\\frac{\\Delta h}{R}\\left(\\frac{1}{T_2}-\\frac{1}{T_1}\\right)$.",
-        "formula": "\\frac{dp}{dT} = \\frac{\\Delta h_{evap}}{T(v_V - v_L)}"
+        "nombre": "Criterios de Equilibrio y Estabilidad Intrínseca",
+        "latex": "(\\delta S)_{U,V} \\le 0, \\quad (\\delta U)_{S,V} \\ge 0, \\quad (\\delta F)_{T,V} \\ge 0, \\quad (\\delta G)_{T,p} \\ge 0; \\qquad c_p \\ge c_v > 0, \\qquad \\kappa_T \\ge \\kappa_s > 0 \\iff \\left(\\frac{\\partial p}{\\partial v}\\right)_T < 0",
+        "nota": "Estabilidad térmica (c_v > 0) y mecánica ((∂p/∂v)_T < 0)"
+      },
+      {
+        "nombre": "Regla de las Fases de Gibbs",
+        "latex": "L = C - F + 2",
+        "nota": "C: componentes; F: fases; L=1 dentro de la campana líquido-vapor (C=1, F=2)"
+      },
+      {
+        "nombre": "Ecuación de Clapeyron y Clausius-Clapeyron",
+        "latex": "\\frac{dp}{dT} = \\frac{\\Delta s}{\\Delta v} = \\frac{\\Delta h}{T\\,\\Delta v}; \\qquad \\ln\\left(\\frac{p_2}{p_1}\\right) \\approx -\\frac{\\Delta h_{evap}}{R_g}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)",
+        "nota": "Clausius-Clapeyron asume v_V ≫ v_L, vapor ideal y Δh ≈ cte"
+      },
+      {
+        "nombre": "Título de Vapor y Regla de la Palanca (Zona Bifásica)",
+        "latex": "x = \\frac{m_V}{m_{total}} \\in [0, 1], \\qquad y = y_L + x(y_V - y_L) = (1 - x) y_L + x y_V, \\qquad x = \\frac{y - y_L}{y_V - y_L}",
+        "nota": "Aplica a y ∈ {v, u, h, s}; m_L = (1 - x) m_total"
+      },
+      {
+        "nombre": "Calor Latente y Calor Específico de Saturación",
+        "latex": "h_{LV} = h_V - h_L = T(s_V - s_L), \\qquad u_{LV} = h_{LV} - p_{sat}(v_V - v_L), \\qquad c_{sat} = c_p - T\\left(\\frac{\\partial v}{\\partial T}\\right)_p \\frac{dp_{sat}}{dT}",
+        "nota": "Para el vapor saturado del agua, c_sat,V < 0"
+      }
+    ],
+    "sections": [
+      {
+        "title": "6.1. Potencial Químico, Ecuación de Euler y Gibbs-Duhem",
+        "content": "Para estudiar sistemas abiertos o con cambio de fase/composición se añade la variación del número de moles $n_i$ a las ecuaciones fundamentales de los potenciales, apareciendo el **potencial químico ($\\mu_i$)**.\n- **Sustancia pura ($C=1$):** El potencial químico coincide exactamente con la energía libre de Gibbs específica molar ($\\mu = \\bar{g}$, o $\\mu = g$ por unidad de masa).\n- **Ecuación de Gibbs-Duhem:** Demuestra que las variables intensivas $T, p, \\mu_1, \\dots, \\mu_C$ no son todas independientes entre sí (para $C=1$, $d\\mu = -s\\,dT + v\\,dp$).",
+        "formulas": [
+          {
+            "label": "Ecuación fundamental y potencial químico",
+            "latex": "dU = T\\,dS - p\\,dV + \\sum_i \\mu_i\\,dn_i, \\qquad \\mu_i = \\left(\\frac{\\partial U}{\\partial n_i}\\right)_{S,V,n_j} = \\left(\\frac{\\partial H}{\\partial n_i}\\right)_{S,p,n_j} = \\left(\\frac{\\partial F}{\\partial n_i}\\right)_{T,V,n_j} = \\left(\\frac{\\partial G}{\\partial n_i}\\right)_{T,p,n_j}"
+          },
+          {
+            "label": "Relación de Euler y Gibbs-Duhem",
+            "latex": "G = \\sum_i \\mu_i n_i, \\qquad S\\,dT - V\\,dp + \\sum_i n_i\\,d\\mu_i = 0"
+          }
+        ]
+      },
+      {
+        "title": "6.2. Criterios de Equilibrio y Condiciones de Estabilidad",
+        "content": "Un sistema aislado tiende espontáneamente a su estado de **entropía máxima**. Equivalentemente, a $S$ y $V$ constantes minimiza $U$; a $T$ y $V$ constantes minimiza $F$; y a **$T$ y $p$ constantes minimiza la energía libre de Gibbs ($G$)**.\n- **Equilibrio heterogéneo entre fases:** Al maximizar $S$ respecto a intercambios de energía, volumen y masa entre dos fases $A$ y $B$ resulta igualdad de temperaturas (**equilibrio térmico**), de presiones (**equilibrio mecánico**) y de potenciales químicos (**equilibrio material/de fase**).\n- **Estabilidad intrínseca:** El segundo término del desarrollo de Taylor impone que toda fase estable debe tener capacidad calorífica positiva ($c_v > 0$, estabilidad térmica) y compresibilidad positiva ($\\kappa_T > 0$, estabilidad mecánica). En una isoterma de Van der Waals subcrítica, el tramo con $(\\partial p/\\partial v)_T > 0$ es físicamente inestable (delimitado por la **curva espinodal**) y da paso a la transición de fase determinada por la **regla de las áreas iguales de Maxwell**.",
+        "formulas": [
+          {
+            "label": "Equilibrio entre fases A y B",
+            "latex": "T_A = T_B, \\qquad p_A = p_B, \\qquad \\mu_{i,A} = \\mu_{i,B} \\quad (\\text{pura: } g_L = g_V)"
+          },
+          {
+            "label": "Estabilidad intrínseca y regla de Maxwell",
+            "latex": "c_p \\ge c_v > 0, \\qquad \\kappa_T = -\\frac{1}{v}\\left(\\frac{\\partial v}{\\partial p}\\right)_T > 0; \\qquad \\int_{v_L}^{v_V} p(T,v)\\,dv = p_{sat}(T)(v_V - v_L)"
+          }
+        ]
+      },
+      {
+        "title": "6.3. Regla de las Fases de Gibbs y Diagrama p-T",
+        "content": "La **Regla de las Fases de Gibbs** indica el número de variables intensivas independientes (grados de libertad o varianza $L$) en un sistema no reactivo de $C$ componentes y $F$ fases en equilibrio:\n- **Zona monofásica ($C=1, F=1$):** $L = 2$ (líquido subenfriado o vapor recalentado; $p$ y $T$ son independientes).\n- **Curvas de coexistencia ($C=1, F=2$):** $L = 1$ (fijada la presión queda fijada $T_{sat}(p)$).\n- **Punto Triple ($C=1, F=3$):** $L = 0$ (único estado invariante donde coexisten sólido, líquido y vapor; en agua: $273.16\\text{ K}, 611.7\\text{ Pa}$).\n- **Punto Crítico:** Extremo superior de la línea de vaporización ($647.1\\text{ K}, 22.06\\text{ MPa}$ en agua) donde desaparece la distinción entre líquido y vapor ($\\Delta h_{LV} = 0, \\Delta v = 0$).",
+        "formulas": [
+          {
+            "label": "Regla de las fases de Gibbs",
+            "latex": "L = C - F + 2"
+          }
+        ]
+      },
+      {
+        "title": "6.4. Ecuación de Clapeyron y Clausius-Clapeyron",
+        "content": "A lo largo de cualquier curva de transición de fase de primer orden ($g_1 = g_2 \\implies dg_1 = dg_2$) se deduce la **Ecuación exacta de Clapeyron**, que da la pendiente $dp/dT$ en el diagrama $p-T$:\n- Como $\\Delta h = h_2 - h_1 > 0$ al pasar de sólido a líquido o de líquido a vapor, el signo de $dp/dT$ depende de $\\Delta v$: en la fusión de casi todas las sustancias $\\Delta v > 0 \\implies dp/dT > 0$, salvo en el **agua** (el hielo flota, $v_{liq} < v_{sol} \\implies dp/dT < 0$).\n- Para vaporización/sublimación a presiones moderadas ($v_V \\gg v_L$ y vapor ideal $v_V = R_g T / p$), Clapeyron se reduce a **Clausius-Clapeyron**.",
+        "formulas": [
+          {
+            "label": "Ecuación de Clapeyron (exacta)",
+            "latex": "\\frac{dp}{dT} = \\frac{s_2 - s_1}{v_2 - v_1} = \\frac{\\Delta h}{T\\,\\Delta v}"
+          },
+          {
+            "label": "Aproximación de Clausius-Clapeyron",
+            "latex": "\\frac{d(\\ln p)}{dT} \\approx \\frac{\\Delta h_{evap}}{R_g T^2} \\implies \\ln\\frac{p_2}{p_1} \\approx -\\frac{\\Delta h_{evap}}{R_g}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)"
+          }
+        ]
+      },
+      {
+        "title": "6.5. Propiedades en la Campana de Saturación y Título de Vapor",
+        "content": "Dentro de la campana de vapor húmedo coexisten líquido saturado ($L$ o $f$, título $x=0$) y vapor saturado ($V$ o $g$, título $x=1$). El estado queda determinado por $p$ (o $T_{sat}$) y el **título o calidad del vapor ($x = m_V / m_{total}$)**.\n- Todas las propiedades específicas ($v, u, h, s$) se obtienen linealmente mediante la **regla de la palanca**.\n- También es útil el **calor específico a lo largo de la línea de saturación ($c_{sat}$)**, que para el vapor saturado seco suele ser negativo (si expandes vapor saturado seco manteniéndolo saturado, hay que extraer calor).",
+        "formulas": [
+          {
+            "label": "Título de vapor y regla de la palanca",
+            "latex": "x = \\frac{m_V}{m_L + m_V} \\in [0, 1], \\qquad y = y_L + x(y_V - y_L) \\quad (y \\in \\{v, u, h, s\\})"
+          },
+          {
+            "label": "Entalpía y energía interna de vaporización",
+            "latex": "h_{LV} = h_V - h_L = T(s_V - s_L), \\qquad u_{LV} = h_{LV} - p_{sat}(v_V - v_L)"
+          },
+          {
+            "label": "Calor específico de saturación",
+            "latex": "c_{sat} = T\\left(\\frac{ds}{dT}\\right)_{sat} = c_p - T\\left(\\frac{\\partial v}{\\partial T}\\right)_p \\frac{dp_{sat}}{dT}"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
       {
-        "titulo": "Ejemplo 6.1: Cálculo de Masa Líquida en Mezcla Húmeda (Extraordinario Junio 2024)",
-        "enunciado": "$5.2\\text{ g}$ de agua a $0.5\\text{ bar}$ ($v_L \\approx 0.00103\\text{ m}^3/\\text{kg}$, $v_V = 3.240\\text{ m}^3/\\text{kg}$) ocupan $V = 14.6\\text{ L}$. Hallar el título $x$ y la masa líquida $m_L$.",
-        "resolucion": "1. Volumen específico: $v = 0.0146 / 0.0052 = 2.808\\text{ m}^3/\\text{kg}$.\n2. Título: $x = \\frac{2.808 - 0.001}{3.240 - 0.001} = 0.867$ ($86.7\\%$ vapor).\n3. Masa líquida: $m_L = (1 - 0.867) \\cdot 5.2\\text{ g} = 0.692\\text{ g}$."
+        "titulo": "Ejemplo 6.1: Mezcla Húmeda de Agua en Cilindro (Extraordinario Junio 2024)",
+        "enunciado": "$5.2\\text{ g}$ de agua a $0.5\\text{ bar}$ ($v_L \\approx 0.00103\\text{ m}^3/\\text{kg}$, $v_V = 3.240\\text{ m}^3/\\text{kg}$) ocupan un volumen de $V = 14.6\\text{ L}$. Hallar el título $x$ y la masa de agua líquida $m_L$.",
+        "resolucion": "1. **Volumen específico:** $v = \\frac{V}{m} = \\frac{0.0146\\text{ m}^3}{0.0052\\text{ kg}} = 2.808\\text{ m}^3/\\text{kg}$.\n2. **Título de vapor:** $x = \\frac{v - v_L}{v_V - v_L} = \\frac{2.808 - 0.00103}{3.240 - 0.00103} = 0.867$ ($86.7\\%$ vapor).\n3. **Masa líquida:** $m_L = (1 - x) m = (1 - 0.867) \\cdot 5.2\\text{ g} = 0.692\\text{ g}$."
+      },
+      {
+        "titulo": "Ejemplo 6.2: Estimación de Presión de Vapor con Clausius-Clapeyron",
+        "enunciado": "El agua hierve a $100^\\circ\\text{C}$ ($373.15\\text{ K}$) a $1.013\\text{ bar}$, con entalpía de vaporización $\\Delta h_{evap} = 2257\\text{ kJ/kg}$ y $R_g = 0.4615\\text{ kJ/(kg}\\cdot\\text{K)}$. Estimar la presión de saturación a $81.3^\\circ\\text{C}$ ($354.45\\text{ K}$).",
+        "resolucion": "1. Aplicando Clausius-Clapeyron: $\\ln\\frac{p_2}{1.013} = -\\frac{2257}{0.4615}\\left(\\frac{1}{354.45} - \\frac{1}{373.15}\\right) = -4890.6 \\cdot (1.414\\times 10^{-4}) = -0.6915$.\n2. Despejando: $p_2 = 1.013 \\cdot e^{-0.6915} \\approx 0.507\\text{ bar}$ (coincide casi exactamente con el valor tabulado de $0.50\\text{ bar}$)."
       }
     ]
   }

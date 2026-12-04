@@ -1,7 +1,8 @@
 // ============================================================
 // APP CONTROLLER PRINCIPAL
-// Manejo de pestañas, carga de teoría con gráficas/simulaciones
-// y ejercicios de ejemplo por tema, más archivo de exámenes
+// Temática: Cielo Azul, Nubes y Aviación
+// Manejo de pestañas, teoría ampliada con formularios, simulaciones
+// y ejercicios de ejemplo por tema, más banco de exámenes
 // ============================================================
 
 window.TermoApp = {
@@ -82,7 +83,7 @@ window.TermoApp = {
 
   async loadTheory() {
     try {
-      const resp = await fetch('data/theory_topics.json');
+      const resp = await fetch('data/theory_topics.json?v=20261204c');
       this.theoryTopics = await resp.json();
       this.renderTheoryTopicsList();
       this.renderTheoryDetail(1);
@@ -103,14 +104,14 @@ window.TermoApp = {
             onclick="TermoApp.renderTheoryDetail(${t.id})"
             class="w-full text-left p-3.5 rounded-xl border transition-all ${
               isActive
-                ? 'bg-slate-800 border-cyan-500 text-white shadow-md ring-1 ring-cyan-500/40'
-                : 'bg-slate-900/60 border-slate-800 hover:bg-slate-800/50 text-slate-400'
+                ? 'bg-gradient-to-r from-sky-600 to-blue-600 border-sky-600 text-white shadow-md shadow-sky-500/25'
+                : 'bg-sky-50/90 border-sky-200 hover:bg-sky-100 text-sky-950'
             }"
           >
-            <div class="text-xs uppercase tracking-wider font-semibold text-cyan-400 mb-1">
+            <div class="text-xs uppercase tracking-wider font-bold ${isActive ? 'text-sky-100' : 'text-sky-600'} mb-1">
               Tema ${t.id}
             </div>
-            <div class="text-sm font-medium text-slate-200 line-clamp-2">
+            <div class="text-sm font-semibold ${isActive ? 'text-white' : 'text-sky-950'} line-clamp-2">
               ${t.title.replace(/^Tema\s+\d+:\s*/i, '')}
             </div>
           </button>
@@ -129,48 +130,99 @@ window.TermoApp = {
     const topic = this.theoryTopics.find((t) => t.id === temaId);
     if (!topic) return;
 
-    const sectionsHtml = topic.sections
-      .map(
-        (sec) => `
-        <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-lg space-y-4">
-          <h3 class="text-base md:text-lg font-bold text-cyan-300">
-            ${sec.title}
-          </h3>
-
-          <div class="text-sm md:text-base text-slate-300 leading-relaxed space-y-2 katex-render">
-            ${this.formatTheoryText(sec.content)}
+    // Formulario rápido completo del tema
+    const formularioItems = topic.formularioResumen || [];
+    const formularioHtml = formularioItems.length
+      ? `
+        <div class="sky-card rounded-2xl p-5 space-y-3 border-sky-300">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm md:text-base font-bold text-sky-950 flex items-center gap-2">
+              <span>✈️</span> Formulario Completo del Tema ${topic.id}
+            </h3>
+            <button
+              onclick="document.getElementById('topic-formulario-body').classList.toggle('hidden')"
+              class="px-3 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-800 text-xs font-semibold transition"
+            >
+              Plegar / Desplegar Formulario
+            </button>
           </div>
-
-          ${
-            sec.formula
-              ? `
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 text-center font-mono text-cyan-400 overflow-x-auto text-sm md:text-base">
-              $$${sec.formula}$$
-            </div>
-          `
-              : ''
-          }
+          <div id="topic-formulario-body" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            ${formularioItems
+              .map(
+                (item) => `
+                <div class="p-3.5 rounded-xl bg-sky-50/95 border border-sky-200 space-y-1.5 flex flex-col justify-between">
+                  <div class="text-xs font-bold text-sky-800 uppercase tracking-wide">${item.nombre}</div>
+                  <div class="text-sm text-sky-950 font-mono overflow-x-auto py-1 katex-render">$$${item.latex}$$</div>
+                  ${item.nota ? `<div class="text-[11px] text-slate-600">${item.nota}</div>` : ''}
+                </div>
+              `
+              )
+              .join('')}
+          </div>
         </div>
       `
-      )
+      : '';
+
+    // Secciones detalladas
+    const sectionsHtml = topic.sections
+      .map((sec) => {
+        let formulasBlock = '';
+        if (Array.isArray(sec.formulas) && sec.formulas.length > 0) {
+          formulasBlock = `
+            <div class="space-y-2.5 pt-1">
+              ${sec.formulas
+                .map(
+                  (f) => `
+                  <div class="p-3.5 rounded-xl bg-sky-50/95 border border-sky-200 overflow-x-auto">
+                    ${f.label ? `<div class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-1">${f.label}</div>` : ''}
+                    <div class="text-center font-mono text-sky-950 text-sm md:text-base katex-render">$$${f.latex}$$</div>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+          `;
+        } else if (sec.formula) {
+          formulasBlock = `
+            <div class="p-4 rounded-xl bg-sky-50/95 border border-sky-200 text-center font-mono text-sky-950 overflow-x-auto text-sm md:text-base katex-render">
+              $$${sec.formula}$$
+            </div>
+          `;
+        }
+
+        return `
+          <div class="sky-card p-6 rounded-2xl space-y-4">
+            <h3 class="text-base md:text-lg font-bold text-sky-900 border-b border-sky-100 pb-2">
+              ${sec.title}
+            </h3>
+
+            <div class="text-sm md:text-base text-slate-700 leading-relaxed space-y-2 katex-render">
+              ${this.formatTheoryText(sec.content)}
+            </div>
+
+            ${formulasBlock}
+          </div>
+        `;
+      })
       .join('');
 
+    // Ejercicios de ejemplo resueltos
     const examplesHtml = (topic.ejerciciosEjemplo || [])
       .map(
         (ex, idx) => `
-        <div class="p-5 rounded-2xl bg-slate-900/90 border border-emerald-800/40 shadow-md space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm md:text-base font-bold text-emerald-300">📝 ${ex.titulo}</h4>
+        <div class="sky-card p-5 rounded-2xl border-emerald-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-sm md:text-base font-bold text-emerald-900">📝 ${ex.titulo}</h4>
             <button
               onclick="document.getElementById('topic-ex-sol-${topic.id}-${idx}').classList.toggle('hidden')"
-              class="px-3 py-1 rounded-lg bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition"
+              class="px-3 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-emerald-800 text-xs font-semibold transition"
             >
               Ver Resolución
             </button>
           </div>
-          <p class="text-sm text-slate-300 leading-relaxed katex-render">${ex.enunciado}</p>
-          <div id="topic-ex-sol-${topic.id}-${idx}" class="hidden pt-3 border-t border-slate-800 text-xs md:text-sm text-slate-300 space-y-1.5 katex-render">
-            <div class="text-emerald-400 font-semibold uppercase tracking-wider text-xs">Desarrollo paso a paso:</div>
+          <p class="text-sm text-slate-700 leading-relaxed katex-render">${ex.enunciado}</p>
+          <div id="topic-ex-sol-${topic.id}-${idx}" class="hidden pt-3 border-t border-emerald-200/80 text-xs md:text-sm text-slate-700 space-y-1.5 katex-render bg-emerald-50/60 p-3.5 rounded-xl">
+            <div class="text-emerald-800 font-bold uppercase tracking-wider text-xs">Desarrollo paso a paso:</div>
             ${this.formatTheoryText(ex.resolucion)}
           </div>
         </div>
@@ -180,30 +232,34 @@ window.TermoApp = {
 
     detailCont.innerHTML = `
       <div class="space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 font-mono">
-              Apuntes Oficiales ETSIAE (termo2017 & teoria_termo)
-            </span>
-            <h2 class="text-xl md:text-2xl font-bold text-slate-100">${topic.title}</h2>
+        <div class="sky-card rounded-2xl p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-sky-200">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-600 font-mono">
+                Apuntes Oficiales ETSIAE (termo2017 & teoria_termo)
+              </span>
+              <h2 class="text-xl md:text-2xl font-extrabold text-sky-950 mt-0.5">${topic.title}</h2>
+            </div>
+            <button 
+              onclick="TermoApp.jumpToMode1WithTema(${topic.id})"
+              class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shadow-md shadow-sky-500/20"
+            >
+              Practicar Test de este Tema →
+            </button>
           </div>
-          <button 
-            onclick="TermoApp.jumpToMode1WithTema(${topic.id})"
-            class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition shadow"
-          >
-            Practicar Test de este Tema →
-          </button>
+          <p class="text-sm text-slate-600">${topic.description}</p>
         </div>
 
-        <p class="text-sm text-slate-400">${topic.description}</p>
+        <!-- FORMULARIO COMPLETO DEL TEMA -->
+        ${formularioHtml}
 
         <!-- GRÁFICA Y SIMULACIÓN INTERACTIVA DEL TEMA -->
-        <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-800/40 shadow-xl space-y-3">
+        <div class="sky-card p-5 rounded-2xl space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm md:text-base font-bold text-cyan-300 flex items-center gap-2">
+            <h3 class="text-sm md:text-base font-bold text-sky-900 flex items-center gap-2">
               <span>📊</span> ${topic.simTitle || 'Gráfica y Simulación Interactiva'}
             </h3>
-            <span class="text-[11px] text-slate-400 font-mono">Interactivo en tiempo real</span>
+            <span class="text-[11px] text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full font-mono font-semibold">Interactivo en tiempo real</span>
           </div>
           <div id="topic-simulation-mount"></div>
         </div>
@@ -218,7 +274,9 @@ window.TermoApp = {
           examplesHtml
             ? `
           <div class="space-y-4 pt-2">
-            <h3 class="text-base font-bold text-emerald-400 uppercase tracking-wider">Ejercicios de Ejemplo Resueltos</h3>
+            <h3 class="text-base font-extrabold text-sky-950 uppercase tracking-wider flex items-center gap-2">
+              <span>🎯</span> Ejercicios de Ejemplo Resueltos
+            </h3>
             ${examplesHtml}
           </div>
         `
@@ -251,8 +309,8 @@ window.TermoApp = {
   formatTheoryText(text) {
     if (!text) return '';
     return text
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
-      .replace(/\n- /g, '<br/>• ')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-sky-950 font-semibold">$1</strong>')
+      .replace(/\n- /g, '<br/><span class="text-sky-600 font-bold">•</span> ')
       .replace(/\n\n/g, '<div class="h-2"></div>')
       .replace(/\n/g, '<br/>');
   },
@@ -325,8 +383,8 @@ window.TermoApp = {
       },
       {
         year: '2024/2025',
-        name: 'PEI 24-25 Oficial',
-        type: 'Abierto (Ciclo Turbomaquinaria)',
+        name: 'PEI 24-25 Oficial (Noviembre 2024)',
+        type: 'Abierto (Turbina de Gas Dos Etapas)',
         preview: 'assets/images/exam_pei_24_25_p1.png'
       },
       {
@@ -358,14 +416,14 @@ window.TermoApp = {
     listCont.innerHTML = archive
       .map(
         (item) => `
-        <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-4 flex flex-col justify-between hover:border-slate-700 transition">
+        <div class="sky-card rounded-2xl p-4 flex flex-col justify-between hover:border-sky-400 transition">
           <div>
-            <div class="flex items-center justify-between text-xs text-slate-400 mb-2 gap-2">
-              <span class="font-mono text-cyan-400 font-bold shrink-0">${item.year}</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-medium truncate">${item.type}</span>
+            <div class="flex items-center justify-between text-xs mb-2 gap-2">
+              <span class="font-mono text-sky-700 font-bold shrink-0">${item.year}</span>
+              <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200 font-medium truncate">${item.type}</span>
             </div>
-            <h4 class="font-bold text-slate-100 text-sm mb-3">${item.name}</h4>
-            <div class="rounded-xl overflow-hidden border border-slate-800 bg-white mb-3 max-h-48 flex items-center justify-center">
+            <h4 class="font-bold text-sky-950 text-sm mb-3">${item.name}</h4>
+            <div class="rounded-xl overflow-hidden border border-sky-200 bg-white mb-3 max-h-48 flex items-center justify-center">
               <img src="${item.preview}" alt="${item.name}" class="object-contain max-h-48" loading="lazy" />
             </div>
           </div>
@@ -373,7 +431,7 @@ window.TermoApp = {
             <a 
               href="${item.preview}" 
               target="_blank" 
-              class="w-full text-center py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-semibold border border-slate-700 transition"
+              class="w-full text-center py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-semibold border border-sky-300 transition"
             >
               Ver Enunciado / Figura
             </a>
