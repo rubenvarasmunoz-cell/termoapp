@@ -16,7 +16,7 @@ window.Mode3Exam = {
 
   async init() {
     try {
-      const resp = await fetch('data/exams_bank.json?v=20261204c');
+      const resp = await fetch('data/exams_bank.json?v=20261204d');
       this.exams = await resp.json();
     } catch (e) {
       console.error('Error cargando exámenes oficiales:', e);
@@ -51,6 +51,31 @@ window.Mode3Exam = {
         this.applyFilters();
       };
     });
+
+    const randomBtn = document.getElementById('btn-random-exam');
+    if (randomBtn) {
+      randomBtn.onclick = () => this.selectRandomExam();
+    }
+  },
+
+  selectRandomExam() {
+    const total = this.filteredExams.length;
+    if (total === 0) return;
+
+    let randIdx = Math.floor(Math.random() * total);
+    if (total > 1 && randIdx === this.currentExamIndex) {
+      randIdx = (randIdx + 1 + Math.floor(Math.random() * (total - 1))) % total;
+    }
+    this.startExam(randIdx);
+  },
+
+  formatEnunciado(text) {
+    if (!text) return '';
+    return text
+      .split(/\n+/)
+      .filter((line) => line.trim().length > 0)
+      .map((line) => `<p>${line.trim()}</p>`)
+      .join('');
   },
 
   applyFilters() {
@@ -270,12 +295,13 @@ window.Mode3Exam = {
             <span class="text-xs text-sky-700 font-semibold underline">Alternar vista</span>
           </div>
 
-          <div id="full-exam-img-body" class="mt-3 space-y-3">
-            <p class="text-xs md:text-sm text-slate-700 leading-relaxed bg-white p-3.5 rounded-lg border border-sky-200 katex-render">
-              ${exam.enunciado}
-            </p>
-            <div class="border border-sky-200 rounded-xl overflow-hidden bg-white max-h-[420px] flex justify-center">
-              <img src="${exam.fullImage}" alt="Examen Completo" class="object-contain max-h-[420px]" />
+          <div id="full-exam-img-body" class="mt-3 space-y-4">
+            <div class="text-sm md:text-base text-slate-800 leading-relaxed bg-white p-5 md:p-6 rounded-xl border-2 border-sky-200 space-y-2.5 shadow-sm katex-render">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-sky-800">📄 Texto Completo del Enunciado</div>
+              ${this.formatEnunciado(exam.enunciado)}
+            </div>
+            <div class="border border-sky-200 rounded-xl overflow-hidden bg-white max-h-[460px] flex justify-center p-2">
+              <img src="${exam.fullImage}" alt="Examen Completo" class="object-contain max-h-[440px]" />
             </div>
           </div>
         </div>

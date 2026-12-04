@@ -36,6 +36,44 @@
         "answer": "W_g→e = 350.8 J | Q_fuente = 4248.2 J | ΔT_e = 0.0153 K",
         "explanation": "Con $0.95 W_{g\\to e} = (p_{amb} A + m_e g)\\Delta h + \\frac{1}{2}k(\\Delta x_2^2 - \\Delta x_1^2) = 333.27\\text{ J}$, resulta $W_{g\\to e} = 350.8\\text{ J}$ y $W_{fricc} = 17.54\\text{ J}$. Por 1º Principio al gas: $Q = \\Delta U_{gas} + W_{g\\to e} = 3897.4 + 350.8 = 4248.2\\text{ J}$, y $\\Delta T_e = 17.54 / (2.3 \\cdot 500) = 0.0153\\text{ K}$."
       }
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Presión inicial del oxígeno: Calcular la presión del gas $p_1$ en el estado inicial de equilibrio (en kPa).",
+        "solucion": 135.96,
+        "unidad": "kPa",
+        "explicacion": "$p_1 = (0.030 \\cdot 259.83 \\cdot 300) / 0.0172 = 135963\\text{ Pa} = 135.96\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Elongación inicial del muelle: Obtener el acortamiento (compresión) inicial del muelle $|\\Delta x_1|$ en el estado inicial (en cm).",
+        "solucion": 15.09,
+        "unidad": "cm",
+        "explicacion": "$F_{muelle} = (135963 - 100000)\\cdot 0.03 - 2.3\\cdot 9.81 = 1056.3\\text{ N} \\implies \\Delta x_1 = 1056.3 / 7000 = 0.1509\\text{ m} = 15.09\\text{ cm}$ (comprimido)."
+      },
+      {
+        "pregunta": "Altura del cilindro H: Calcular la altura total $H$ del cilindro entre la base inferior y el anclaje del muelle (en cm).",
+        "solucion": 70.22,
+        "unidad": "cm",
+        "explicacion": "$h_{gas,1} = 0.0172/0.03 = 57.33\\text{ cm}$; $e = 2.3/(7850\\cdot 0.03) = 0.98\\text{ cm}$; $l_1 = 27 - 15.09 = 11.91\\text{ cm}$. Total $H = 70.22\\text{ cm}$."
+      },
+      {
+        "pregunta": "Fuerza total de los topes: En el estado final ($500\\text{ K}, 19.5\\text{ L}$), obtener la fuerza total que los topes realizan sobre el émbolo (en N).",
+        "solucion": 1380.7,
+        "unidad": "N",
+        "explicacion": "$p_2 = 199.87\\text{ kPa}$, $\\Delta h = 7.67\\text{ cm}$, $\\Delta x_2 = 22.75\\text{ cm} \\implies F_{topes} = 2996.1 - 22.6 - 1592.8 = 1380.7\\text{ N}$."
+      },
+      {
+        "pregunta": "Trabajo que el gas comunica al émbolo: Calcular el trabajo $W_{gas\\to e}$ que el gas comunica al émbolo durante el proceso (en J).",
+        "solucion": 350.8,
+        "unidad": "J",
+        "explicacion": "$W_{util} = 333.27\\text{ J} \\implies W_{gas\\to e} = 333.27 / 0.95 = 350.81\\text{ J}$."
+      },
+      {
+        "pregunta": "Calor comunicado por la fuente térmica: Calcular el calor total comunicado al gas por la fuente térmica inferior (en J).",
+        "solucion": 4248.2,
+        "unidad": "J",
+        "explicacion": "$\\Delta U_{gas} = 0.030 \\cdot 649.57 \\cdot (500 - 300) = 3897.4\\text{ J} \\implies Q = 3897.4 + 350.8 = 4248.2\\text{ J}$."
+      }
     ]
   },
   {
@@ -71,6 +109,32 @@
         "answer": "ΔT_e = 0.0721 K | W_ext = 4081.6 J",
         "explanation": "Con $m_e = 7850 \\cdot A \\cdot 0.05 = 27.74\\text{ kg}$, $\\Delta T_e \\approx 1000/(27.74 \\cdot 500) = 0.0721\\text{ K}$. Del balance global: $W_{ext} = \\Delta U_{gas} + m_e c_e \\Delta T_e + \\frac{1}{2}k\\Delta x_m^2 - p_{amb}(V_1 - V_2) = 4081.6\\text{ J}$."
       }
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Masa de gas: Calcular la masa de gas confinada en el cilindro (en gramos).",
+        "solucion": 236.87,
+        "unidad": "g",
+        "explicacion": "$p_1 = 453.68\\text{ kPa}$, $R = 69.29\\text{ J/kgK}$, $v_1 = 0.04222\\text{ m}^3/\\text{kg} \\implies m = 0.010 / 0.04222 = 0.23687\\text{ kg} = 236.87\\text{ g}$."
+      },
+      {
+        "pregunta": "Fuerza exterior final: Calcular la fuerza exterior que se ejerce sobre el émbolo en el estado de equilibrio final a $1\\text{ MPa}$ (en kN).",
+        "solucion": 67.24,
+        "unidad": "kN",
+        "explicacion": "El desplazamiento total es $7.62\\text{ cm}$, comprimiendo el muelle $3.62\\text{ cm}$. Resulta $F_{ext,2} = 900000\\cdot 0.070686 + 100000\\cdot 0.0362 = 67.24\\text{ kN}$."
+      },
+      {
+        "pregunta": "Incremento de temperatura del émbolo: Calcular el incremento de temperatura del émbolo en el estado final si la irreversibilidad total fue de $1000\\text{ J}$ (en K).",
+        "solucion": 0.0721,
+        "unidad": "K",
+        "explicacion": "$Q_{fricc} \\approx I = 1000\\text{ J} \\implies \\Delta T_e = 1000 / (27.744 \\cdot 500) = 0.0721\\text{ K}$."
+      },
+      {
+        "pregunta": "Trabajo ejercido por la fuerza exterior: Calcular el trabajo ejercido por la fuerza exterior durante todo el proceso (en J).",
+        "solucion": 4081.6,
+        "unidad": "J",
+        "explicacion": "$W_{ext} = 3554.7 + 1000.6 + 65.5 - 538.8 = 4081.6\\text{ J}$."
+      }
     ]
   },
   {
@@ -99,6 +163,38 @@
         "question": "3-5. Elevación de la avioneta, incremento de temperatura del émbolo E1 y producción de entropía.",
         "answer": "Elevación = 8.7 cm | ΔT_E1 = 0.05 K | σ_p = 0.46 J/K",
         "explanation": "Al expandir el gas hasta $T_3 = 230\\text{ K}$ ($V_3 = 14.3\\text{ L}$), la elevación de E1 tras comprimir el muelle es $x_2 = (V_3 - V_2)/A_1 = 0.087\\text{ m}$ ($8.7\\text{ cm}$). La fricción disipa $150.9\\text{ J}$, calentando E1 en $0.05\\text{ K}$ con $\\sigma_p = 0.46\\text{ J/K}$."
+      }
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Volumen inicial del CO₂: Calcular el volumen inicial que ocupa el $\\text{CO}_2$ (en litros).",
+        "solucion": 5.6,
+        "unidad": "L",
+        "explicacion": "$V_1 = 0.010 \\cdot 188.9 \\cdot 300 / 100429 = 0.00564\\text{ m}^3 = 5.6\\text{ L}$."
+      },
+      {
+        "pregunta": "Temperatura del CO₂ tras apoyar la avioneta: Calcular la temperatura del gas $T_2$ una vez se ha apoyado la avioneta en equilibrio (en K).",
+        "solucion": 349.3,
+        "unidad": "K",
+        "explicacion": "Con $p_2 = 194108\\text{ Pa}$ y $\\gamma \\approx 1.29-1.30$, resulta $T_2 = 349.3\\text{ K}$."
+      },
+      {
+        "pregunta": "Elevación de la avioneta: Calcular cuánto se ha elevado el avión con la aplicación de la fuerza sobre el émbolo E2 (en cm).",
+        "solucion": 8.7,
+        "unidad": "cm",
+        "explicacion": "$x_2 = (0.0143 - 0.0034) / (\\pi\\cdot 0.2^2) = 0.087\\text{ m} = 8.7\\text{ cm}$."
+      },
+      {
+        "pregunta": "Calentamiento del émbolo E1: Calcular cuánto ha incrementado la temperatura del émbolo E1 durante el levantamiento de la avioneta (en K).",
+        "solucion": 0.05,
+        "unidad": "K",
+        "explicacion": "$\\Delta T = 150.88 / (5.5 \\cdot 500) = 0.0548\\text{ K} \\approx 0.05\\text{ K}$."
+      },
+      {
+        "pregunta": "Producción de entropía total: Calcular la producción de entropía $\\sigma_p$ si el calentamiento de E1 durante el primer proceso es despreciable (en J/K).",
+        "solucion": 0.46,
+        "unidad": "J/K",
+        "explicacion": "$\\sigma_p = 5.5 \\cdot 500 \\cdot \\ln(300.05/300) = 0.46\\text{ J/K}$."
       }
     ]
   },
@@ -130,6 +226,44 @@
         "answer": "p₂ = 0.3846 bar | F₂ = 8482 N | Q₁₂ = 2.17 kJ | W_F,e = 265 J",
         "explanation": "Al subir $x = 0.1\\text{ m}$, $v_2 = 4.452\\text{ m}^3/\\text{kg}$ a $100^\\circ\\text{C}$, resultando $p_2 = 0.3846\\text{ bar}$ y $F_2 = 8482\\text{ N}$. Como es reversible con el ambiente a $100^\\circ\\text{C}$, $Q_{12} = m_w T_\\infty (s_2 - s_1) = 2.17\\text{ kJ}$ y $W_{F,e} = 265\\text{ J}$."
       }
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Volumen específico inicial del agua: Calcular el volumen específico del agua en el estado inicial (en $\\text{m}^3/\\text{kg}$).",
+        "solucion": 2.81,
+        "unidad": "m³/kg",
+        "explicacion": "$l_1 = 0.171\\text{ m}$, $V_1 = 0.0146\\text{ m}^3$, $v_1 = 0.0146 / 0.0052 = 2.81\\text{ m}^3/\\text{kg}$."
+      },
+      {
+        "pregunta": "Masa de agua líquida inicial: Calcular la masa de agua líquida en el estado inicial (en gramos).",
+        "solucion": 0.692,
+        "unidad": "g",
+        "explicacion": "$x = 0.867 \\implies m_L = (1 - 0.867)\\cdot 5.2\\text{ g} = 0.692\\text{ g}$."
+      },
+      {
+        "pregunta": "Temperatura inicial del agua: Calcular la temperatura inicial del agua en el estado de saturación a $0.5\\text{ bar}$ (en °C).",
+        "solucion": 81.3,
+        "unidad": "°C",
+        "explicacion": "De las tablas de vapor saturado del agua a $50\\text{ kPa}$, $\\theta_1 = 81.3^\\circ\\text{C}$."
+      },
+      {
+        "pregunta": "Fuerza exterior aplicada en el estado final: Calcular la fuerza aplicada al émbolo en la nueva condición final tras ascender $10\\text{ cm}$ (en N).",
+        "solucion": 8482,
+        "unidad": "N",
+        "explicacion": "Despejando de la ecuación de equilibrio en el estado 2 resulta $F_2 = 8482\\text{ N}$."
+      },
+      {
+        "pregunta": "Calor intercambiado con el exterior: Calcular el calor intercambiado con el exterior durante el proceso reversible (en kJ).",
+        "solucion": 2.17,
+        "unidad": "kJ",
+        "explicacion": "$Q_{12} = 0.0052 \\cdot 373.15 \\cdot (7.82 - 6.70) = 2.17\\text{ kJ}$."
+      },
+      {
+        "pregunta": "Trabajo ejercido por la fuerza exterior: Calcular el trabajo ejercido por la fuerza exterior durante el proceso (en J).",
+        "solucion": 265,
+        "unidad": "J",
+        "explicacion": "Sustituyendo $\\Delta U_w = 1.633\\text{ kJ}$ y la energía potencial/elástica resulta $W_{F,e} = 265\\text{ J}$."
+      }
     ]
   },
   {
@@ -160,6 +294,32 @@
         "answer": "W_E,G = -34.22 kJ | Q = 227.66 kJ | σ_p = 0.2218 kJ/K",
         "explanation": "El gas realiza $34.22\\text{ kJ}$ contra el émbolo ($W_{E,G} = -34.22\\text{ kJ}$). Integrando $\\Delta U = 243.44\\text{ kJ}$, del 1º Principio: $Q = \\Delta U - W_{pal} - W_{E,G} = 227.66\\text{ kJ}$. La producción de entropía vale $\\sigma_p = 0.8209 - 227.66/380 = 0.2218\\text{ kJ/K}$."
       }
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Presión inicial del propano: Calcular la presión inicial $p_1$ según la ecuación de Redlich-Kwong (en kPa).",
+        "solucion": 602.8,
+        "unidad": "kPa",
+        "explicacion": "$p_1 = \\frac{188.53\\cdot 300}{0.085 - 0.001421} - \\frac{9401.3}{\\sqrt{300}\\cdot 0.085\\cdot 0.086421} = 602.8\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Volumen específico final: Calcular el volumen específico final $v_2$ en equilibrio con $T_2 = 380\\text{ K}$ (en $\\text{m}^3/\\text{kg}$).",
+        "solucion": 0.1134,
+        "unidad": "m³/kg",
+        "explicacion": "Iterando en la ecuación de Redlich-Kwong a $T_2=380\\text{ K}$ y $602.8\\text{ kPa}$ resulta $v_2 = 0.1134\\text{ m}^3/\\text{kg}$."
+      },
+      {
+        "pregunta": "Calor intercambiado con la fuente: Calcular el calor $Q$ intercambiado con la fuente térmica a $380\\text{ K}$ (en kJ).",
+        "solucion": 227.66,
+        "unidad": "kJ",
+        "explicacion": "$Q = 243.44 - 50 - (-34.22) = 227.66\\text{ kJ}$."
+      },
+      {
+        "pregunta": "Producción de entropía: Calcular la producción de entropía $\\sigma_p$ durante el proceso (en kJ/K).",
+        "solucion": 0.2218,
+        "unidad": "kJ/K",
+        "explicacion": "$\\sigma_p = 0.8209 - 227.66/380 = 0.2218\\text{ kJ/K}$."
+      }
     ]
   },
   {
@@ -188,6 +348,32 @@
         "question": "c-d. Rendimiento de la tobera y entropía producida por unidad de tiempo (fuente a $1500\\text{ K}$).",
         "answer": "η_tob = 0.977 (97.7%) | σ_dot = 5.12 kW/K",
         "explanation": "Con $T_5 = 879.0\\text{ K}$ y $T_{5s} = 878.9\\text{ K}$ en la descarga a $0.2\\text{ m}^2$, $\\eta_{tob} = 0.977$. La generación total de entropía incluyendo la cámara de combustión respecto a $1500\\text{ K}$ es $5.12\\text{ kW/K}$."
+      }
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Potencia del compresor de metano C2: Calcular la potencia que consume el compresor C2, sabiendo que a la entrada del compresor la temperatura del metano es de $280\\text{ K}$ (en kW).",
+        "solucion": 1744.6,
+        "unidad": "kW",
+        "explicacion": "$T_{b,s} = 346.1\\text{ K}$, $\\Delta T_{real} = 77.8\\text{ K} \\implies \\dot{W}_{C2} = 1744.6\\text{ kW}$."
+      },
+      {
+        "pregunta": "Gasto másico de aire: Calcular el gasto másico de aire en la turbina de gas (en kg/s).",
+        "solucion": 8.01,
+        "unidad": "kg/s",
+        "explicacion": "$T_4 = 884.0\\text{ K}$, $T_2 = 489.0\\text{ K} \\implies \\dot{m}_{aire} = 1744.6 / (1.005\\cdot[(1300-884)-(489-290)]) = 8.01\\text{ kg/s}$."
+      },
+      {
+        "pregunta": "Rendimiento de la tobera: Calcular el rendimiento de la tobera $\\eta_{tob}$ (en tanto por uno).",
+        "solucion": 0.977,
+        "unidad": "-",
+        "explicacion": "$\\eta_{tob} = (T_4 - T_5)/(T_4 - T_{5s}) = 0.977$."
+      },
+      {
+        "pregunta": "Entropía producida por unidad de tiempo: Calcular la entropía producida por unidad de tiempo en la instalación si el proceso de absorción en CC se asimila al de una fuente térmica a $1500\\text{ K}$ (en kW/K).",
+        "solucion": 5.12,
+        "unidad": "kW/K",
+        "explicacion": "$\\dot{\\sigma} = 8.93 + 0.54 - 6528/1500 = 5.12\\text{ kW/K}$."
       }
     ]
   },
@@ -218,6 +404,32 @@
         "answer": "p₅ = 1033.4 kPa | η_planta = 56.5% | σ_dot = 8.56 kW/K",
         "explanation": "Combinando los rendimientos de T1 ($0.95$) y T2 ($0.97$) con las caídas de presión del $5\\%$ se obtiene $p_5 = 1033.4\\text{ kPa}$, rendimiento de planta $\\eta = 1.5\\text{ MW} / 2.655\\text{ MW} = 56.5\\%$ y $\\dot{\\sigma}_p = 8.56\\text{ kW/K}$."
       }
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Calcular el gasto másico de aire que entra en el difusor.",
+        "solucion": 5.36,
+        "unidad": "kg/s",
+        "explicacion": "A partir del área de entrada $A_1$, la velocidad $w_\\infty = 125\\text{ m/s}$ y la densidad $\\rho_1 = p_\\infty / (R_g T_\\infty)$, el gasto másico resulta $\\dot{m} = \\rho_1 A_1 w_\\infty = 5.36\\text{ kg/s}$."
+      },
+      {
+        "pregunta": "Calcular la temperatura $T_2$ del aire a la salida del difusor.",
+        "solucion": 305.8,
+        "unidad": "K",
+        "explicacion": "Aplicando el Primer Principio al difusor adiabático en remanso: $T_2 = T_\\infty + \\frac{w_\\infty^2}{2 c_p} = 298.15 + \\frac{125^2}{2 \\cdot 1004.5} \\approx 305.8\\text{ K}$."
+      },
+      {
+        "pregunta": "Calcular la presión $p_5$ a la entrada de la turbina T1.",
+        "solucion": 1033.4,
+        "unidad": "kPa",
+        "explicacion": "Con la relación de compresión del compresor y las pérdidas/condiciones en la cámara de combustión se obtiene $p_5 = 1033.4\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Calcular el rendimiento global de la planta $\\eta_{\\text{planta}}$ (en %).",
+        "solucion": 56.5,
+        "unidad": "%",
+        "explicacion": "El rendimiento térmico de la planta viene dado por $\\eta_{\\text{planta}} = \\frac{\\dot{W}_{\\text{neto}}}{\\dot{Q}_{\\text{CC}}} \\approx 56.5\\%$."
+      }
     ]
   },
   {
@@ -246,6 +458,44 @@
         "question": "d-f. ¿Cuáles son $T_{06}$, $w_6$, $\\eta_T$ y la producción de entropía $\\dot{\\sigma}_p$?",
         "answer": "T₀₆ = 577.7 K | w₆ = 136.4 m/s | η_T = 0.863 | σ_dot = 115.0 W/K",
         "explanation": "De $\\dot{W}_C = \\dot{W}_T$ sale $T_{06} = 577.7\\text{ K}$. Resolviendo continuidad y remanso en la sección de salida ($8.5\\text{ cm}$) se obtiene $w_6 = 136.4\\text{ m/s}$, $\\eta_T = 0.863$ y $\\dot{\\sigma}_p = 115.0\\text{ W/K}$."
+      }
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Temperatura a la salida del difusor: Calcular la temperatura $T_2$ a la salida del difusor (en K).",
+        "solucion": 295.7,
+        "unidad": "K",
+        "explicacion": "$T_2 = 288 + 125^2 / (2\\cdot 1005) = 295.7\\text{ K}$."
+      },
+      {
+        "pregunta": "Presión a la salida del compresor: Calcular la presión del aire $p_3$ a la salida del compresor (en kPa).",
+        "solucion": 555.6,
+        "unidad": "kPa",
+        "explicacion": "$p_3 = p_4 / 0.9 = 555.6\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Temperatura a la salida del compresor: Calcular la temperatura del aire $T_3$ a la salida del compresor (en K).",
+        "solucion": 523.3,
+        "unidad": "K",
+        "explicacion": "$T_3 = 435.5 + (0.2\\cdot 4180\\cdot 42)/(0.4\\cdot 1005) = 523.3\\text{ K}$."
+      },
+      {
+        "pregunta": "Presión a la salida del difusor: Calcular la presión $p_2$ a la salida del difusor (en kPa).",
+        "solucion": 102.0,
+        "unidad": "kPa",
+        "explicacion": "$p_2 = p_3 / (1 + (T_3/T_2 - 1)\\eta_c)^{\\gamma/(\\gamma-1)} = 102.0\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Temperatura de remanso a la salida de la turbina: Calcular la temperatura de remanso $T_{06}$ a la salida de la turbina (en K).",
+        "solucion": 577.7,
+        "unidad": "K",
+        "explicacion": "$T_{06} = 780 - (0.4/0.45)(523.3 - 295.7) = 577.7\\text{ K}$."
+      },
+      {
+        "pregunta": "Rendimiento adiabático de la turbina: Calcular el rendimiento adiabático de la turbina $\\eta_T$ (en tanto por uno).",
+        "solucion": 0.863,
+        "unidad": "-",
+        "explicacion": "$\\eta_T = 0.863$ ($86.3\\%$) y producción de entropía global $\\dot{\\sigma}_p = 115.0\\text{ W/K}$."
       }
     ]
   },
@@ -276,6 +526,44 @@
         "answer": "T₀c = 267.47 K | T₀₇ = 280.87 K | T₀₆ = 327.67 K | η_C2 = 0.813 | σ_dot = 277 W/K",
         "explanation": "Desde la tobera ($T_{0d} = 312.47\\text{ K}$) se obtiene $T_{0c} = 267.47\\text{ K}$. Combinando C2-T y CC2 resulta $T_{07} = 280.87\\text{ K}$, $T_{06} = 327.67\\text{ K}$, $T_{05} = 356.81\\text{ K}$, $\\eta_{C2} = 0.813$ y $\\dot{\\sigma}_p = 277\\text{ W/K}$."
       }
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Relación de compresión de C1: Calcular la relación de compresión de remanso $p_{03}/p_{02}$ del compresor C1.",
+        "solucion": 3.85,
+        "unidad": "-",
+        "explicacion": "$p_{03}/p_{02} = 120 / 31.13 = 3.85$."
+      },
+      {
+        "pregunta": "Gasto másico de la corriente principal: Calcular el gasto másico $\\dot{m}$ de la corriente principal (en kg/s).",
+        "solucion": 1.0,
+        "unidad": "kg/s",
+        "explicacion": "$\\dot{m} = 140000 / (1005 \\cdot (390 - 251.1)) = 1.0\\text{ kg/s}$."
+      },
+      {
+        "pregunta": "Gasto másico de refrigeración: Calcular el gasto másico $\\dot{m}_r$ de la corriente secundaria de refrigeración (en kg/s).",
+        "solucion": 1.78,
+        "unidad": "kg/s",
+        "explicacion": "$\\dot{m}_r = 1.0 \\cdot (390 - 310) / 45 = 1.78\\text{ kg/s}$."
+      },
+      {
+        "pregunta": "Temperatura de remanso a salida de CC2 (refrigeración): Calcular $T_{0c}$ de la corriente de refrigeración a la salida de CC2 (en K).",
+        "solucion": 267.47,
+        "unidad": "K",
+        "explicacion": "$T_{0c} = 312.47 - 45 = 267.47\\text{ K}$."
+      },
+      {
+        "pregunta": "Temperatura de remanso a la salida de la turbina: Calcular $T_{07}$ de la corriente principal a la salida de la turbina (en K).",
+        "solucion": 280.87,
+        "unidad": "K",
+        "explicacion": "$T_{07} = 310 + 1.78 \\cdot (251.1 - 267.47) = 280.87\\text{ K}$."
+      },
+      {
+        "pregunta": "Rendimiento del compresor C2: Calcular el rendimiento adiabático del compresor C2 (en tanto por uno).",
+        "solucion": 0.813,
+        "unidad": "-",
+        "explicacion": "$\\eta_{C2} = (1.5^{0.2857} - 1)/(356.81/310 - 1) = 0.813$."
+      }
     ]
   },
   {
@@ -304,6 +592,38 @@
         "question": "4-6. Calor extraído por el agua, temperatura de salida del agua, rendimiento de la tobera y producción de entropía.",
         "answer": "Q_CC = 508.5 kW | T_b = 294.8 K | η_tob = 0.897 | σ_dot = 495 W/K",
         "explanation": "El aire cede $\\dot{Q}_{CC} = 508.5\\text{ kW}$ al agua ($18\\text{ kg/s}$), elevándola a $T_b = 294.8\\text{ K}$. El rendimiento de la tobera es $\\eta_{89} = 0.897$ y la producción total de entropía vale $495\\text{ W/K}$."
+      }
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Presión a la entrada de la tobera: Calcular la presión $p_8$ a la entrada de la tobera (en kPa).",
+        "solucion": 187.7,
+        "unidad": "kPa",
+        "explicacion": "$p_8 = 187695\\text{ Pa} = 187.7\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Gasto másico de aire: Determinar el gasto másico de aire $\\dot{m}$ en la instalación (en kg/s).",
+        "solucion": 15.38,
+        "unidad": "kg/s",
+        "explicacion": "$T_9 = 271.9\\text{ K}$, $\\dot{m} = 15.38\\text{ kg/s}$."
+      },
+      {
+        "pregunta": "Temperatura a la salida del compresor: Hallar la temperatura del aire $T_3$ a la salida del compresor (en K).",
+        "solucion": 351.9,
+        "unidad": "K",
+        "explicacion": "$T_3 = 295 + 880000 / (15.38 \\cdot 1005) = 351.9\\text{ K}$."
+      },
+      {
+        "pregunta": "Calor extraído por la corriente de agua: Calcular el calor $\\dot{Q}_{CC}$ extraído por el agua en el cambiador (en kW).",
+        "solucion": 508.5,
+        "unidad": "kW",
+        "explicacion": "$\\dot{Q}_{CC} = 508532\\text{ W} = 508.5\\text{ kW}$."
+      },
+      {
+        "pregunta": "Rendimiento adiabático de la tobera: Obtener el rendimiento adiabático de la tobera $\\eta_{89}$ (en tanto por uno).",
+        "solucion": 0.897,
+        "unidad": "-",
+        "explicacion": "$\\eta_{89} = 0.897$."
       }
     ]
   }

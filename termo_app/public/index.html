@@ -19,7 +19,7 @@
 
   <!-- Estilos propios -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230284c7'%3E%3Cpath d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="css/styles.css?v=20261204c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261204d" />
 </head>
 <body class="sky-aviation-bg min-h-screen flex flex-col text-slate-800 relative">
 
@@ -351,13 +351,14 @@
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="text-xl font-bold text-sky-950">Modo 2: Práctica de Problemas de Examen</h2>
-            <p class="text-xs text-slate-600 mt-1">Elige temas y tipo de sistema (Abierto, Cerrado o Mixto). Siempre visualizas la imagen del enunciado oficial junto a sus preguntas.</p>
+            <p class="text-xs text-slate-600 mt-1">Elige temas y tipo de sistema (Abierto, Cerrado o Mixto) o pulsa <strong>Aleatorio</strong>. Lee el enunciado completo junto a la figura oficial y resuelve numéricamente una pregunta.</p>
           </div>
-          <div class="flex flex-wrap gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
             <button class="prob-type-btn active-type-filter px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-semibold text-sky-900 transition" data-type="todos">Todos</button>
             <button class="prob-type-btn px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-semibold text-sky-900 hover:bg-sky-50 transition" data-type="cerrado">Cerrado</button>
             <button class="prob-type-btn px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-semibold text-sky-900 hover:bg-sky-50 transition" data-type="abierto">Abierto</button>
             <button class="prob-type-btn px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-semibold text-sky-900 hover:bg-sky-50 transition" data-type="mixto">Mixto</button>
+            <button id="btn-random-problem" type="button" class="ml-1 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shadow-sm flex items-center gap-1">🎲 Aleatorio</button>
           </div>
         </div>
 
@@ -399,11 +400,12 @@
             <h2 class="text-xl font-bold text-sky-950">Modo 3: Simulador de Examen Oficial (Apartado por Apartado)</h2>
             <p class="text-xs text-slate-600 mt-1">Resuelve cada apartado 1 por 1. Dispones de <strong>3 intentos</strong> por pregunta con un <strong>margen de error del ±4%</strong> para ser válida.</p>
           </div>
-          <div class="flex flex-wrap gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
             <button class="exam-type-btn active-type-filter px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-semibold text-sky-900 transition" data-type="todos">Todos</button>
             <button class="exam-type-btn px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-semibold text-sky-900 hover:bg-sky-50 transition" data-type="cerrado">Cerrado</button>
             <button class="exam-type-btn px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-semibold text-sky-900 hover:bg-sky-50 transition" data-type="abierto">Abierto</button>
             <button class="exam-type-btn px-3 py-1.5 rounded-xl border border-sky-200 bg-white text-xs font-semibold text-sky-900 hover:bg-sky-50 transition" data-type="mixto">Mixto</button>
+            <button id="btn-random-exam" type="button" class="ml-1 px-3.5 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shadow-sm flex items-center gap-1">🎲 Aleatorio</button>
           </div>
         </div>
 
@@ -514,11 +516,11 @@
   </footer>
 
   <!-- Scripts de la aplicación -->
-  <script src="js/simulations.js?v=20261204c"></script>
-  <script src="js/mode1_test.js?v=20261204c"></script>
-  <script src="js/mode2_problems.js?v=20261204c"></script>
-  <script src="js/mode3_exam.js?v=20261204c"></script>
-  <script src="js/ai_tutor.js?v=20261204c"></script>
-  <script src="js/app.js?v=20261204c"></script>
+  <script src="js/simulations.js?v=20261204d"></script>
+  <script src="js/mode1_test.js?v=20261204d"></script>
+  <script src="js/mode2_problems.js?v=20261204d"></script>
+  <script src="js/mode3_exam.js?v=20261204d"></script>
+  <script src="js/ai_tutor.js?v=20261204d"></script>
+  <script src="js/app.js?v=20261204d"></script>
 </body>
 </html>

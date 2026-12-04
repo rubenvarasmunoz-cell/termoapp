@@ -15,7 +15,7 @@ window.Mode1Test = {
 
   async init() {
     try {
-      const resp = await fetch('data/test_questions.json?v=20261204c');
+      const resp = await fetch('data/test_questions.json?v=20261204d');
       this.questions = await resp.json();
     } catch (e) {
       console.error('Error cargando preguntas de test:', e);

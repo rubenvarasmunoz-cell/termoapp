@@ -1,19 +1,22 @@
 // ============================================================
-// MODO 2: BANCO DE PROBLEMAS CON IMAGEN DEL ENUNCIADO
-// Filtro por temas y tipo (Abierto / Cerrado / Mixto)
-// Enseña siempre la imagen del enunciado y permite resolver preguntas
+// MODO 2: BANCO DE PROBLEMAS CON IMAGEN + ENUNCIADO AMPLIADO
+// Filtro por temas y tipo (Abierto / Cerrado / Mixto) + Aleatorio
+// Muestra enunciado amplio + imagen oficial y pregunta 1 sola
+// cuestión numérica para introducir el resultado
 // ============================================================
 
 window.Mode2Problems = {
   problems: [],
   filteredProblems: [],
   currentProblemIndex: 0,
+  currentQuestionIndex: 0,
+  questionResult: null,
   activeTypeFilter: 'todos', // 'todos' | 'abierto' | 'cerrado' | 'mixto'
   selectedTemas: new Set([1, 2, 3, 4, 5, 6]),
 
   async init() {
     try {
-      const resp = await fetch('data/problems_bank.json?v=20261204c');
+      const resp = await fetch('data/problems_bank.json?v=20261204d');
       this.problems = await resp.json();
     } catch (e) {
       console.error('Error cargando banco de problemas:', e);
@@ -48,6 +51,11 @@ window.Mode2Problems = {
         this.applyFilters();
       };
     });
+
+    const randomBtn = document.getElementById('btn-random-problem');
+    if (randomBtn) {
+      randomBtn.onclick = () => this.selectRandomProblem();
+    }
   },
 
   applyFilters() {
@@ -59,8 +67,99 @@ window.Mode2Problems = {
     });
 
     this.currentProblemIndex = 0;
+    this.currentQuestionIndex = 0;
+    this.questionResult = null;
     this.renderProblemList();
     this.renderCurrentProblem();
+  },
+
+  selectRandomProblem() {
+    const total = this.filteredProblems.length;
+    if (total === 0) return;
+
+    let randIdx = Math.floor(Math.random() * total);
+    if (total > 1 && randIdx === this.currentProblemIndex) {
+      randIdx = (randIdx + 1 + Math.floor(Math.random() * (total - 1))) % total;
+    }
+
+    this.currentProblemIndex = randIdx;
+    const p = this.filteredProblems[randIdx];
+    const qList = p.preguntasNumericas || [];
+    this.currentQuestionIndex = qList.length > 0 ? Math.floor(Math.random() * qList.length) : 0;
+    this.questionResult = null;
+
+    this.renderProblemList();
+    this.renderCurrentProblem();
+  },
+
+  selectProblem(idx) {
+    this.currentProblemIndex = idx;
+    this.currentQuestionIndex = 0;
+    this.questionResult = null;
+    this.renderProblemList();
+    this.renderCurrentProblem();
+  },
+
+  pickAnotherQuestion() {
+    const p = this.filteredProblems[this.currentProblemIndex];
+    const qList = (p && p.preguntasNumericas) || [];
+    if (qList.length <= 1) return;
+
+    let nextIdx = (this.currentQuestionIndex + 1) % qList.length;
+    if (qList.length > 2) {
+      nextIdx = Math.floor(Math.random() * qList.length);
+      if (nextIdx === this.currentQuestionIndex) {
+        nextIdx = (nextIdx + 1) % qList.length;
+      }
+    }
+    this.currentQuestionIndex = nextIdx;
+    this.questionResult = null;
+    this.renderCurrentProblem();
+  },
+
+  checkNumericAnswer(e) {
+    e.preventDefault();
+    const inputEl = document.getElementById('mode2-num-input');
+    if (!inputEl) return;
+
+    const raw = inputEl.value.trim().replace(',', '.');
+    const userVal = parseFloat(raw);
+    if (isNaN(userVal)) {
+      inputEl.focus();
+      return;
+    }
+
+    const p = this.filteredProblems[this.currentProblemIndex];
+    const q = (p.preguntasNumericas || [])[this.currentQuestionIndex];
+    if (!q) return;
+
+    const sol = parseFloat(q.solucion);
+    let diffPct = 0;
+    if (Math.abs(sol) < 1e-9) {
+      diffPct = Math.abs(userVal - sol);
+    } else {
+      diffPct = Math.abs(userVal - sol) / Math.abs(sol);
+    }
+
+    const isCorrect = diffPct <= 0.04;
+    this.questionResult = { userVal, isCorrect, diffPct };
+    this.renderCurrentProblem();
+  },
+
+  retryQuestion() {
+    this.questionResult = null;
+    this.renderCurrentProblem();
+    const inputEl = document.getElementById('mode2-num-input');
+    if (inputEl) inputEl.focus();
+  },
+
+  formatEnunciado(text) {
+    if (!text) return '';
+    return text
+      .split(/\n+/)
+      .filter((line) => line.trim().length > 0)
+      .map((line) => `<p>${line.trim()}</p>`)
+      .join('');
   },
 
   renderProblemList() {
@@ -110,12 +209,6 @@ window.Mode2Problems = {
       .join('');
   },
 
-  selectProblem(idx) {
-    this.currentProblemIndex = idx;
-    this.renderProblemList();
-    this.renderCurrentProblem();
-  },
-
   renderCurrentProblem() {
     const viewContainer = document.getElementById('problem-detail-container');
     if (!viewContainer) return;
@@ -130,6 +223,8 @@ window.Mode2Problems = {
     }
 
     const p = this.filteredProblems[this.currentProblemIndex];
+    const qList = p.preguntasNumericas || [];
+    const q = qList[this.currentQuestionIndex] || qList[0];
 
     const conceptosHtml = p.conceptosClave
       ? `
@@ -147,27 +242,80 @@ window.Mode2Problems = {
       `
       : '';
 
-    const guidedQuestionsHtml = (p.guidedQuestions || [])
-      .map(
-        (gq, qIdx) => `
-        <div class="p-4 rounded-xl bg-sky-50/90 border border-sky-200">
-          <div class="flex items-start justify-between gap-3 mb-2">
-            <h5 class="text-sm font-bold text-sky-950 katex-render">${gq.question}</h5>
-            <button 
-              onclick="document.getElementById('sol-gq-${qIdx}').classList.toggle('hidden')"
-              class="px-3 py-1 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-lg transition shrink-0 shadow-sm"
+    let feedbackHtml = '';
+    if (this.questionResult && q) {
+      const { userVal, isCorrect, diffPct } = this.questionResult;
+      feedbackHtml = isCorrect
+        ? `
+          <div class="mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-300 animate-fade-in space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-emerald-800 font-bold text-sm">✓ ¡Respuesta Correcta! (${userVal} ${q.unidad})</span>
+              <span class="text-xs bg-emerald-600 text-white px-2.5 py-0.5 rounded font-mono font-bold">Desvío: ${(diffPct * 100).toFixed(2)}% (≤ 4%)</span>
+            </div>
+            <div class="text-xs md:text-sm text-slate-700 leading-relaxed katex-render">${q.explicacion}</div>
+            <div class="text-xs font-mono font-bold text-emerald-900 pt-1">Solución oficial: ${q.solucion} ${q.unidad}</div>
+          </div>
+        `
+        : `
+          <div class="mt-4 p-4 rounded-xl bg-rose-50 border border-rose-300 animate-fade-in space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-rose-800 font-bold text-sm">✗ Tu valor: ${userVal} ${q.unidad} · Fuera de margen</span>
+              <span class="text-xs bg-rose-600 text-white px-2.5 py-0.5 rounded font-mono font-bold">Error: ${(diffPct * 100).toFixed(1)}%</span>
+            </div>
+            <div class="text-xs md:text-sm text-slate-700 leading-relaxed katex-render">${q.explicacion}</div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span class="text-xs font-mono font-bold text-amber-900">Solución oficial: ${q.solucion} ${q.unidad}</span>
+              <button type="button" onclick="Mode2Problems.retryQuestion()" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-50 border border-sky-300 text-xs font-semibold text-sky-900 transition">
+                Reintentar número
+              </button>
+            </div>
+          </div>
+        `;
+    }
+
+    const questionBlockHtml = q
+      ? `
+        <div class="p-5 md:p-6 rounded-2xl bg-sky-50/95 border-2 border-sky-300 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-800 flex items-center gap-1.5">
+              <span>🎯</span> Pregunta Única del Problema (${this.currentQuestionIndex + 1} de ${qList.length})
+            </span>
+            ${
+              qList.length > 1
+                ? `<button type="button" onclick="Mode2Problems.pickAnotherQuestion()" class="px-3 py-1 rounded-lg bg-white hover:bg-sky-100 border border-sky-300 text-sky-900 text-xs font-semibold transition shadow-sm">
+                    🎲 Otra pregunta de este enunciado
+                  </button>`
+                : ''
+            }
+          </div>
+
+          <p class="text-sm md:text-base font-bold text-sky-950 leading-relaxed katex-render">${q.pregunta}</p>
+
+          <form onsubmit="Mode2Problems.checkNumericAnswer(event)" class="flex flex-wrap items-center gap-3">
+            <div class="relative flex-1 min-w-[220px]">
+              <input
+                id="mode2-num-input"
+                type="text"
+                inputmode="decimal"
+                placeholder="Introduce el número (ej. 135.96)"
+                value="${this.questionResult ? this.questionResult.userVal : ''}"
+                required
+                class="w-full bg-white border border-sky-300 focus:border-sky-500 rounded-xl pl-4 pr-20 py-2.5 text-slate-900 placeholder-slate-400 font-mono text-sm focus:outline-none focus:ring-1 focus:ring-sky-500"
+              />
+              <span class="absolute right-3.5 top-2.5 text-xs text-sky-800 font-bold font-mono">${q.unidad}</span>
+            </div>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold transition shadow-md shadow-sky-500/20"
             >
-              Ver Solución
+              Comprobar (±4%)
             </button>
-          </div>
-          <div id="sol-gq-${qIdx}" class="hidden mt-3 pt-3 border-t border-sky-200 animate-fade-in text-xs md:text-sm katex-render">
-            <p class="font-bold text-emerald-800 mb-1">Resultado: ${gq.answer}</p>
-            <p class="text-slate-700 leading-relaxed">${gq.explanation}</p>
-          </div>
+          </form>
+
+          ${feedbackHtml}
         </div>
       `
-      )
-      .join('');
+      : '';
 
     viewContainer.innerHTML = `
       <div class="sky-card rounded-2xl p-6 md:p-8">
@@ -191,10 +339,18 @@ window.Mode2Problems = {
 
         <h2 class="text-lg md:text-xl font-extrabold text-sky-950 mb-4">${p.title}</h2>
 
+        <!-- TEXTO AMPLIO DEL ENUNCIADO -->
+        <div class="mb-6 p-5 md:p-6 rounded-2xl bg-white border-2 border-sky-200 text-sm md:text-base text-slate-800 leading-relaxed space-y-2.5 shadow-sm katex-render">
+          <h5 class="text-xs font-extrabold uppercase tracking-wider text-sky-800 flex items-center gap-1.5">
+            <span>📄</span> Enunciado Completo del Problema
+          </h5>
+          ${this.formatEnunciado(p.enunciado)}
+        </div>
+
         <!-- IMAGEN DEL ENUNCIADO / FIGURA -->
         <div class="mb-6 rounded-2xl overflow-hidden border border-sky-200 bg-sky-50/80 p-2 shadow-inner">
           <div class="text-xs font-semibold text-sky-800 px-3 py-1 flex items-center justify-between">
-            <span>📷 Enunciado y Diagrama Oficial del Examen</span>
+            <span>📷 Figura y Enunciado Oficial del Examen</span>
             <span class="text-slate-500">Haz clic en la imagen para ampliar</span>
           </div>
           <a href="${p.image}" target="_blank" title="Clic para ampliar imagen">
@@ -207,21 +363,10 @@ window.Mode2Problems = {
           </a>
         </div>
 
-        <!-- TEXTO DEL ENUNCIADO -->
-        <div class="mb-6 p-4 rounded-xl bg-sky-50/95 border border-sky-200 text-sm text-slate-700 leading-relaxed katex-render">
-          <h5 class="text-xs font-bold uppercase tracking-wider text-sky-800 mb-1">Enunciado Completo:</h5>
-          <p>${p.enunciado}</p>
-        </div>
-
         ${conceptosHtml}
 
-        <!-- PREGUNTAS DEL EXAMEN -->
-        <div class="space-y-3">
-          <h4 class="text-sm font-extrabold uppercase tracking-wider text-sky-800">
-            Preguntas y Verificación del Problema:
-          </h4>
-          ${guidedQuestionsHtml}
-        </div>
+        <!-- UNA SOLA PREGUNTA NUMÉRICA -->
+        ${questionBlockHtml}
       </div>
     `;
 

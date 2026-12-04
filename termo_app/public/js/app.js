@@ -83,7 +83,7 @@ window.TermoApp = {
 
   async loadTheory() {
     try {
-      const resp = await fetch('data/theory_topics.json?v=20261204c');
+      const resp = await fetch('data/theory_topics.json?v=20261204d');
       this.theoryTopics = await resp.json();
       this.renderTheoryTopicsList();
       this.renderTheoryDetail(1);
