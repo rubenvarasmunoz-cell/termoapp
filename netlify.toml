@@ -1,0 +1,4 @@
+[build]
+  base = "termo_app"
+  publish = "public"
+  functions = "netlify/functions"
