@@ -1,0 +1,8 @@
+# The app lives in termo_app/: plain static HTML/CSS/JS (no framework,
+# no package manager, no build step) plus one Netlify Function.
+# Netlify switches to termo_app/ as the base directory and then also reads
+# termo_app/netlify.toml (headers and redirects).
+[build]
+  base = "termo_app"
+  publish = "public"
+  functions = "netlify/functions"
