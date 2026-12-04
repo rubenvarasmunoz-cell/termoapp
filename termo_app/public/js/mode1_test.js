@@ -15,7 +15,7 @@ window.Mode1Test = {
 
   async init() {
     try {
-      const resp = await fetch('data/test_questions.json?v=20261204e');
+      const resp = await fetch('data/test_questions.json?v=20261204f');
       this.questions = await resp.json();
     } catch (e) {
       console.error('Error cargando preguntas de test:', e);
@@ -252,8 +252,13 @@ window.Mode1Test = {
     const q = this.filteredQuestions[this.currentIndex];
     this.userAnswers[this.currentIndex] = optIdx;
     this.answeredCount++;
-    if (optIdx === q.correctIndex) {
+    const isCorrect = optIdx === q.correctIndex;
+    if (isCorrect) {
       this.score++;
+    }
+
+    if (window.TermoMascot) {
+      window.TermoMascot.react(isCorrect);
     }
 
     this.renderQuestion();

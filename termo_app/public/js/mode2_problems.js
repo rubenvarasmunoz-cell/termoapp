@@ -16,7 +16,7 @@ window.Mode2Problems = {
 
   async init() {
     try {
-      const resp = await fetch('data/problems_bank.json?v=20261204e');
+      const resp = await fetch('data/problems_bank.json?v=20261204f');
       this.problems = await resp.json();
     } catch (e) {
       console.error('Error cargando banco de problemas:', e);
@@ -143,6 +143,9 @@ window.Mode2Problems = {
 
     const isCorrect = diffPct <= 0.04;
     this.questionResult = { userVal, isCorrect, diffPct };
+    if (window.TermoMascot) {
+      window.TermoMascot.react(isCorrect);
+    }
     this.renderCurrentProblem();
   },
 

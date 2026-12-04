@@ -16,7 +16,7 @@ window.Mode3Exam = {
 
   async init() {
     try {
-      const resp = await fetch('data/exams_bank.json?v=20261204e');
+      const resp = await fetch('data/exams_bank.json?v=20261204f');
       this.exams = await resp.json();
     } catch (e) {
       console.error('Error cargando exámenes oficiales:', e);
@@ -465,6 +465,10 @@ window.Mode3Exam = {
         state.isCorrect = false;
         state.score = 0;
       }
+    }
+
+    if (window.TermoMascot) {
+      window.TermoMascot.react(isCorrect);
     }
 
     this.renderExamView();

@@ -20,6 +20,7 @@ window.TermoApp = {
     if (window.Mode2Problems) window.Mode2Problems.init();
     if (window.Mode3Exam) window.Mode3Exam.init();
     if (window.AITutor) window.AITutor.init();
+    if (window.TermoMascot) window.TermoMascot.init();
 
     // Renderizar iconos de Lucide
     if (window.lucide) {
@@ -83,7 +84,7 @@ window.TermoApp = {
 
   async loadTheory() {
     try {
-      const resp = await fetch('data/theory_topics.json?v=20261204e');
+      const resp = await fetch('data/theory_topics.json?v=20261204f');
       this.theoryTopics = await resp.json();
       this.renderTheoryTopicsList();
       this.renderTheoryDetail(1);

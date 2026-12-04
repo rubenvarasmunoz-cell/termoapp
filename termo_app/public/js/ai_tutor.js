@@ -32,9 +32,9 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
   async loadCourseDocuments() {
     try {
       const [kbRes, testRes, examRes] = await Promise.all([
-        fetch('data/knowledge_base.json?v=20261204e'),
-        fetch('data/test_questions.json?v=20261204e'),
-        fetch('data/exams_bank.json?v=20261204e')
+        fetch('data/knowledge_base.json?v=20261204f'),
+        fetch('data/test_questions.json?v=20261204f'),
+        fetch('data/exams_bank.json?v=20261204f')
       ]);
       if (kbRes.ok) this.knowledgeBase = await kbRes.json();
       if (testRes.ok) this.testQuestions = await testRes.json();
@@ -280,6 +280,20 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
     } catch (err) {
       this.removeLoading(loadingId);
       this.appendMessage('bot', `⚠️ Error al conectar con el modelo de IA: ${err.message}.`);
+    }
+  },
+
+  async askQuery(userText, imgBase64 = null, imgMime = null) {
+    const retrievedDocs = this.retrieveRelevantDocs(userText || '', 4);
+    try {
+      if (this.apiKey) {
+        return await this.callGeminiDirect(userText, imgBase64, imgMime, retrievedDocs);
+      }
+      const netlifyReply = await this.tryNetlifyProxy(userText, imgBase64, imgMime, retrievedDocs);
+      if (netlifyReply) return netlifyReply;
+      return await this.fallbackLocalRAG(userText, !!imgBase64, retrievedDocs);
+    } catch (err) {
+      return `⚠️ Error al conectar con el modelo de IA: ${err.message}.`;
     }
   },
 
