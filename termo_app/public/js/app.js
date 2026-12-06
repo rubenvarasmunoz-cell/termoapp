@@ -84,7 +84,7 @@ window.TermoApp = {
 
   async loadTheory() {
     try {
-      const resp = await fetch('data/theory_topics.json?v=20261204f');
+      const resp = await fetch('data/theory_topics.json?v=20261206a');
       this.theoryTopics = await resp.json();
       this.renderTheoryTopicsList();
       this.renderTheoryDetail(1);
@@ -411,6 +411,36 @@ window.TermoApp = {
         name: 'PEI 23-24 (Enunciado 5 Octubre)',
         type: 'Cerrado (Elevador de Avioneta, CO₂)',
         preview: 'assets/images/exam_enunciado_5_octubre_p0.png'
+      },
+      {
+        year: '2024/2025',
+        name: 'Ordinario Enero 2025 (P1)',
+        type: 'Cerrado (Gas Real pv/RT = 1 + apT⁻⁵/³)',
+        preview: 'assets/images/exam_ord_24_25_cerrado_p1.png'
+      },
+      {
+        year: '2023/2024',
+        name: 'Ordinario Enero 2024 (P2)',
+        type: 'Abierto (Turborreactor con Sangrado)',
+        preview: 'assets/images/exam_ord_23_24_p2.png'
+      },
+      {
+        year: '2021/2022',
+        name: 'Ordinario Enero 2022 (P1)',
+        type: 'Abierto (Ciclo Rankine Vapor)',
+        preview: 'assets/images/exam_ord_21_22_p1.png'
+      },
+      {
+        year: '2021/2022',
+        name: 'PEI Noviembre 2021 / 2022',
+        type: 'Cerrado + Abierto (O₂ y Turbina Reg.)',
+        preview: 'assets/images/exam_pei_22_23_new_p1.png'
+      },
+      {
+        year: '2018/2019',
+        name: 'Examen Enero 2019',
+        type: 'Cerrado (Aire + Agua Bifásica E1/E2)',
+        preview: 'assets/images/exam_enero_2019_p1.png'
       }
     ];
 

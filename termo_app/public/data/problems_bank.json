@@ -636,5 +636,386 @@
       }
     ],
     "figureImage": "assets/images/diagram_pei_25_26.png"
+  },
+  {
+    "id": "prob_enero_2019",
+    "title": "Enero 2019 - Cilindro Aire + Agua Bifásica, E1/E2 y Muelle",
+    "tipo": "cerrado",
+    "temas": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "image": "assets/images/exam_enero_2019_p1.png",
+    "figureImage": "assets/images/diagram_enero_2019.png",
+    "enunciado": "Un cilindro rígido, de $30\\text{ cm}$ de diámetro y capacidad térmica despreciable, aislado térmicamente, contiene una masa de aire y una de agua confinadas por dos émbolos E1 y E2.\nEl émbolo E1 es adiabático en toda su superficie, mientras que E2 está aislado únicamente en su superficie exterior, unido a un punto fijo exterior mediante un muelle perfectamente elástico. Los $16\\text{ g}$ de aire están inicialmente a $180\\text{ kPa}$, y el agua está en estado bifásico con título $x = 0{,}8$ y volumen de fase líquida $0{,}1\\text{ ml}$. El conjunto está inicialmente en un ambiente a $30\\,^\\circ\\text{C}$ y $96\\text{ kPa}$.\nAl liberar el anclaje de E1, éste desliza sin fricción $16{,}4\\text{ cm}$ hacia la derecha, comprimiendo el agua hasta $150\\,^\\circ\\text{C}$ (el trabajo disipado por fricción en E2 contribuye en un $50\\%$ a su incremento de energía).",
+    "conceptosClave": [
+      "Aire como gas perfecto ($pV = m R_g T$) en expansión adiabática reversible ($pV^\\gamma = \\text{cte}$).",
+      "Agua en región bifásica ($v = (1-x)v_l + x v_v$) y equilibrio mecánico en E1 ($p_{2A} = p_{2B}$).",
+      "Equilibrio mecánico del muelle en E2 y Primer Principio global."
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Volumen inicial del aire: Calcular el volumen ocupado por los $16\\text{ g}$ de aire en el estado inicial (en litros).",
+        "solucion": 7.73,
+        "unidad": "L",
+        "explicacion": "$V_{1A} = \\frac{0{,}016\\cdot 287\\cdot 303}{180000} = 7{,}73\\cdot 10^{-3}\\text{ m}^3 = 7{,}73\\text{ L}$."
+      },
+      {
+        "pregunta": "Masa inicial del agua: Calcular la masa total de agua confinado en la cámara B (en gramos).",
+        "solucion": 0.5,
+        "unidad": "g",
+        "explicacion": "$m_L = 10^{-7}/0{,}001004 = 9{,}96\\cdot 10^{-5}\\text{ kg}$; $m = m_L / (1 - 0{,}8) \\approx 5\\cdot 10^{-4}\\text{ kg} = 0{,}50\\text{ g}$."
+      },
+      {
+        "pregunta": "Presión final del aire y del agua: Calcular la presión común de equilibrio final en ambas cámaras (en kPa).",
+        "solucion": 50.0,
+        "unidad": "kPa",
+        "explicacion": "$V_{2A} = 0{,}00773 + \\pi(0{,}15)^2(0{,}164) = 0{,}0193\\text{ m}^3$; $p_2 = 180\\,(7{,}73/19{,}3)^{1{,}4} = 50{,}0\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Constante elástica del muelle: Calcular la constante elástica $k$ del muelle (en kN/m).",
+        "solucion": 539.0,
+        "unidad": "kN/m",
+        "explicacion": "$y = (V_{2B} - V_{1B})/A + 0{,}164 = 0{,}006\\text{ m}$, resultando $k = (p_1 - p_2)A / y \\approx 539\\text{ kN/m}$."
+      },
+      {
+        "pregunta": "Variación de energía interna de E2: Calcular el incremento de energía interna del émbolo E2 (en J).",
+        "solucion": 738.1,
+        "unidad": "J",
+        "explicacion": "$\\Delta U_{E2} = -40{,}8 - (-1063) - 313 - (-28{,}9) = 738{,}1\\text{ J}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_ext_jun_24_p1",
+    "title": "Extraordinario Junio 2024 (P1) - Turbina Aeroderivada Dos Etapas",
+    "tipo": "abierto",
+    "temas": [
+      4
+    ],
+    "image": null,
+    "figureImage": null,
+    "enunciado": "Una turbina aeroderivada opera con aire exterior en calma ($298{,}15\\text{ K}$, $100\\text{ kPa}$) y gasto másico de $15\\text{ kg/s}$.\nEl aire entra por un difusor ($\\eta_D = 0{,}95$, diámetro de entrada $0{,}5\\text{ m}$), pasa por dos compresores C1 ($r_p=5$) y C2 ($r_p=3$) de rendimiento adiabático $0{,}85$, entra a una cámara de combustión con pérdida de presión de remanso del $5\\%$ saliendo a $T_{05}=1300\\text{ K}$, y se expande en la turbina T1 ($\\eta_{T1}=0{,}95$, que mueve ambos compresores) y en la turbina libre T2 para descargar por una tobera ideal de diámetro $0{,}4\\text{ m}$ a $T_8 = 640\\text{ K}$.",
+    "conceptosClave": [
+      "Equilibrio de potencia en el eje: $T_{04}-T_{02} = T_{05}-T_{06}$.",
+      "Magnitudes de remanso en difusor y tobera ideal.",
+      "Rendimiento global y generación de entropía en volumen de control."
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Temperatura de remanso tras C1: Calcular la temperatura de remanso $T_{03}$ a la salida del primer compresor C1 (en K).",
+        "solucion": 502.93,
+        "unidad": "K",
+        "explicacion": "$T_{03} = 298{,}15\\,[1 + (5^{0{,}2857}-1)/0{,}85] = 502{,}93\\text{ K}$."
+      },
+      {
+        "pregunta": "Temperatura de remanso tras C2: Calcular la temperatura de remanso $T_{04}$ a la salida de C2 (en K).",
+        "solucion": 721.11,
+        "unidad": "K",
+        "explicacion": "$T_{04} = 502{,}93\\,[1 + (3^{0{,}2857}-1)/0{,}85] = 721{,}11\\text{ K}$."
+      },
+      {
+        "pregunta": "Temperatura tras turbina T1: Calcular la temperatura de remanso $T_{06}$ a la salida de T1 (en K).",
+        "solucion": 877.04,
+        "unidad": "K",
+        "explicacion": "$T_{06} = 1300 - (721{,}11 - 298{,}15) = 877{,}04\\text{ K}$."
+      },
+      {
+        "pregunta": "Velocidad a la salida de la tobera: Calcular la velocidad $w_8$ de descarga al exterior en la tobera (en m/s).",
+        "solucion": 219.25,
+        "unidad": "m/s",
+        "explicacion": "$\\rho_8 = 10^5/(287\\cdot 640) = 0{,}5444\\text{ kg/m}^3 \\Rightarrow w_8 = 15/(0{,}5444\\cdot \\pi\\cdot 0{,}2^2) = 219{,}25\\text{ m/s}$."
+      },
+      {
+        "pregunta": "Presión de remanso tras T2: Calcular $p_{07}$ a la salida de T2 (en kPa).",
+        "solucion": 113.71,
+        "unidad": "kPa",
+        "explicacion": "$T_{07} = 663{,}93\\text{ K}$ y $p_{07} = 100\\,(663{,}93/640)^{3{,}5} = 113{,}71\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Rendimiento adiabático de T2: Calcular el rendimiento adiabático $\\eta_{T2}$ de la turbina de potencia (adimensional, ej. 0.93).",
+        "solucion": 0.93,
+        "unidad": "-",
+        "explicacion": "Con $p_{06} \\approx 268{,}9\\text{ kPa}$ y $p_{07}=113{,}71\\text{ kPa}$, $\\eta_{T2} = (T_{06}-T_{07})/(T_{06}-T_{07s}) \\approx 0{,}930$."
+      }
+    ]
+  },
+  {
+    "id": "prob_ext_2021_gasreal",
+    "title": "Extraordinario 2021 - Gas Real p(v-b)=RgT, Émbolo y Muelle",
+    "tipo": "cerrado",
+    "temas": [
+      2,
+      3,
+      5
+    ],
+    "image": null,
+    "figureImage": null,
+    "enunciado": "Un cilindro horizontal adiabático contiene $50\\text{ g}$ de un gas real con densidad inicial $2\\text{ kg/m}^3$ a $20\\,^\\circ\\text{C}$ ($293{,}15\\text{ K}$). El émbolo de acero ($R_E = 20\\text{ cm}$, $e_E = 1\\text{ cm}$) está unido a un punto fijo exterior mediante un muelle elástico de constante $k = 70\\text{ kN/m}$ y sujeto inicialmente por anclajes.\nEl gas sigue la ecuación $p(v-b) = R_g T$ con $b = 1{,}72\\cdot 10^{-3}\\text{ m}^3/\\text{kg}$, $M = 58\\text{ g/mol}$ ($R_g = 143{,}3\\text{ J/(kg K)}$) y $c_p = 800\\text{ J/(kg K)}$.\nAl liberar los anclajes con fricción, el conjunto alcanza el equilibrio final a $67\\,^\\circ\\text{C}$ ($340{,}15\\text{ K}$) en ambiente a $100\\text{ kPa}$.",
+    "conceptosClave": [
+      "Ecuación de gas con covolumen $p(v-b) = R_g T$.",
+      "Relación isoentrópica $T(v-b)^{R_g/c_v} = \\text{cte}$ cuando el gas evoluciona sin fricción interna.",
+      "Equilibrio mecánico final del émbolo con muelle y atmósfera."
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Presión inicial del gas: Calcular la presión $p_1$ del gas en el instante inicial (en kPa).",
+        "solucion": 84.31,
+        "unidad": "kPa",
+        "explicacion": "$p_1 = 143{,}3 \\cdot 293{,}15 / (0{,}5 - 0{,}00172) = 84{,}31\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Presión final del gas: Calcular la presión final $p_2$ del gas en equilibrio (en kPa).",
+        "solucion": 193.37,
+        "unidad": "kPa",
+        "explicacion": "Se obtiene $v_2 = 0{,}2538\\text{ m}^3/\\text{kg}$ y $p_2 = 143{,}3\\cdot 340{,}15 / (0{,}2538 - 0{,}00172) = 193{,}37\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Volumen final del gas: Calcular el volumen $V_2$ ocupado por el gas en el estado final (en litros).",
+        "solucion": 12.69,
+        "unidad": "L",
+        "explicacion": "$V_2 = 0{,}05 \\cdot 0{,}2538 = 0{,}01269\\text{ m}^3 = 12{,}69\\text{ L}$."
+      },
+      {
+        "pregunta": "Elongación final del muelle: Calcular la magnitud de elongación del muelle en el estado final (en cm).",
+        "solucion": 16.76,
+        "unidad": "cm",
+        "explicacion": "$|\\Delta l_2| = (193370 - 100000) \\cdot \\pi (0{,}2)^2 / 70000 = 0{,}1676\\text{ m} = 16{,}76\\text{ cm}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_ord_21_22",
+    "title": "Ordinario Enero 2022 (P1) - Ciclo Rankine Vapor con Recalentamiento",
+    "tipo": "abierto",
+    "temas": [
+      4,
+      6
+    ],
+    "image": "assets/images/exam_ord_21_22_p1.png",
+    "figureImage": "assets/images/diagram_ord_21_22.png",
+    "enunciado": "Planta de producción de energía con vapor de agua: entran $120\\text{ kg/s}$ a la turbina de alta presión T1 a $580\\,^\\circ\\text{C}$ y $15\\text{ MPa}$, expandiéndose hasta $1\\text{ MPa}$ y generando $69\\text{ MW}$.\nA la salida de T1 se extrae un $15\\%$ del gasto másico hacia una válvula y cámara de mezcla a $450\\text{ kPa}$, mientras el $85\\%$ restante se recalienta en caldera recibiendo $57{,}9\\text{ MW}$ y se expande en T2 ($\\eta_{T2}=0{,}8$) hasta el condensador a $10\\text{ kPa}$ (sale líquido saturado), bombeándose luego con B1 ($\\eta_{B1}=0{,}8$) y B2 ($\\eta_{B2}=0{,}8$).",
+    "conceptosClave": [
+      "Tablas de vapor de agua sobrecalentado y saturado.",
+      "Balances energéticos por unidad de tiempo en turbinas, caldera y condensador.",
+      "Bombeo de líquido incompresible: $w_B = \\Delta p / (\\rho \\eta_B)$."
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Temperatura a la salida de T1: Calcular la temperatura $T_5$ del vapor a la salida de T1 (en °C).",
+        "solucion": 255.68,
+        "unidad": "°C",
+        "explicacion": "$h_5 = 3530{,}75 - 69000/120 = 2955{,}75\\text{ kJ/kg}$, que a $1\\text{ MPa}$ corresponde a $T_5 = 255{,}68\\,^\\circ\\text{C}$."
+      },
+      {
+        "pregunta": "Rendimiento adiabático de T1: Calcular el rendimiento adiabático $\\eta_{T1}$ de la turbina de alta presión (adimensional).",
+        "solucion": 0.78,
+        "unidad": "-",
+        "explicacion": "$\\eta_{T1} = (3530{,}75 - 2955{,}75) / (3530{,}75 - 2793{,}1) = 0{,}78$."
+      },
+      {
+        "pregunta": "Temperatura de entrada a T2: Calcular $T_7$ a la salida del recalentamiento (en °C).",
+        "solucion": 520.42,
+        "unidad": "°C",
+        "explicacion": "$h_7 = 2955{,}75 + 57900 / 102 = 3523{,}4\\text{ kJ/kg}$, que a $1\\text{ MPa}$ da $T_7 = 520{,}42\\,^\\circ\\text{C}$."
+      },
+      {
+        "pregunta": "Calor cedido en el condensador: Calcular la potencia térmica cedida en el condensador (en MW).",
+        "solucion": 254.61,
+        "unidad": "MW",
+        "explicacion": "$\\dot{Q}_{ced} = 0{,}85 \\cdot 120 \\cdot (2688{,}04 - 191{,}83) = 254{,}61\\text{ MW}$."
+      },
+      {
+        "pregunta": "Potencia consumida por bomba B1: Calcular la potencia consumida por la bomba B1 (en kW).",
+        "solucion": 56.1,
+        "unidad": "kW",
+        "explicacion": "$\\Delta h_{B1} = (450 - 10)/(1000\\cdot 0{,}8) = 0{,}55\\text{ kJ/kg} \\Rightarrow \\dot{W}_{B1} = 102 \\cdot 0{,}55 = 56{,}1\\text{ kW}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_ord_23_24_p2",
+    "title": "Ordinario Enero 2024 (P2) - Turborreactor con Sangrado Neumático",
+    "tipo": "abierto",
+    "temas": [
+      4
+    ],
+    "image": "assets/images/exam_ord_23_24_p2.png",
+    "figureImage": "assets/images/diagram_ord_23_24_p2.png",
+    "enunciado": "Turborreactor en vuelo a $700\\text{ km/h}$ tomando aire a $30\\text{ kPa}$ y $230\\text{ K}$.\nEl aire pasa por un difusor D ($\\Delta p_0 = 1\\%$), dos compresores C1 ($r_p=3$) y C2 ($r_p=5$) con $\\eta_C = 0{,}80$ (sangrándose el $10\\%$ del gasto másico tras C1 para el sistema neumático), cámara de combustión CC ($\\dot{Q}_{CC}=30\\text{ MW}$, $\\Delta p_0=5\\%$, salida $T_{05}=1500\\text{ K}$), turbina T que mueve C1 y C2, y tobera Tob ($\\eta_{tob}=0{,}95$, salida estática $T_7 = 700\\text{ K}$ a $30\\text{ kPa}$).",
+    "conceptosClave": [
+      "Temperatura y presión de remanso en vuelo: $T_{01} = T_\\infty + w_\\infty^2/(2c_p)$.",
+      "Balance de potencia con sangrado de masa ($0{,}9\\dot{m}$ en C2 y T).",
+      "Rendimiento de turbina y expansión real en tobera."
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Temperatura de remanso tras difusor: Calcular $T_{02}$ a la salida del difusor (en K).",
+        "solucion": 248.82,
+        "unidad": "K",
+        "explicacion": "$T_{02} = 230 + 194{,}44^2 / (2\\cdot 1004{,}5) = 248{,}82\\text{ K}$."
+      },
+      {
+        "pregunta": "Presión de remanso tras difusor: Calcular $p_{02}$ a la salida del difusor (en kPa).",
+        "solucion": 39.11,
+        "unidad": "kPa",
+        "explicacion": "$p_{01} = 30\\,(248{,}82/230)^{3{,}5} = 39{,}51\\text{ kPa} \\Rightarrow p_{02} = 0{,}99\\cdot 39{,}51 = 39{,}11\\text{ kPa}$."
+      },
+      {
+        "pregunta": "Temperatura tras compresor C2: Calcular $T_{04}$ a la salida del segundo compresor (en K).",
+        "solucion": 628.78,
+        "unidad": "K",
+        "explicacion": "$T_{03} = 363{,}51\\text{ K}$ y $T_{04} = 363{,}51\\,[1 + (5^{0{,}2857}-1)/0{,}8] = 628{,}78\\text{ K}$."
+      },
+      {
+        "pregunta": "Gasto másico de entrada: Calcular el gasto másico $\\dot{m}_1$ que entra por el difusor (en kg/s).",
+        "solucion": 38.09,
+        "unidad": "kg/s",
+        "explicacion": "$\\dot{m}_1 = 30\\cdot 10^6 / [0{,}9\\cdot 1004{,}5\\cdot (1500 - 628{,}78)] = 38{,}09\\text{ kg/s}$."
+      },
+      {
+        "pregunta": "Temperatura tras turbina T: Calcular $T_{06}$ a la salida de la turbina (en K).",
+        "solucion": 1107.29,
+        "unidad": "K",
+        "explicacion": "$T_{06} = 1500 - (114{,}69/0{,}9 + 265{,}27) = 1107{,}29\\text{ K}$."
+      },
+      {
+        "pregunta": "Velocidad a la salida de la tobera: Calcular la velocidad de descarga $w_7$ en la tobera (en m/s).",
+        "solucion": 904.57,
+        "unidad": "m/s",
+        "explicacion": "$w_7 = \\sqrt{2\\cdot 1004{,}5\\cdot (1107{,}29 - 700)} = 904{,}57\\text{ m/s}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_ord_24_25_p1",
+    "title": "Ordinario Enero 2025 (P1) - Gas Real pv/RT = 1 + apT^(-5/3)",
+    "tipo": "cerrado",
+    "temas": [
+      2,
+      3,
+      5
+    ],
+    "image": "assets/images/exam_ord_24_25_cerrado_p1.png",
+    "figureImage": null,
+    "enunciado": "Un cilindro vertical aislado térmicamente ($D = 30\\text{ cm}$) abierto al ambiente ($300\\text{ K}$, $100\\text{ kPa}$) confina $100\\text{ g}$ de un gas real mediante un émbolo adiabático de acero ($e=1\\text{ cm}$, $\\rho=7850\\text{ kg/m}^3$) sin rozamiento unido a un muelle ($k=100\\text{ kN/m}$).\nEl gas sigue $\\frac{pv}{RT} = 1 + a p T^{-5/3}$ ($a = -1{,}585\\cdot 10^{-3}\\text{ K}^{5/3}\\text{Pa}^{-1}$, $M=85{,}98\\text{ kg/kmol}$) y $c_p(T,100\\text{ kPa}) = 373{,}7 + 0{,}958 T\\text{ J/(kg K)}$.\nDesde el equilibrio inicial ($288\\text{ K}$, $400\\text{ kPa}$), se pone la base en contacto con una fuente térmica a $600\\text{ K}$.",
+    "conceptosClave": [
+      "Ecuación térmica de estado virial en presión y temperatura.",
+      "Cálculo generalizado de $\\Delta h$ y $\\Delta s$ integrando $dh$ y $ds$.",
+      "Primer Principio con peso del émbolo, muelle y atmósfera."
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Elongación inicial del muelle: Calcular la elongación inicial $(l_1 - l_0)$ del muelle (en cm, signo negativo si comprimido).",
+        "solucion": -21.15,
+        "unidad": "cm",
+        "explicacion": "Con $m_E = 5{,}549\\text{ kg}$, $(l_1 - l_0) = -0{,}2115\\text{ m} = -21{,}15\\text{ cm}$."
+      },
+      {
+        "pregunta": "Volumen inicial del gas: Calcular el volumen inicial ocupado por los $100\\text{ g}$ de gas (en litros).",
+        "solucion": 6.61,
+        "unidad": "L",
+        "explicacion": "$v_1 = 0{,}0661\\text{ m}^3/\\text{kg} \\Rightarrow V_1 = 6{,}61\\text{ L}$."
+      },
+      {
+        "pregunta": "Presión final del gas: Calcular la presión de equilibrio final $p_2$ (en kPa).",
+        "solucion": 500.0,
+        "unidad": "kPa",
+        "explicacion": "El sistema de 3 ecuaciones arroja $p_2 = 500\\text{ kPa}$, $V_2 = 11{,}75\\text{ L}$ y $x = 6{,}9\\text{ cm}$."
+      },
+      {
+        "pregunta": "Calor recibido por el gas: Calcular el calor total recibido desde la fuente térmica (en kJ).",
+        "solucion": 24.0,
+        "unidad": "kJ",
+        "explicacion": "$Q_G = m_E g x + \\frac{1}{2}k[(l_2-l_0)^2-(l_1-l_0)^2] + m\\Delta u + p_{amb}Ax = 24{,}0\\text{ kJ}$."
+      },
+      {
+        "pregunta": "Producción de entropía: Calcular la producción de entropía en el proceso (en J/K).",
+        "solucion": 15.3,
+        "unidad": "J/K",
+        "explicacion": "Integrando $ds$, $s_2 - s_1 = 533\\text{ J/(kg K)}$, luego $\\sigma_p = 53{,}3 - 24000/600 = 15{,}3\\text{ J/K}$."
+      }
+    ]
+  },
+  {
+    "id": "prob_pei_21_22",
+    "title": "PEI Noviembre 2021 - Turbina de Gas con Regenerador y Tobera",
+    "tipo": "abierto",
+    "temas": [
+      4
+    ],
+    "image": "assets/images/exam_pei_22_23_new_p1.png",
+    "figureImage": "assets/images/diagram_pei_21_22.png",
+    "enunciado": "La instalación permite obtener un chorro de $20\\text{ m}^3/\\text{s}$ de aire a $200\\,^\\circ\\text{C}$ y presión ambiente ($14\\,^\\circ\\text{C}$, $98\\text{ kPa}$), y además obtener $1{,}8\\text{ MW}$ netos en la turbina.\nEl compresor ($r_p=7{,}5$, $\\eta_C=0{,}89$) aspira aire ambiente; tras él, el aire se precalienta en un regenerador aumentando su temperatura en $300\\,^\\circ\\text{C}$ usando los gases de turbina, pasa por la cámara de calentamiento, se expande en la turbina hasta $180\\text{ kPa}$, vuelve por el regenerador y se acelera en la tobera ($\\eta_{tob}=0{,}92$).",
+    "conceptosClave": [
+      "Gasto másico a partir de gasto volumétrico en la salida de tobera.",
+      "Balance del regenerador: $T_3 - T_2 = T_5 - T_6 = 300\\text{ K}$.",
+      "Cálculo inverso de turbina a partir de potencia neta."
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Gasto másico circulante: Calcular el gasto másico de aire que circula por la planta (en kg/s).",
+        "solucion": 14.43,
+        "unidad": "kg/s",
+        "explicacion": "$\\dot{m} = \\frac{98000}{287\\cdot 473{,}15} \\cdot 20 = 14{,}43\\text{ kg/s}$."
+      },
+      {
+        "pregunta": "Velocidad a la salida de la tobera: Calcular la velocidad $w_7$ del chorro en la salida de la tobera (en m/s).",
+        "solucion": 404.26,
+        "unidad": "m/s",
+        "explicacion": "$T_6 = 554{,}50\\text{ K} \\Rightarrow w_7 = \\sqrt{2\\cdot 1004{,}5\\cdot (554{,}50 - 473{,}15)} = 404{,}26\\text{ m/s}$."
+      },
+      {
+        "pregunta": "Temperatura a la entrada de la turbina: Calcular la temperatura $T_4$ a la entrada de la turbina (en K).",
+        "solucion": 1229.77,
+        "unidad": "K",
+        "explicacion": "$T_2 = 538{,}28\\text{ K}$, $T_5 = 854{,}50\\text{ K} \\Rightarrow T_4 = 1229{,}77\\text{ K}$."
+      },
+      {
+        "pregunta": "Rendimiento adiabático de la turbina: Calcular el rendimiento adiabático $\\eta_T$ de la turbina (adimensional).",
+        "solucion": 0.922,
+        "unidad": "-",
+        "explicacion": "$\\eta_T = (1229{,}77 - 854{,}50)/(1229{,}77 - 822{,}80) = 0{,}922$."
+      }
+    ]
+  },
+  {
+    "id": "prob_ord_2021_p1",
+    "title": "Ordinario 2021 (P1) - Cilindro Metano Horizontal con Muelle",
+    "tipo": "cerrado",
+    "temas": [
+      2,
+      3
+    ],
+    "image": null,
+    "figureImage": null,
+    "enunciado": "Un cilindro horizontal adiabático contiene $20\\text{ g}$ de metano ($\\text{CH}_4$, $M=16{,}04\\text{ g/mol}$, $c_p=2180\\text{ J/(kg K)}$) a $60\\text{ kPa}$ y $15\\,^\\circ\\text{C}$ ($288{,}15\\text{ K}$).\nEl émbolo de acero ($D = 32\\text{ cm}$, $e = 1\\text{ cm}$) está unido exteriormente a un muelle de $k = 30\\text{ kN/m}$ y sujeto por anclajes.\nAl soltar los anclajes con fricción en ambiente a $98\\text{ kPa}$, en el equilibrio final el muelle queda comprimido $10\\text{ cm}$.",
+    "conceptosClave": [
+      "Metano como gas perfecto ($R_g = 518{,}36\\text{ J/(kg K)}$, $\\gamma \\approx 1{,}312$).",
+      "Equilibrio de fuerzas con presión inferior a la atmosférica en el instante inicial.",
+      "Trabajo disipado por fricción y calentamiento del émbolo."
+    ],
+    "preguntasNumericas": [
+      {
+        "pregunta": "Densidad inicial del metano: Calcular la densidad $\\rho_1$ del metano en el instante inicial (en kg/m³).",
+        "solucion": 0.402,
+        "unidad": "kg/m³",
+        "explicacion": "$\\rho_1 = 60000 / (518{,}36 \\cdot 288{,}15) = 0{,}4017\\text{ kg/m}^3$."
+      },
+      {
+        "pregunta": "Volumen inicial del metano: Calcular el volumen inicial $V_1$ del metano (en litros).",
+        "solucion": 49.79,
+        "unidad": "L",
+        "explicacion": "$V_1 = 0{,}02 / 0{,}4017 = 0{,}04979\\text{ m}^3 = 49{,}79\\text{ L}$."
+      },
+      {
+        "pregunta": "Presión final del metano: Calcular la presión de equilibrio final $p_2$ del metano (en kPa).",
+        "solucion": 135.3,
+        "unidad": "kPa",
+        "explicacion": "$A = \\pi(0{,}16)^2 = 0{,}08042\\text{ m}^2$; $p_2 = 98 + 30\\cdot 0{,}10 / 0{,}08042 = 135{,}30\\text{ kPa}$."
+      }
+    ]
   }
 ]

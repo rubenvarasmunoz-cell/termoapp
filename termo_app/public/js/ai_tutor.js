@@ -32,9 +32,9 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
   async loadCourseDocuments() {
     try {
       const [kbRes, testRes, examRes] = await Promise.all([
-        fetch('data/knowledge_base.json?v=20261204f'),
-        fetch('data/test_questions.json?v=20261204f'),
-        fetch('data/exams_bank.json?v=20261204f')
+        fetch('data/knowledge_base.json?v=20261206a'),
+        fetch('data/test_questions.json?v=20261206a'),
+        fetch('data/exams_bank.json?v=20261206a')
       ]);
       if (kbRes.ok) this.knowledgeBase = await kbRes.json();
       if (testRes.ok) this.testQuestions = await testRes.json();

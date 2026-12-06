@@ -750,5 +750,213 @@
     "correctIndex": 1,
     "explanation": "El título de vapor es $x = m_v / m_w$, por lo que la fracción másica líquida es $1 - x = 1 - 0,867 = 0,133$. Multiplicando por la masa total: $m_L = (1 - x) m_w = 0,133 \\cdot 5,2\\text{ g} = 0,692\\text{ g}$ (idéntico al apartado b del Extraordinario Junio 2024).",
     "syllabusReference": "Tema 6, Sección 6.2: Título de vapor y regla de la palanca."
+  },
+  {
+    "id": "ord2021_q1",
+    "tema": 3,
+    "temaTitle": "Tema 3: Segundo Principio y Entropía",
+    "source": "Examen Ordinario 2021 (P1)",
+    "question": "Una corriente de un gas perfecto se enfría en un cambiador de calor en un proceso en el que puede despreciarse la pérdida de presión en esa corriente. Con esa información se puede afirmar que:",
+    "options": [
+      "a) La entropía de la corriente aumenta.",
+      "b) La entropía de la corriente disminuye.",
+      "c) La entropía de la corriente no varía.",
+      "d) El proceso es reversible."
+    ],
+    "correctIndex": 1,
+    "explanation": "Para un gas perfecto a presión constante ($p_2 = p_1$), $\\Delta s = c_p \\ln(T_2/T_1) - R_g \\ln(p_2/p_1) = c_p \\ln(T_2/T_1)$. Como la corriente se enfría ($T_2 < T_1$), $\\ln(T_2/T_1) < 0$, luego su entropía específica disminuye.",
+    "syllabusReference": "Tema 3 · Cálculo de variaciones de entropía en gases perfectos"
+  },
+  {
+    "id": "ord2021_q2",
+    "tema": 3,
+    "temaTitle": "Tema 3: Segundo Principio y Entropía",
+    "source": "Examen Ordinario 2021 (P2)",
+    "question": "Una bomba de calor funciona entre dos fuentes térmicas de temperaturas $27\\,^\\circ\\text{C}$ y $-33\\,^\\circ\\text{C}$ con un $\\text{COP} = 2$. En cada ciclo extrae $Q_C = 1{,}8\\text{ kJ}$ de la fuente fría. La producción de entropía en cada ciclo es:",
+    "options": [
+      "a) $4{,}5\\text{ J/K}$",
+      "b) $2\\text{ J/K}$",
+      "c) $3\\text{ J/K}$",
+      "d) $1{,}5\\text{ J/K}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "$T_H = 300\\text{ K}$, $T_C = 240\\text{ K}$. Como $\\text{COP}_{BC} = Q_H / W = 2$, entonces $Q_H = 2W$ y $Q_C = Q_H - W = W = 1{,}8\\text{ kJ}$, luego $Q_H = 3{,}6\\text{ kJ}$. Así $\\sigma_p = Q_H/T_H - Q_C/T_C = 3600/300 - 1800/240 = 12 - 7{,}5 = 4{,}5\\text{ J/K}$.",
+    "syllabusReference": "Tema 3 · Bombas de calor y generación de entropía en ciclos"
+  },
+  {
+    "id": "ord2021_q3",
+    "tema": 5,
+    "temaTitle": "Tema 5: Potenciales Termodinámicos",
+    "source": "Examen Ordinario 2021 (P3)",
+    "question": "El potencial termodinámico entalpía de una sustancia es $h = c s^2 p$, siendo $c$ una constante. Indique la ecuación térmica de estado:",
+    "options": [
+      "a) $v = \\frac{2T^2}{pc}$",
+      "b) $v = \\frac{T^2}{4cp}$",
+      "c) $v = c_p T$",
+      "d) $v = \\left(\\frac{2T}{pc}\\right)^{1/2}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "De $dh = T\\,ds + v\\,dp$: $T = (\\partial h/\\partial s)_p = 2csp \\Rightarrow s = T/(2cp)$, y $v = (\\partial h/\\partial p)_s = cs^2 = c\\,(T/(2cp))^2 = T^2/(4cp)$.",
+    "syllabusReference": "Tema 5 · Ecuación fundamental en representación entálpica $h(s,p)$"
+  },
+  {
+    "id": "ord2021_q4",
+    "tema": 5,
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "source": "Examen Ordinario 2021 (P4)",
+    "question": "Un gas real experimenta un proceso isotermo entre dos estados. Si sigue la ecuación térmica $pv = RT - \\frac{ap}{T}$ (con $a$ constante), la variación de entalpía específica es:",
+    "options": [
+      "a) $h_2 - h_1 = \\frac{c_p}{R}(p_2v_2 - p_1v_1)$",
+      "b) $h_2 - h_1 = -\\frac{2ac_p}{RT}(p_2 - p_1)$",
+      "c) $h_2 - h_1 = a(p_2v_2 - p_1v_1)$",
+      "d) $h_2 - h_1 = -\\frac{2a}{T}(p_2 - p_1)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "En un proceso isotermo ($dT = 0$), $dh = \\left[v - T(\\partial v/\\partial T)_p\\right]dp$. Como $v = RT/p - a/T$, $(\\partial v/\\partial T)_p = R/p + a/T^2$, luego $v - T(\\partial v/\\partial T)_p = -2a/T$. Integrando a $T$ constante: $h_2 - h_1 = -\\frac{2a}{T}(p_2 - p_1)$.",
+    "syllabusReference": "Tema 5 · Variación de entalpía en gases reales ($dh$)"
+  },
+  {
+    "id": "ord2021_q5",
+    "tema": 2,
+    "temaTitle": "Tema 2: Primer Principio de la Termodinámica",
+    "source": "Examen Ordinario 2021 (P5)",
+    "question": "Sea un gas perfecto que evoluciona adiabáticamente entre dos estados de equilibrio dados. El trabajo necesario para llevar a cabo el proceso se puede expresar como:",
+    "options": [
+      "a) $W = p_2 V_2^\\gamma - p_1 V_1^\\gamma$",
+      "b) $W = p_2 V_2^{\\gamma-1} - p_1 V_1^{\\gamma-1}$",
+      "c) $W = \\frac{p_2 V_2 - p_1 V_1}{\\gamma - 1}$",
+      "d) $W = p_2 V_2 - p_1 V_1$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Por el Primer Principio con $Q = 0$: $W = \\Delta U = m c_v (T_2 - T_1)$. Usando $c_v = R_g / (\\gamma - 1)$ y $pV = m R_g T$, resulta $W = \\frac{p_2 V_2 - p_1 V_1}{\\gamma - 1}$ (con criterio termodinámico $Q + W = \\Delta U$).",
+    "syllabusReference": "Tema 2 · Primer Principio en procesos adiabáticos de gas perfecto"
+  },
+  {
+    "id": "ord2021_q6",
+    "tema": 5,
+    "temaTitle": "Tema 5: Gases Reales",
+    "source": "Examen Ordinario 2021 (P6)",
+    "question": "El principio de los estados correspondientes establece que:",
+    "options": [
+      "a) Si dos fluidos tienen valores iguales de dos de las tres propiedades $p, T$ y $v$, también tendrán igual la tercera.",
+      "b) Si dos fluidos tienen valores iguales de dos de las tres propiedades reducidas $p_r, T_r$ y $v_r$, también tendrán igual el valor de la tercera.",
+      "c) Si dos fluidos tienen valor igual en una de las tres propiedades reducidas, tendrán igual las otras dos.",
+      "d) Si dos fluidos tienen igual factor acéntrico, tienen idénticos valores de $p_r, T_r$ y $v_r$."
+    ],
+    "correctIndex": 1,
+    "explanation": "En el modelo biparamétrico de estados correspondientes, todos los fluidos con las mismas dos variables reducidas (por ejemplo $p_r = p/p_c$ y $T_r = T/T_c$) presentan el mismo factor de compresibilidad $Z$ y la misma tercera variable reducida $v_r$.",
+    "syllabusReference": "Tema 5 · Principio de los estados correspondientes"
+  },
+  {
+    "id": "ord2021_q7",
+    "tema": 5,
+    "temaTitle": "Tema 5: Potenciales Termodinámicos",
+    "source": "Examen Ordinario 2021 (P7)",
+    "question": "Para el equilibrio estable de un sistema cerrado simple compresible en el que se mantienen fijos el volumen y la energía interna es necesario y suficiente:",
+    "options": [
+      "a) Que la variación virtual del potencial de Helmholtz sea positiva.",
+      "b) Que la variación virtual de la entropía sea negativa ($\\delta S < 0$).",
+      "c) Que la variación virtual del potencial de Gibbs sea positiva.",
+      "d) Que la variación virtual de la entalpía sea positiva."
+    ],
+    "correctIndex": 1,
+    "explanation": "A $U$ y $V$ constantes (sistema aislado), el equilibrio estable corresponde al máximo de entropía: cualquier variación virtual compatible con las ligaduras verifica $\\delta S < 0$.",
+    "syllabusReference": "Tema 5 · Criterios de equilibrio y estabilidad"
+  },
+  {
+    "id": "ord2021_q8",
+    "tema": 1,
+    "temaTitle": "Tema 1: Introducción, Conceptos y Definiciones",
+    "source": "Examen Ordinario 2021 (P8)",
+    "question": "Se sabe que un proceso transcurre en un tiempo de orden $\\tau_P \\sim mc / (KL)$. Si el tiempo de relajación térmica es $\\tau_T \\sim mc / (Kd)$, la condición para que el proceso pueda considerarse adiabático es:",
+    "options": [
+      "a) $L \\sim d$",
+      "b) $L \\ll d$",
+      "c) $L \\gg d$",
+      "d) $L \\sim d \\sim mc/K$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Para que el proceso sea adiabático hace falta que transcurra mucho más rápido que el tiempo térmico: $\\tau_P \\ll \\tau_T \\Rightarrow \\frac{mc}{KL} \\ll \\frac{mc}{Kd} \\Rightarrow L \\gg d$.",
+    "syllabusReference": "Tema 1 · Tiempos de relajación y procesos adiabáticos"
+  },
+  {
+    "id": "ord2021_q9",
+    "tema": 1,
+    "temaTitle": "Tema 1: Introducción, Conceptos y Definiciones",
+    "source": "Examen Ordinario 2021 (P9)",
+    "question": "Un recipiente rígido de $3\\text{ L}$ con paredes diatérmanas contiene $20\\text{ g}$ de un gas perfecto de masa molar $41{,}5\\text{ g/mol}$ en un recinto a $27\\,^\\circ\\text{C}$ y $100\\text{ kPa}$. ¿Qué presión marcará un manómetro conectado al depósito?",
+    "options": [
+      "a) $100\\text{ kPa}$",
+      "b) $400\\text{ kPa}$",
+      "c) $300\\text{ kPa}$",
+      "d) $500\\text{ kPa}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "$n = 20 / 41{,}5 \\approx 0{,}4819\\text{ mol}$, $T = 300\\text{ K}$, $V = 0{,}003\\text{ m}^3$. La presión absoluta es $p = n R_u T / V \\approx 0{,}4819 \\cdot 8{,}314 \\cdot 300 / 0{,}003 \\approx 400\\text{ kPa}$. Como el manómetro mide presión relativa ($p - p_{amb}$), marca $400 - 100 = 300\\text{ kPa}$.",
+    "syllabusReference": "Tema 1 · Presión absoluta vs manométrica"
+  },
+  {
+    "id": "ord2021_q10",
+    "tema": 4,
+    "temaTitle": "Tema 4: Volúmenes de Control",
+    "source": "Examen Ordinario 2021 (P10)",
+    "question": "La ecuación del Primer Principio para un volumen de control (separando trabajo de flujo en secciones de entrada/salida) puede escribirse como:",
+    "options": [
+      "a) $\\frac{dE}{dt}|_{VC} = \\dot{Q} + \\dot{W} + \\sum_e \\dot{m}_e h_{te} - \\sum_s \\dot{m}_s h_{ts} + \\sum_e p_e A_e \\vec{n}_e\\cdot\\vec{w}_{ce} + \\sum_s p_s A_s \\vec{n}_s\\cdot\\vec{w}_{cs}$",
+      "b) $\\frac{dE}{dt}|_{VC} = \\dot{Q} + \\dot{W} - \\sum_e \\dot{m}_e h_{te} + \\sum_s \\dot{m}_s h_{ts} - \\sum_e p_e A_e \\vec{n}_e\\cdot\\vec{w}_{ce} - \\sum_s p_s A_s \\vec{n}_s\\cdot\\vec{w}_{cs}$",
+      "c) $\\frac{dE}{dt}|_{VC} = \\dot{Q} + \\dot{W} + \\sum_e \\dot{m}_e h_{te} - \\sum_s \\dot{m}_s h_{ts} + \\sum_e p_e A_e \\vec{n}_e\\cdot\\vec{w}_{ce} - \\sum_s p_s A_s \\vec{n}_s\\cdot\\vec{w}_{cs}$",
+      "d) $\\frac{dE}{dt}|_{VC} = \\dot{Q} + \\dot{W} + \\sum_e \\dot{m}_e h_{te} - \\sum_s \\dot{m}_s h_{ts} - \\sum_e p_e A_e \\vec{n}_e\\cdot\\vec{w}_{ce} - \\sum_s p_s A_s \\vec{n}_s\\cdot\\vec{w}_{cs}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cuando el volumen de control se deforma o tiene contorno móvil con velocidad $\\vec{w}_c$, aparece el término adicional $-\\int_{\\partial VC} p\\,(\\vec{n}\\cdot\\vec{w}_c)\\,dA$, que lleva signo negativo tanto en entradas como en salidas.",
+    "syllabusReference": "Tema 4 · Balance de energía en volumen de control deformable"
+  },
+  {
+    "id": "ord2021_q11",
+    "tema": 5,
+    "temaTitle": "Tema 5: Gases Reales",
+    "source": "Examen Ordinario 2021 (P11)",
+    "question": "Un gas de Van der Waals de masa $m$ y parámetros $a, b$ experimenta una compresión cuasiestática isoterma a temperatura $T$ desde $v_1$ hasta $v_2$. La variación de energía interna del gas es:",
+    "options": [
+      "a) $\\Delta U = 0\\text{ J}$",
+      "b) $\\Delta U = m\\left[R_g T \\ln\\frac{v_1-b}{v_2-b} - a\\left(\\frac{1}{v_2} - \\frac{1}{v_1}\\right)\\right]$",
+      "c) $\\Delta U = m a \\left(\\frac{1}{v_1} - \\frac{1}{v_2}\\right)$",
+      "d) $\\Delta U = m R_g T \\ln\\frac{v_1-b}{v_2-b}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Para un gas de Van der Waals, $u(T, v) = u_0(T) - a/v$. Al ser un proceso isotermo ($T_2 = T_1$), la parte dependiente de $T$ se cancela y queda $\\Delta U = m(u_2 - u_1) = m(-a/v_2 + a/v_1) = m a (1/v_1 - 1/v_2)$.",
+    "syllabusReference": "Tema 5 · Energía interna del gas de Van der Waals"
+  },
+  {
+    "id": "ord2021_q12",
+    "tema": 2,
+    "temaTitle": "Tema 2: Primer Principio de la Termodinámica",
+    "source": "Examen Ordinario 2021 (P12)",
+    "question": "Un sólido caloríficamente perfecto de calor específico $c$ se detiene sobre un plano horizontal adiabático por fricción ($F_r$), elevando su temperatura en $\\Delta T$. La velocidad inicial del bloque era:",
+    "options": [
+      "a) $w_0 = \\sqrt{2 m c \\Delta T}$",
+      "b) $w_0 = \\frac{m c \\Delta T}{F_r}$",
+      "c) $w_0 = \\sqrt{2 c \\Delta T}$",
+      "d) $w_0 = \\frac{m c \\Delta T}{F_r t}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sistema sólido adiabático sin trabajo exterior neto ($Q=0, W=0$): $\\Delta E_c + \\Delta U = 0 \\Rightarrow -\\frac{1}{2} m w_0^2 + m c \\Delta T = 0 \\Rightarrow w_0 = \\sqrt{2 c \\Delta T}$.",
+    "syllabusReference": "Tema 2 · Conservación de energía con fricción interna"
+  },
+  {
+    "id": "ord2021_q13",
+    "tema": 4,
+    "temaTitle": "Tema 4: Volúmenes de Control",
+    "source": "Examen Ordinario 2021 (P13)",
+    "question": "En el paso de un fluido a través de una válvula de estrangulamiento estacionaria y adiabática, se puede afirmar:",
+    "options": [
+      "a) La entalpía de remanso en la sección de entrada es igual a la de salida.",
+      "b) La presión y la temperatura permanecen constantes.",
+      "c) El fluido baja la velocidad y aumenta su presión.",
+      "d) La presión estática disminuye y la de remanso aumenta."
+    ],
+    "correctIndex": 0,
+    "explanation": "En una válvula no hay trabajo ni calor ($\\dot{Q}=0, \\dot{W}=0$) en régimen estacionario, por lo que $h_{t1} = h_{t2}$ (proceso isoentálpico, con caída de presión por irreversibilidad).",
+    "syllabusReference": "Tema 4 · Dispositivos estacionarios: válvulas de estrangulamiento"
   }
 ]

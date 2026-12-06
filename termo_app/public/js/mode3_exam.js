@@ -16,7 +16,7 @@ window.Mode3Exam = {
 
   async init() {
     try {
-      const resp = await fetch('data/exams_bank.json?v=20261204f');
+      const resp = await fetch('data/exams_bank.json?v=20261206a');
       this.exams = await resp.json();
     } catch (e) {
       console.error('Error cargando exámenes oficiales:', e);

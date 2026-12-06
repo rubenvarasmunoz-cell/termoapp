@@ -16,7 +16,7 @@ window.Mode2Problems = {
 
   async init() {
     try {
-      const resp = await fetch('data/problems_bank.json?v=20261204f');
+      const resp = await fetch('data/problems_bank.json?v=20261206a');
       this.problems = await resp.json();
     } catch (e) {
       console.error('Error cargando banco de problemas:', e);
