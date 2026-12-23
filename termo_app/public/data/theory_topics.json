@@ -35,6 +35,11 @@
         "nombre": "Presión absoluta, manométrica e hidrostática",
         "latex": "p_{abs} = p_{atm} + p_{man}, \\qquad p_{vac} = p_{atm} - p_{abs}, \\qquad \\frac{dp}{dz} = -\\rho g \\implies \\Delta p = \\rho g h",
         "nota": "Para fluidos incompresibles en reposo bajo gravedad"
+      },
+      {
+        "nombre": "Criterio adiabático (L vs d)",
+        "latex": "\\tau_p \\ll \\tau_t \\iff L \\gg d",
+        "nota": "Adiabático + eq. mecánico (pero irreversible si hay disipación)"
       }
     ],
     "sections": [
@@ -121,6 +126,20 @@
             "latex": "\\frac{dp}{dz} = -\\rho g \\implies \\Delta p = \\rho g h; \\qquad p_{gas} A = p_\\infty A + m_e g + k \\Delta x"
           }
         ]
+      },
+      {
+        "title": "1.7. Claves de Examen y Test: Escalado de Tiempos, Irreversibilidad y Manómetros",
+        "content": "En los exámenes tipo test de la ETSIAE aparecen con mucha frecuencia estas cuatro ideas clave que conviene dominar al dedillo:\n- **Proceso cuasiestático:** solo ocurre cuando el tiempo característico del proceso supera ampliamente a todos los tiempos de relajación relevantes ($t_p \\gg \\tau_m, \\tau_t$), pasando por una sucesión continua de estados infinitesimalmente próximos al equilibrio.\n- **Régimen adiabático pero irreversible ($\\tau_t \\gg t_p \\gg \\tau_m$):** como $t_p \\ll \\tau_t$, no da tiempo a transferir calor con el exterior ($Q = 0$, **proceso adiabático**), y $t_p \\gg \\tau_m$ garantiza equilibrio mecánico. Sin embargo, **toda compresión o expansión rápida con gradientes térmicos internos o disipación viscosa es irreversible** ($\\sigma_p > 0$, la entropía no se mantiene constante).\n- **Régimen isotermo ($t_p \\gg \\tau_t \\gg \\tau_m$ con paredes diatérmanas):** el sistema tiene tiempo de sobra para igualar su temperatura con el entorno en cada instante; por tanto, **si la temperatura del entorno es constante**, la evolución es isoterma.\n- **Criterio de escalado de longitudes ($L$ vs $d$):** si el tiempo de proceso escala como $\\tau_p \\sim \\frac{mc}{KL}$ y el tiempo de relajación térmica como $\\tau_t \\sim \\frac{mc}{Kd}$, la condición de proceso adiabático ($\\tau_p \\ll \\tau_t$) exige $\\frac{mc}{KL} \\ll \\frac{mc}{Kd}$, es decir, **$L \\gg d$**.\n- **Lectura de manómetros en depósitos rígidos diatérmanos:** un depósito diatérmano en reposo alcanza $T = T_{\\text{amb}}$. Con el gas perfecto obtienes la **presión absoluta** $p_{\\text{abs}} = \\frac{n R_u T}{V} = \\frac{m R_g T}{V}$, pero **el manómetro siempre mide presión relativa**: $p_{\\text{man}} = p_{\\text{abs}} - p_{\\text{amb}}$.",
+        "formulas": [
+          {
+            "label": "Condición adiabática por escalado de tiempos",
+            "latex": "\\tau_p \\ll \\tau_t \\quad \\Longleftrightarrow \\quad \\frac{mc}{K L} \\ll \\frac{mc}{K d} \\quad \\Longleftrightarrow \\quad L \\gg d"
+          },
+          {
+            "label": "Presión manométrica en depósito rígido diatérmano",
+            "latex": "p_{\\text{abs}} = \\frac{n R_u T_{\\text{amb}}}{V}, \\qquad p_{\\text{man}} = p_{\\text{abs}} - p_{\\text{amb}}"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
@@ -182,6 +201,11 @@
         "nombre": "Procesos Reversibles en Gas Perfecto",
         "latex": "\\text{Adiabático: } pV^\\gamma = \\text{cte}, \\; T V^{\\gamma-1} = \\text{cte}, \\; T p^{\\frac{1-\\gamma}{\\gamma}} = \\text{cte}; \\qquad \\text{Politrópico: } pV^n = \\text{cte}, \\; W = \\frac{p_2 V_2 - p_1 V_1}{n-1}",
         "nota": "Isotermo (n=1): W = -m R_g T ln(V_2/V_1); Isóbaro (n=0): Q = ΔH; Isócoro (n=∞): W = 0"
+      },
+      {
+        "nombre": "Trabajo adiabático GP",
+        "latex": "W = \\Delta U = \\frac{p_2 V_2 - p_1 V_1}{\\gamma - 1}",
+        "nota": "Criterio ETSIAE (Q+W=ΔU); válido con Q=0"
       }
     ],
     "sections": [
@@ -272,6 +296,34 @@
             "latex": "N = 1 + r \\implies N = 2 \\text{ para sistema simple compresible } (u = u(T,v))"
           }
         ]
+      },
+      {
+        "title": "2.7. Interfaz de Fricción, Trabajo Adiabático y Frenado de Sólidos (Claves de Test)",
+        "content": "Muchos tests del Tema 2 se basan en distinguir exactamente qué términos entran en la **ecuación de la energía mecánica** y cuáles en la **ecuación de la energía interna**:\n- **Ecuación de la energía interna (sistema simple compresible):** $dU = \\sum \\delta Q_j + \\delta\\epsilon_{im} - p\\,dV$, o en forma integrada $\\Delta U = \\sum_{j=1}^n Q_j + \\epsilon_i - \\int p\\,dV$.\n- **Ecuación de la energía mecánica:** $d(E_c + E_p) = \\sum \\delta W_{\\text{ext,sist}} - \\delta\\epsilon_{im} - \\delta W_d$. Si $d(E_c + E_p) = 0$, entonces el trabajo exterior comunicado vale **$\\delta W_{\\text{ext,sist}} = \\delta\\epsilon_i - p\\,dV$**. Para que se reduzca a $W_{\\text{ext}} = -\\int p\\,dV + \\sum x_r dX_r$, deben ser nulos tanto los efectos disipativos internos ($\\epsilon_{im}=0$) como las variaciones de energías cinética, potencial, eléctrica y electromagnética.\n- **Interfaz sin masa entre dos cuerpos 1 y 2 en contacto con fricción:** no puede acumular energía, luego cumple $W_{12} + W_{21} = -\\epsilon_{12}^\\sigma$ y **$Q_1 + Q_2 = \\epsilon_{12}^\\sigma \\ge 0$**. Si un bloque desciende a velocidad constante recorriendo $L$ con rozamiento $F$ sobre un plano fijo ($W_{21}=0$, $W_{12} = -FL$), la energía disipada en la interfaz vale exactamente **$\\epsilon^\\sigma = F L$**.\n- **Bloque frenado sobre plano horizontal adiabático:** al ser el conjunto adiabático y sin trabajo externo neto ($Q = 0, W = 0$), $\\Delta E_c + \\Delta U = 0 \\Rightarrow -\\frac{1}{2}m w_0^2 + m c \\Delta T = 0 \\Rightarrow w_0 = \\sqrt{2 c \\Delta T}$.\n- **Trabajo adiabático de gas perfecto (criterio ETSIAE $Q+W=\\Delta U$):** con $Q=0$ y $c_v = R_g/(\\gamma - 1)$, $W = \\Delta U = m c_v (T_2 - T_1) = \\frac{p_2 V_2 - p_1 V_1}{\\gamma - 1}$ (válido para cualquier proceso adiabático entre dos estados de equilibrio, reversible o no).\n- **Rueda de paletas en cilindro vertical abierto con émbolo libre:** el equilibrio mecánico del émbolo impone $p_1 = p_2 = p_\\infty + m_e g/A$ (proceso a presión final igual a la inicial). Si el volumen se duplica ($V_2 = 2V_1$), por $pV = mR_gT$ la temperatura también se duplica ($T_2 = 2T_1$) y $\\Delta U_g = \\epsilon_i - \\int p\\,dV$.",
+        "formulas": [
+          {
+            "label": "Interfaz de fricción y trabajo en gas perfecto adiabático",
+            "latex": "Q_1 + Q_2 = \\epsilon_{12}^\\sigma \\ge 0, \\qquad W_{\\text{adiab, GP}} = \\frac{p_2 V_2 - p_1 V_1}{\\gamma - 1}"
+          },
+          {
+            "label": "Frenado adiabático de sólido por rozamiento",
+            "latex": "-\\frac{1}{2} m w_0^2 + m c \\Delta T = 0 \\implies w_0 = \\sqrt{2 c \\Delta T}"
+          }
+        ]
+      },
+      {
+        "title": "2.8. Metodología de Examen: Problemas de Cilindro-Émbolo con Muelle, Topes y Fricción",
+        "content": "Casi todos los problemas de **sistemas cerrados** de la ETSIAE (Diciembre 2025, Enero 2024, PEI 23-24, Enero 2019, Ordinario 2021, Extraordinario 2021, Ordinario 2025) siguen exactamente este protocolo de 5 pasos:\n1. **Ecuación de estado y datos geométricos:** calcula el área $A = \\pi D^2 / 4$, la masa del émbolo $m_e = \\rho_e A e_e$ y el estado inicial del gas ($p_1, V_1, T_1, m$).\n2. **Equilibrio mecánico del émbolo en reposo (estados inicial y final):** en reposo no hay fricción ($F_{\\text{fricc}} = 0$). Dibuja el diagrama de cuerpo libre del émbolo con todas las fuerzas: presión del gas ($pA$), presión atmosférica ($p_\\infty A$), peso del émbolo ($m_e g$, solo si el cilindro es vertical), fuerza del muelle ($k\\Delta l$, cuidado con si está comprimido o estirado), fuerza exterior ($F_{\\text{ext}}$) y reacción de los **topes** ($F_{\\text{topes}}$, solo si el émbolo apoya contra ellos).\n3. **Relación geométrica de desplazamiento:** $\\Delta x = \\frac{V_2 - V_1}{A}$ vincula directamente el cambio de volumen del gas con la carrera del émbolo y la nueva elongación del muelle ($\\Delta l_2 = \\Delta l_1 \\pm \\Delta x$). En problemas con fluido hidráulico incompresible entre dos émbolos (ej. PEI 23-24), $\\Delta y_1 = \\frac{\\Delta V}{A_1}$.\n4. **Elección inteligente del sistema para el Primer Principio:**\n   - **Sistema global (`gas + émbolo + muelle`):** las fuerzas del muelle, los topes y la fricción émbolo-cilindro son **internas** (no realizan trabajo exterior). Solo entran el trabajo de la atmósfera ($W_{\\infty} = -p_\\infty A \\Delta x$), la fuerza exterior ($W_{\\text{ext}}$), la rueda de paletas ($W_{\\text{pal}}$) y el calor de la fuente térmica ($Q_{FT}$), igualado a $\\Delta U_{\\text{gas}} + \\Delta U_e + \\Delta E_{\\text{muelle}} + m_e g \\Delta z$.\n   - **Sistema solo `gas`:** si te piden el trabajo $W_{g\\to e}$ que el gas comunica al émbolo, usa $Q_{\\text{gas}} - W_{g\\to e} = \\Delta U_{\\text{gas}}$ (si no hay fricción interna en el gas y es cuasiestático con muelle lineal, también $W_{g\\to e} = \\frac{p_1+p_2}{2}(V_2 - V_1)$).\n5. **Calentamiento del émbolo por fricción:** si las caras del émbolo son adiabáticas y toda (o un porcentaje $\\alpha$) de la energía disipada por fricción calienta el émbolo, entonces $\\Delta U_e = m_e c_e \\Delta T_e = \\alpha W_{\\text{fricc}}$, donde $W_{\\text{fricc}}$ se despeja del balance mecánico del émbolo o del Segundo Principio ($I = T_\\infty \\sigma_p$).",
+        "formulas": [
+          {
+            "label": "Equilibrio estático general del émbolo (cilindro vertical)",
+            "latex": "p A = p_\\infty A + m_e g + k\\,\\Delta l + F_{\\text{ext}} + F_{\\text{topes}}, \\qquad \\Delta x = \\frac{V_2 - V_1}{A}"
+          },
+          {
+            "label": "Balance de energía en el sistema global (gas + émbolo + muelle)",
+            "latex": "Q_{FT} + W_{\\text{pal}} + W_{\\text{ext}} - p_\\infty A\\,\\Delta x = \\Delta U_{\\text{gas}} + m_e c_e \\Delta T_e + \\frac{1}{2}k\\left(\\Delta l_2^2 - \\Delta l_1^2\\right) + m_e g\\,\\Delta z"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
@@ -328,6 +380,11 @@
         "nombre": "Irreversibilidad (Gouy-Stodola) y Exergía / Disponibilidad",
         "latex": "I = T_\\infty \\sigma_p = W_{max} - W_{real} \\ge 0, \\qquad B = (U - U_\\infty) + p_\\infty(V - V_\\infty) - T_\\infty(S - S_\\infty) + E_c + E_p",
         "nota": "W_util,max = -ΔB cuando solo interacciona con el ambiente T_∞, p_∞"
+      },
+      {
+        "nombre": "Bomba de calor vs Frigorífico",
+        "latex": "\\text{COP}_{MF} = \\text{COP}_{BC} - 1, \\quad \\dot{I} = T_\\infty \\dot{\\sigma}_p",
+        "nota": "COP_BC siempre > 1; Gouy-Stodola para irreversibilidad"
       }
     ],
     "sections": [
@@ -418,6 +475,24 @@
             "latex": "B = (U - U_\\infty) + p_\\infty(V - V_\\infty) - T_\\infty(S - S_\\infty) + E_c + E_p, \\qquad W_{util,max} = B_1 - B_2"
           }
         ]
+      },
+      {
+        "title": "3.7. Máquinas Inversas (COP), Sustancias Incompresibles y Bloques Térmicos (Claves de Test)",
+        "content": "El Tema 3 es el que más preguntas concentra en los tests de la ETSIAE. Estas relaciones resuelven directamente la práctica totalidad de ellas:\n- **Bomba de calor vs Máquina frigorífica:** del balance $|Q_H| = |Q_C| + |W|$ se deduce inmediatamente que **$\\text{COP}_{BC} = \\frac{|Q_H|}{|W|} = 1 + \\frac{|Q_C|}{|W|} > 1$** siempre (con $|Q_C|>0$), y la identidad exacta **$\\text{COP}_{MF} = \\text{COP}_{BC} - 1$**. Los máximos reversibles (Carnot) son $\\text{COP}_{MF,\\max} = \\frac{T_C}{T_H - T_C}$ y $\\text{COP}_{BC,\\max} = \\frac{T_H}{T_H - T_C}$.\n- **Producción de entropía en ciclos reales:** en una bomba de calor o frigorífico que extrae $|Q_C|$ del foco frío $T_C$ y cede $|Q_H|$ al foco caliente $T_H$, $\\sigma_p = \\frac{|Q_H|}{T_H} - \\frac{|Q_C|}{T_C} \\ge 0$.\n- **¿Cuándo disminuye la entropía de un sistema real?** De $\\Delta S = \\sigma_p + \\frac{Q}{T_{FT}}$ con $\\sigma_p > 0$: para lograr $\\Delta S < 0$ es **condición necesaria, pero no suficiente**, que el sistema ceda calor ($Q < 0$), pues además debe cumplirse $|Q|/T_{FT} > \\sigma_p$. En un enfriamiento isóbaro de gas perfecto ($p_2 = p_1,\\ T_2 \\lt T_1$), $\\Delta s = c_p\\ln(T_2/T_1) < 0$.\n- **Sustancias incompresibles (líquidos y sólidos, $v = v_L = \\text{cte}$):**\n  - Compresión adiabática **reversible** ($ds=0, dV=0$): de $T\\,ds = dh - v\\,dp$ resulta **$dh = v_L\\,dp$**, $W = -\\int p\\,dV = 0$, $dT = 0$ y $\\sigma_p = 0$.\n  - Compresión adiabática **irreversible** con trabajo específico $w$: $w = c_L(T_2 - T_1) \\Rightarrow T_2/T_1 = 1 + \\frac{w}{c_L T_1}$, luego **$\\sigma_p = m c_L \\ln\\left(1 + \\frac{w}{c_L T_1}\\right)$**.\n- **Sólidos y fuentes térmicas (3 problemas clásicos de test):**\n  1. Sólido a $T_1$ puesto en contacto con fuente a $T_2$: $\\sigma_p = m c \\left[\\ln\\frac{T_2}{T_1} + \\frac{T_1}{T_2} - 1\\right]$. Si luego vuelve al ambiente $T_1$, $\\Delta S_{\\text{sol}} = 0$ y $\\sigma_p = m c (T_2-T_1)\\left(\\frac{1}{T_1} - \\frac{1}{T_2}\\right)$ (para $300\\text{ K} \\leftrightarrow 600\\text{ K}$ da $0{,}5\\,mc$).\n  2. Dos sólidos de igual capacidad calorífica $C = mc$ a $T_1$ y $T_2$ puestos en contacto adiabático: $T_f = \\frac{T_1+T_2}{2}$ y $\\sigma_p = m c \\ln\\left[\\frac{(T_1+T_2)^2}{4 T_1 T_2}\\right]$.\n  3. **Trabajo máximo entre $N$ bloques sólidos aislados de igual $mc$:** exige proceso adiabático reversible ($\\Delta S = 0$), por lo que la temperatura final es la **media geométrica** $T_f = (T_1 T_2 \\cdots T_N)^{1/N}$ (ej.: para $T, 2T, 4T$ da $T_f = (8T^3)^{1/3} = 2T$).\n- **Conducción estacionaria a través de una pared:** $\\dot{\\sigma}_p = \\dot{Q}\\left(\\frac{1}{T_{\\text{frío}}} - \\frac{1}{T_{\\text{cal}}}\\right)$ e irreversibilidad por Gouy-Stodola **$\\dot{I} = T_\\infty \\dot{\\sigma}_p$**.",
+        "formulas": [
+          {
+            "label": "Relación entre COP y generación de entropía en ciclos inversos",
+            "latex": "\\text{COP}_{BC} = \\text{COP}_{MF} + 1 > 1, \\qquad \\sigma_p = \\frac{|Q_H|}{T_H} - \\frac{|Q_C|}{T_C} \\ge 0"
+          },
+          {
+            "label": "Líquidos incompresibles (reversible vs irreversible)",
+            "latex": "\\text{Rev: } dh = v_L\\,dp,\\ W=0,\\ \\sigma=0 \\qquad | \\qquad \\text{Irrev: } \\sigma_p = m c_L \\ln\\!\\left(1 + \\frac{w}{c_L T_1}\\right)"
+          },
+          {
+            "label": "Sólidos con fuente, contacto adiabático y trabajo máximo",
+            "latex": "\\sigma_{\\text{fuente}} = mc\\!\\left[\\ln\\frac{T_2}{T_1} + \\frac{T_1}{T_2} - 1\\right], \\quad T_{f, W_{\\max}} = \\left(\\prod_{i=1}^N T_i\\right)^{1/N}, \\quad \\dot{I} = T_\\infty \\dot{\\sigma}_p"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
@@ -474,6 +549,11 @@
         "nombre": "Tobera, Difusor, Bomba y Estrangulamiento",
         "latex": "\\eta_{tob} = \\frac{w_2^2/2}{w_{2s}^2/2} = \\frac{1 - T_2/T_{01}}{1 - (p_2/p_{01})^{\\frac{\\gamma-1}{\\gamma}}}, \\quad \\eta_B = \\frac{(p_2-p_1)/\\rho_L}{h_2-h_1}, \\quad \\Delta T_B = \\frac{\\Delta p}{\\rho_L c_L}\\left(\\frac{1}{\\eta_B}-1\\right), \\quad h_{02}=h_{01} \\text{ (válvula)}",
         "nota": "Válvula de estrangulamiento: proceso isoentálpico (h₂ = h₁) irreversible"
+      },
+      {
+        "nombre": "Compresor / Turbina (p₀₂/p₀₁)",
+        "latex": "\\left[1 + \\eta_C\\!\\left(\\tfrac{T_{02}}{T_{01}}-1\\right)\\right]^{\\frac{\\gamma}{\\gamma-1}}, \\quad \\left[1 - \\tfrac{1-T_{02}/T_{01}}{\\eta_T}\\right]^{\\frac{\\gamma}{\\gamma-1}}",
+        "nota": "Formas despejadas directas para test y problemas"
       }
     ],
     "sections": [
@@ -568,6 +648,38 @@
             "latex": "h_1 = h_2 \\quad (\\text{gas perfecto: } T_1 = T_2), \\qquad p_2 < p_1, \\qquad s_2 > s_1"
           }
         ]
+      },
+      {
+        "title": "4.7. Fórmulas Despejadas de Turbomáquinas, VC Deformable y Disipación (Claves de Test)",
+        "content": "En los tests y problemas del Tema 4 se exigen estas formas despejadas y casos límite:\n- **Primer Principio en Volumen de Control Deformable:** si la frontera del VC se mueve con velocidad $\\vec{w}_c$, aparece el término de trabajo de contorno móvil con **signo negativo en entradas y salidas**:\n  $\\left.\\frac{dE}{dt}\\right|_{VC} = \\dot{Q} + \\dot{W} + \\sum_e \\dot{m}_e h_{te} - \\sum_s \\dot{m}_s h_{ts} - \\sum_e p_e A_e \\vec{n}_e\\cdot\\vec{w}_{ce} - \\sum_s p_s A_s \\vec{n}_s\\cdot\\vec{w}_{cs}$.\n- **Tubo de corriente aguas arriba de un motor:** si el flujo es estacionario e isoentrópico ($T_0, p_0 = \\text{cte}$) y se acelera hasta $w_1 > w_\\infty$ en la sección de entrada, necesariamente **$T_1 < T_\\infty$ y $p_1 < p_\\infty$**.\n- **Difusor real y pérdida de presión de remanso por entropía:** al ser adiabático sin trabajo ($T_{02} = T_{01}$), la entropía generada controla directamente la caída de presión de remanso: $\\frac{p_{02}}{p_{01}} = \\exp\\left(-\\frac{\\gamma}{\\gamma-1}\\frac{\\dot{\\sigma}}{\\dot{m}c_p}\\right)$. En términos de $\\eta_D$, $T_{02} = T_1\\left\\{1 + \\left[(p_{02}/p_1)^{\\frac{\\gamma-1}{\\gamma}} - 1\\right]/\\eta_D\\right\\}$.\n- **Compresor y Turbina despejados en presiones de remanso:**\n  - Compresor: $\\frac{p_{02}}{p_{01}} = \\left\\{1 + \\left[\\frac{T_{02}}{T_{01}} - 1\\right]\\eta_C\\right\\}^{\\frac{\\gamma}{\\gamma-1}}$.\n  - Turbina: $p_{02} = p_{01}\\left\\{1 - \\left[1 - \\frac{T_{02}}{T_{01}}\\right]/\\eta_T\\right\\}^{\\frac{\\gamma}{\\gamma-1}}$.\n- **Bomba hidráulica incompresible:** $\\eta_B = \\frac{(p_2 - p_1)/\\rho_L}{h_2 - h_1}$; el calentamiento irreversible del líquido vale **$\\Delta T = \\frac{\\Delta p}{\\rho_L c_L}\\left(\\frac{1}{\\eta_B} - 1\\right)$**.\n- **Conducto estacionario y flujo politrópico ($pv^n = \\text{cte}$):** $\\frac{\\dot{\\epsilon}}{\\dot{m}} = w - \\int_1^2 v\\,dp - \\Delta e_m$, con $\\int_1^2 v\\,dp = \\frac{n}{n-1}R_g(T_2-T_1) = R_g\\frac{T_2-T_1}{\\ln(p_2/p_1)}\\ln(T_2/T_1)$.\n- **Válvula de estrangulamiento:** proceso estacionario adiabático sin trabajo ($\\dot{Q}=0, \\dot{W}=0$), por lo que se conserva la entalpía de remanso **$h_{t1} = h_{t2}$** (mientras $p$ cae irreversiblemente).",
+        "formulas": [
+          {
+            "label": "Volumen de control deformable (frontera móvil w_c)",
+            "latex": "\\left.\\frac{dE}{dt}\\right|_{VC} = \\dot{Q} + \\dot{W} + \\sum_e \\dot{m}_e h_{te} - \\sum_s \\dot{m}_s h_{ts} - \\sum_e p_e A_e \\vec{n}_e\\cdot\\vec{w}_{ce} - \\sum_s p_s A_s \\vec{n}_s\\cdot\\vec{w}_{cs}"
+          },
+          {
+            "label": "Relaciones despejadas de Compresor, Turbina y Difusor",
+            "latex": "\\left.\\frac{p_{02}}{p_{01}}\\right|_C = \\left[1 + \\eta_C\\!\\left(\\frac{T_{02}}{T_{01}}-1\\right)\\right]^{\\frac{\\gamma}{\\gamma-1}}, \\quad \\left.\\frac{p_{02}}{p_{01}}\\right|_T = \\left[1 - \\frac{1-T_{02}/T_{01}}{\\eta_T}\\right]^{\\frac{\\gamma}{\\gamma-1}}, \\quad \\left.\\frac{p_{02}}{p_{01}}\\right|_D = \\exp\\!\\left(-\\frac{\\gamma}{\\gamma-1}\\frac{\\dot{\\sigma}}{\\dot{m}c_p}\\right)"
+          },
+          {
+            "label": "Bomba hidráulica y disipación en conducto politrópico",
+            "latex": "\\Delta T_B = \\frac{\\Delta p}{\\rho_L c_L}\\!\\left(\\frac{1}{\\eta_B} - 1\\right), \\qquad \\int_1^2 v\\,dp = R_g\\frac{T_2 - T_1}{\\ln(p_2/p_1)}\\ln\\!\\left(\\frac{T_2}{T_1}\\right)"
+          }
+        ]
+      },
+      {
+        "title": "4.8. Metodología de Examen: Turborreactores con Sangrado, Regeneradores y Ciclos Rankine",
+        "content": "Para resolver con seguridad los problemas largos de sistemas abiertos (Ordinario 2024 P2, Extraordinario Junio 2024 P1, Ordinario 2025 P2, Ordinario 2026, PEI 21-22, PEI 24-25, PEI 25-26, Ordinario 2022 P1):\n1. **Ecuación de continuidad en secciones con área o gasto volumétrico:** usa $\\dot{m} = \\rho A w = \\frac{p}{R_g T} A w = \\frac{p}{R_g T}\\dot{V}$. Atención: siempre se evalúa con **magnitudes estáticas** $(p, T)$, no de remanso.\n2. **Acoplamiento mecánico en eje con sangrado o dos corrientes:** si tras C1 se sangra una fracción $y$ (ej. $10\\%$ al sistema neumático), por C2 y la turbina T circula $(1-y)\\dot{m}$. El balance de potencias es $\\dot{m} c_p (T_{03}-T_{02}) + (1-y)\\dot{m} c_p (T_{04}-T_{03}) = (1-y)\\dot{m} c_p (T_{05}-T_{06})$. Si la turbina además entrega potencia útil $\\dot{W}_{\\text{neta}}$, suma $+\\dot{W}_{\\text{neta}}$ en el lado consumido.\n3. **Regeneradores, intercambiadores aire-agua y cámaras de mezcla:**\n   - Regenerador aire-aire (mismo gasto): $T_{3} - T_{2} = T_{5} - T_{6}$.\n   - Intercambiador aire-agua: $\\dot{m}_a c_{pa}(T_{a,e} - T_{a,s}) = \\dot{m}_w c_w (T_{w,s} - T_{w,e})$.\n   - Cámara de mezcla (bypass o Rankine): $\\sum \\dot{m}_e h_e = \\dot{m}_s h_s$ (en gas perfecto, $\\sum \\dot{m}_e T_{0e} = \\dot{m}_s T_{0s}$).\n4. **Ciclos Rankine de vapor con recalentamiento y extracciones:** todas las potencias se escriben directamente con entalpías de tabla ($\\dot{W}_T = \\dot{m}(h_e - h_s)$, $\\dot{Q}_{\\text{cal}} = \\dot{m}(h_s - h_e)$, $\\dot{W}_B = \\dot{m} v_l \\Delta p / \\eta_B$). El rendimiento del ciclo es $\\eta = \\frac{\\sum \\dot{W}_T - \\sum \\dot{W}_B}{\\dot{Q}_{\\text{cal}}}$, y la irreversibilidad $\\dot{I} = T_\\infty \\dot{\\sigma}_p$ con $\\dot{\\sigma}_p = \\frac{\\dot{Q}_{\\text{cond}}}{T_{\\text{amb}}} - \\frac{\\dot{Q}_{\\text{cal}}}{T_{FT}}$.",
+        "formulas": [
+          {
+            "label": "Balance de eje con sangrado (fracción y) y potencia neta",
+            "latex": "\\dot{m} c_p(T_{03}-T_{02}) + (1-y)\\dot{m}c_p(T_{04}-T_{03}) + \\dot{W}_{\\text{neta}} = (1-y)\\dot{m}c_p(T_{05}-T_{06})"
+          },
+          {
+            "label": "Ciclo Rankine: potencia neta, rendimiento e irreversibilidad",
+            "latex": "\\eta_{\\text{Rankine}} = \\frac{\\sum \\dot{W}_T - \\sum \\dot{W}_B}{\\dot{Q}_{\\text{cal}}}, \\qquad \\dot{\\sigma}_p = \\frac{\\dot{Q}_{\\text{cond}}}{T_{\\text{amb}}} - \\frac{\\dot{Q}_{\\text{cal}}}{T_{FT}}"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
@@ -624,6 +736,11 @@
         "nombre": "Relaciones de c_p, c_v y Coeficiente de Joule-Thomson",
         "latex": "\\left(\\frac{\\partial c_v}{\\partial v}\\right)_T = T\\left(\\frac{\\partial^2 p}{\\partial T^2}\\right)_v, \\quad \\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -T\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p, \\quad c_p - c_v = \\frac{T v \\alpha^2}{\\kappa_T}, \\quad \\mu_{JT} = \\left(\\frac{\\partial T}{\\partial p}\\right)_h = \\frac{v(\\alpha T - 1)}{c_p}",
         "nota": "Curva de inversión Joule-Thomson: μ_JT = 0 ⇔ α T = 1"
+      },
+      {
+        "nombre": "ΔU isotermo (Van der Waals)",
+        "latex": "\\Delta U = m a \\left(\\frac{1}{v_1} - \\frac{1}{v_2}\\right)",
+        "nota": "En gas con covolumen p(v-b)=RT: ΔU_T = 0 y T(v-b)^(R/cv)=cte"
       }
     ],
     "sections": [
@@ -690,6 +807,24 @@
             "latex": "\\mu_{JT} = \\left(\\frac{\\partial T}{\\partial p}\\right)_h = \\frac{1}{c_p}\\left[T\\left(\\frac{\\partial v}{\\partial T}\\right)_p - v\\right] = \\frac{v}{c_p}(\\alpha T - 1), \\qquad \\mu_{JT} = 0 \\iff \\alpha T = 1"
           }
         ]
+      },
+      {
+        "title": "5.5. Resolución Exacta de Gases Reales en Examen (Van der Waals, Virial, Covolumen y Redlich-Kwong)",
+        "content": "En los tests y problemas cerrados de gases reales (Enero 2024, Extraordinario 2021, Ordinario Enero 2025 P1, Extraordinario Junio 2026) siempre se pide calcular $\\Delta u$, $\\Delta h$ y $\\Delta s$ integrando por tramos:\n- **Obtener la ecuación térmica de estado a partir de un potencial fundamental:** si te dan $h(s, p)$ (por ejemplo $h = c s^2 p$), usa $dh = T\\,ds + v\\,dp$: derivando obtienes $T = (\\partial h/\\partial s)_p$ y $v = (\\partial h/\\partial p)_s$, y eliminando $s$ queda $v(T, p)$.\n- **Principio de los estados correspondientes:** si dos fluidos tienen valores iguales de **dos** de las tres propiedades reducidas ($p_r = p/p_c$, $T_r = T/T_c$, $v_r = v/v_c$), entonces tienen también igual el valor de la **tercera** (y el mismo factor $Z$). Además, para cualquier gas real $\\lim_{p\\to 0} Z = 1$.\n- **Equilibrio estable a $U$ y $V$ fijos:** el criterio fundamental en sistema aislado exige que cualquier variación virtual compatible cumpla **$\\delta S < 0$** (máximo de entropía).\n- **Gas de Van der Waals:** $\\left(\\frac{\\partial u}{\\partial v}\\right)_T = T\\left(\\frac{\\partial p}{\\partial T}\\right)_v - p = \\frac{a}{v^2}$, luego $u(T, v) = u_0(T) - \\frac{a}{v}$. En un **proceso isotermo** ($T_2 = T_1$), la parte $u_0(T)$ se cancela y **$\\Delta U = m a\\left(\\frac{1}{v_1} - \\frac{1}{v_2}\\right)$**.\n- **Gas con covolumen puro $p(v - b) = R_g T$ (Extraordinario 2021):** $\\left(\\frac{\\partial u}{\\partial v}\\right)_T = 0$, luego $du = c_v\\,dT$ igual que un gas ideal, y en un proceso adiabático reversible ($ds = 0$) se cumple **$T(v - b)^{R_g/c_v} = \\text{cte}$**.\n- **Integración por tramos con $c_p(T, p_0)$ (ej. $pv = RT - ap/T$ o $pv/RT = 1 + apT^{-5/3}$):** como $c_p$ solo se conoce a la presión de referencia $p_0$, integra siempre en **3 tramos** $(T_1, p_1) \\xrightarrow{T_1} (T_1, p_0) \\xrightarrow{p_0} (T_2, p_0) \\xrightarrow{T_2} (T_2, p_2)$ usando $dh = c_p dT + \\left[v - T(\\partial v/\\partial T)_p\\right]dp$ y $ds = \\frac{c_p}{T}dT - (\\partial v/\\partial T)_p dp$, y al final halla $\\Delta u = \\Delta h - (p_2 v_2 - p_1 v_1)$. En un proceso isotermo de $pv = RT - ap/T$ resulta directamente $h_2 - h_1 = -\\frac{2a}{T}(p_2 - p_1)$.\n- **Redlich-Kwong con $c_v(T_1, v)$ (Extraordinario Junio 2026):** integra en **2 tramos** $(T_1, v_1) \\xrightarrow{T_1} (T_1, v_2) \\xrightarrow{v_2} (T_2, v_2)$ usando $du = c_v dT + \\left[T(\\partial p/\\partial T)_v - p\\right]dv$ y $ds = \\frac{c_v}{T}dT + (\\partial p/\\partial T)_v dv$.",
+        "formulas": [
+          {
+            "label": "Energía interna isoterma (Van der Waals) y entalpía isoterma (virial)",
+            "latex": "\\Delta U_{\\text{VdW}, T} = m a\\!\\left(\\frac{1}{v_1} - \\frac{1}{v_2}\\right), \\qquad \\left.\\Delta h\\right|_{T} = \\int_{p_1}^{p_2}\\!\\left[v - T\\left(\\frac{\\partial v}{\\partial T}\\right)_p\\right]dp"
+          },
+          {
+            "label": "Derivación de ecuación térmica desde potencial h(s,p) y criterio de estabilidad",
+            "latex": "T = \\left(\\frac{\\partial h}{\\partial s}\\right)_p, \\quad v = \\left(\\frac{\\partial h}{\\partial p}\\right)_s, \\qquad \\text{Equilibrio estable }(U,V=\\text{cte}):\\ \\delta S < 0"
+          },
+          {
+            "label": "Integración en 3 tramos (T,p) y paso a energía interna",
+            "latex": "\\Delta u = \\Delta h - (p_2 v_2 - p_1 v_1), \\qquad \\Delta s = \\int_{T_1}^{T_2}\\frac{c_p(T,p_0)}{T}\\,dT - \\int_{p_1}^{p_0}\\!\\left(\\frac{\\partial v}{\\partial T}\\right)_{p,T_1}\\!dp - \\int_{p_0}^{p_2}\\!\\left(\\frac{\\partial v}{\\partial T}\\right)_{p,T_2}\\!dp"
+          }
+        ]
       }
     ],
     "ejerciciosEjemplo": [
@@ -741,6 +876,11 @@
         "nombre": "Calor Latente y Calor Específico de Saturación",
         "latex": "h_{LV} = h_V - h_L = T(s_V - s_L), \\qquad u_{LV} = h_{LV} - p_{sat}(v_V - v_L), \\qquad c_{sat} = c_p - T\\left(\\frac{\\partial v}{\\partial T}\\right)_p \\frac{dp_{sat}}{dT}",
         "nota": "Para el vapor saturado del agua, c_sat,V < 0"
+      },
+      {
+        "nombre": "Masa líquida y bombas de vapor",
+        "latex": "m_L = (1-x)\\,m, \\quad \\Delta h_B = \\frac{v_l\\,\\Delta p}{\\eta_B}",
+        "nota": "Clave en problemas bifásicos y ciclos Rankine"
       }
     ],
     "sections": [
@@ -811,6 +951,20 @@
           {
             "label": "Calor específico de saturación",
             "latex": "c_{sat} = T\\left(\\frac{ds}{dT}\\right)_{sat} = c_p - T\\left(\\frac{\\partial v}{\\partial T}\\right)_p \\frac{dp_{sat}}{dT}"
+          }
+        ]
+      },
+      {
+        "title": "6.6. Guía Práctica de Tablas de Agua/Vapor para Problemas ETSIAE",
+        "content": "En todos los problemas con agua (Enero 2019, Extraordinario Junio 2024 P2, Ordinario Enero 2022 P1, Ordinario 2021 P2, Ordinario 2023) debes seguir siempre este diagnóstico de fase antes de buscar propiedades:\n1. **Identificación de la región de fase:** dada $(p, v)$ o $(p, T)$:\n   - Si $T < T_{\\text{sat}}(p)$ o $v < v_l(p)$: **líquido subenfriado** (se aproxima por líquido saturado a la misma temperatura: $u \\approx u_l(T)$, $v \\approx v_l(T)$, $s \\approx s_l(T)$, y para entalpía en bombas $h \\approx h_l(T) + v_l(p - p_{\\text{sat}})$).\n   - Si $v_l(p) \\le v \\le v_v(p)$: **mezcla bifásica (vapor húmedo)** a $T = T_{\\text{sat}}(p)$. Aquí $p$ y $T$ NO son independientes ($L = 1$ por la regla de las fases de Gibbs).\n   - Si $T > T_{\\text{sat}}(p)$ o $v > v_v(p)$: **vapor sobrecalentado** (se entra directamente a las tablas de vapor sobrecalentado con $p$ y $T$, o con $p$ y $h$/$s$).\n2. **Cálculo de masas y volúmenes en mezcla bifásica:** el título es $x = m_v / m = (v - v_l)/(v_v - v_l)$. Por tanto:\n   - **Masa de agua líquida:** $m_L = (1 - x) m$ y **volumen ocupado por el líquido:** $V_L = m_L v_l$ (clave en Enero 2019, donde dan $V_L = 0{,}1\\text{ ml}$ y $x = 0{,}8$ para hallar $m_L$ y luego $m = m_L / (1 - x)$).\n   - **Cualquier propiedad específica** ($v, u, h, s$): $y = y_l + x(y_v - y_l) = (1 - x)y_l + x y_v$.\n3. **Equipos con vapor de agua (Rankine):** en turbinas, calcula primero el estado isoentrópico de salida imponiendo $s_{2s} = s_1$ a $p_2$ (comprobando si cae dentro de la campana para sacar $x_{2s}$ o en vapor sobrecalentado) y luego $h_2 = h_1 - \\eta_T(h_1 - h_{2s})$. En bombas con líquido saturado a la entrada, $h_2 = h_1 + \\frac{v_l(p_2 - p_1)}{\\eta_B}$.",
+        "formulas": [
+          {
+            "label": "Masa líquida, volumen líquido y título en campana de saturación",
+            "latex": "x = \\frac{m_v}{m} = \\frac{v - v_l}{v_v - v_l}, \\qquad m_L = (1 - x)\\,m, \\qquad V_L = m_L\\,v_l"
+          },
+          {
+            "label": "Expansión en turbina de vapor y compresión en bomba de agua",
+            "latex": "h_2 = h_1 - \\eta_T\\,(h_1 - h_{2s})\\ \\ (s_{2s}=s_1), \\qquad h_{s,\\text{bomba}} = h_{e,\\text{bomba}} + \\frac{v_l\\,(p_s - p_e)}{\\eta_B}"
           }
         ]
       }
