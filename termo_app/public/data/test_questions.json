@@ -13,7 +13,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Un proceso es cuasiestático cuando la evolución transcurre tan lentamente frente a los tiempos característicos de relajación del sistema ($t_p \\gg \\tau_m, \\tau_t$) que el sistema pasa por una sucesión continua de estados infinitesimalmente próximos al equilibrio.",
-    "syllabusReference": "Tema 1, Sección 1.5: Propiedad, estado, proceso y tiempos de relajación (termo2017.pdf p. 10-12)."
+    "syllabusReference": "Tema 1, Sección 1.5: Propiedad, estado, proceso y tiempos de relajación (termo2017.pdf p. 10-12).",
+    "isGenerated": false
   },
   {
     "id": "t1_q2",
@@ -29,7 +30,8 @@
     ],
     "correctIndex": 3,
     "explanation": "Como $\\tau_t \\gg t_p$, el proceso ocurre demasiado rápido para que haya transferencia de calor (no da tiempo a alcanzar el atemperamiento térmico), por lo que $Q = 0$ y la evolución es adiabática. Además, $t_p \\gg \\tau_m$ asegura equilibrio mecánico.",
-    "syllabusReference": "Tema 1, Sección 1.5: Clasificación de procesos según tiempos de relajación."
+    "syllabusReference": "Tema 1, Sección 1.5: Clasificación de procesos según tiempos de relajación.",
+    "isGenerated": false
   },
   {
     "id": "t1_q3",
@@ -45,7 +47,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Al ser $t_p \\gg \\tau_t$ y tener paredes diatérmanas, el sistema se atempera instantáneamente con el entorno en cada etapa. Si la temperatura del entorno es constante, la del sistema también lo será: evolución isoterma.",
-    "syllabusReference": "Tema 1, Sección 1.4 y 1.5: Paredes diatérmanas y equilibrio térmico."
+    "syllabusReference": "Tema 1, Sección 1.4 y 1.5: Paredes diatérmanas y equilibrio térmico.",
+    "isGenerated": false
   },
   {
     "id": "t1_q4",
@@ -61,7 +64,8 @@
     ],
     "correctIndex": 0,
     "explanation": "Aunque es adiabático ($t_p \\ll \\tau_t$), al no cumplirse $t_p \\gg \\tau_t$ hay desequilibrio térmico interno (gradientes de temperatura) o disipación viscosa durante la compresión rápida. Toda evolución real con gradientes finitos o disipación es irreversible ($\\sigma > 0$, luego $S$ no permanece constante).",
-    "syllabusReference": "Tema 1, Sección 1.5.3: Procesos reversibles e irreversibles."
+    "syllabusReference": "Tema 1, Sección 1.5.3: Procesos reversibles e irreversibles.",
+    "isGenerated": false
   },
   {
     "id": "t1_q5",
@@ -77,7 +81,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Las propiedades intensivas tienen el mismo valor en cualquier porción homogénea del sistema ($p, T, \\rho$). Las extensivas son aditivas sobre los subsistemas ($V, U, H, S$). Además, el cociente de dos extensivas (p. ej. $v = V/m$) da lugar a una propiedad intensiva específica.",
-    "syllabusReference": "Tema 1, Sección 1.5: Propiedad, estado, proceso (termo2017.pdf p. 8-9)."
+    "syllabusReference": "Tema 1, Sección 1.5: Propiedad, estado, proceso (termo2017.pdf p. 8-9).",
+    "isGenerated": true
   },
   {
     "id": "t2_q1",
@@ -93,7 +98,8 @@
     ],
     "correctIndex": 1,
     "explanation": "De la ecuación de la energía interna $dU = \\sum \\delta Q_i + \\delta \\epsilon_{im} + \\delta W_d$, sustituyendo el trabajo de deformación del sistema simple compresible $\\delta W_d = -p\\,dV$ e integrando se obtiene $\\Delta U = \\sum Q_j + \\epsilon_{im} - \\int p\\,dV$.",
-    "syllabusReference": "Tema 2, Sección 2.4: Ecuación de la energía interna (teoria_termo.pdf p. 0 / termo2017.pdf p. 30)."
+    "syllabusReference": "Tema 2, Sección 2.4: Ecuación de la energía interna (teoria_termo.pdf p. 0 / termo2017.pdf p. 30).",
+    "isGenerated": false
   },
   {
     "id": "t2_q2",
@@ -109,7 +115,8 @@
     ],
     "correctIndex": 2,
     "explanation": "De la ecuación de energía mecánica $d(E_c + E_p) = \\sum \\delta W_{ext,sist} - \\delta \\epsilon_{im} - \\delta W_d$: para que $\\sum \\delta W_{ext,sist}$ coincida con $\\delta W_d = -p\\,dV + \\sum x_r\\,dX_r$ deben anularse tanto las variaciones de energía mecánica externa como la disipación interna ($\\epsilon_{im} = 0$).",
-    "syllabusReference": "Tema 2, Sección 2.3: Ecuación de la energía mecánica (teoria_termo.pdf p. 0)."
+    "syllabusReference": "Tema 2, Sección 2.3: Ecuación de la energía mecánica (teoria_termo.pdf p. 0).",
+    "isGenerated": false
   },
   {
     "id": "t2_q3",
@@ -125,7 +132,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Como $d(E_c + E_p) = 0$, la ecuación de la energía mecánica se reduce a $\\sum \\delta W_{ext,sist} = \\delta \\epsilon_{im} + \\delta W_d = \\delta \\epsilon_i - p\\,dV$.",
-    "syllabusReference": "Tema 2, Sección 2.3: Balance de energía mecánica (teoria_termo.pdf p. 0)."
+    "syllabusReference": "Tema 2, Sección 2.3: Balance de energía mecánica (teoria_termo.pdf p. 0).",
+    "isGenerated": false
   },
   {
     "id": "t2_q4",
@@ -141,7 +149,8 @@
     ],
     "correctIndex": 0,
     "explanation": "Por equilibrio mecánico del émbolo tanto al inicio como al final, $p_1 A = p_\\infty A + m_e g = p_2 A$, luego $p_2 = p_1$. Como $pV = m R_g T$ y $V_2 = 2V_1$ a presión idéntica, resulta $T_2 = 2T_1$. Además, al ser adiabático ($Q=0$), $\\Delta U_g = \\epsilon_i - \\int p\\,dV$.",
-    "syllabusReference": "Tema 2, Sección 2.4 y 2.6: Aplicaciones del Primer Principio en gases perfectos (teoria_termo.pdf p. 2)."
+    "syllabusReference": "Tema 2, Sección 2.4 y 2.6: Aplicaciones del Primer Principio en gases perfectos (teoria_termo.pdf p. 2).",
+    "isGenerated": false
   },
   {
     "id": "t2_q5",
@@ -157,7 +166,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Al aplicar el balance de energía mecánica a la interfaz de fricción: $W_{12} + W_{21} + \\epsilon^\\sigma = 0$. Con el plano fijo ($W_{21}=0$) y trabajo realizado por la fuerza de rozamiento sobre el bloque $W_{12} = -F L$, la energía disipada en la interfaz vale $\\epsilon^\\sigma = F L$, la cual calienta al conjunto bloque-plano ($Q_1 + Q_2 = FL$).",
-    "syllabusReference": "Tema 2, Sección 2.3: Disipación por fricción en interfaces (teoria_termo.pdf p. 22)."
+    "syllabusReference": "Tema 2, Sección 2.3: Disipación por fricción en interfaces (teoria_termo.pdf p. 22).",
+    "isGenerated": false
   },
   {
     "id": "t2_q6",
@@ -173,7 +183,8 @@
     ],
     "correctIndex": 0,
     "explanation": "En la interfaz de separación (sin masa ni capacidad de almacenar energía): $Q_1 + Q_2 = \\epsilon_{12}^\\sigma$ y $W_{12} + W_{21} = -\\epsilon_{12}^\\sigma$. Como la disipación mecánica es siempre no negativa ($\\epsilon_{12}^\\sigma \\ge 0$), necesariamente $Q_1 + Q_2 \\ge 0$ (si no hay disipación, $Q_1 + Q_2 = 0$).",
-    "syllabusReference": "Tema 2, Sección 2.2: Interacción térmica y mecánica entre sistemas (teoria_termo.pdf p. 36)."
+    "syllabusReference": "Tema 2, Sección 2.2: Interacción térmica y mecánica entre sistemas (teoria_termo.pdf p. 36).",
+    "isGenerated": false
   },
   {
     "id": "t3_q1",
@@ -189,7 +200,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Al ser la entropía una función de estado, $\\Delta S$ depende solo de los estados inicial y final y se calcula integrando $\\delta Q / T$ a lo largo de cualquier camino reversible que los conecte. En un proceso real se cumple $\\Delta S \\ge \\int_1^2 \\delta Q / T_{FT}$.",
-    "syllabusReference": "Tema 3, Sección 3.3: Definición de entropía (TEST-T3 preg. 1)."
+    "syllabusReference": "Tema 3, Sección 3.3: Definición de entropía (TEST-T3 preg. 1).",
+    "isGenerated": false
   },
   {
     "id": "t3_q2",
@@ -205,7 +217,8 @@
     ],
     "correctIndex": 1,
     "explanation": "La desigualdad de Clausius establece $\\sum_i \\frac{Q_i}{T_{FT,i}} \\le 0$ para todo ciclo (con $Q_i$ positivo si entra al sistema). La igualdad se da únicamente si todo el ciclo (incluyendo las transferencias de calor) es completamente reversible.",
-    "syllabusReference": "Tema 3, Sección 3.2.3: Teorema de Clausius (TEST-T3 preg. 2)."
+    "syllabusReference": "Tema 3, Sección 3.2.3: Teorema de Clausius (TEST-T3 preg. 2).",
+    "isGenerated": false
   },
   {
     "id": "t3_q3",
@@ -221,7 +234,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Por el Segundo Principio: $\\Delta S = \\sigma_p + \\frac{Q}{T_{FT}}$ con $\\sigma_p > 0$. Para lograr $\\Delta S < 0$ es obligatorio que $Q < 0$ (condición necesaria), pero no basta: además hace falta que $|Q|/T_{FT} > \\sigma_p$.",
-    "syllabusReference": "Tema 3, Sección 3.4: Balance de entropía en sistemas cerrados (TEST-T3 preg. 3 / teoria_termo p. 52)."
+    "syllabusReference": "Tema 3, Sección 3.4: Balance de entropía en sistemas cerrados (TEST-T3 preg. 3 / teoria_termo p. 52).",
+    "isGenerated": false
   },
   {
     "id": "t3_q4",
@@ -237,7 +251,8 @@
     ],
     "correctIndex": 3,
     "explanation": "El coeficiente de operación de una bomba de calor es $COP_{BC} = \\frac{|Q_H|}{|W|} = \\frac{|Q_C| + |W|}{|W|} = 1 + \\frac{|Q_C|}{|W|} > 1$ (siempre que absorba algo de calor del foco frío, $|Q_C| > 0$).",
-    "syllabusReference": "Tema 3, Sección 3.2.2: Bomba de calor y máquina frigorífica (TEST-T3 preg. 4)."
+    "syllabusReference": "Tema 3, Sección 3.2.2: Bomba de calor y máquina frigorífica (TEST-T3 preg. 4).",
+    "isGenerated": false
   },
   {
     "id": "t3_q5",
@@ -253,7 +268,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Por el teorema de Carnot, todos los ciclos reversibles entre dos mismas fuentes tienen exactamente el rendimiento de Carnot ($\\eta_C = 1 - T_2/T_1$). Cualquier ciclo con $\\eta_M < \\eta_C$ debe poseer irreversibilidades internas o externas.",
-    "syllabusReference": "Tema 3, Sección 3.2.2: Teorema de Carnot (TEST-T3 preg. 5)."
+    "syllabusReference": "Tema 3, Sección 3.2.2: Teorema de Carnot (TEST-T3 preg. 5).",
+    "isGenerated": false
   },
   {
     "id": "t3_q6",
@@ -269,7 +285,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Dado $|Q_H| = |Q_C| + |W|$, dividiendo por $|W|$ queda $COP_{BC} = COP_{MF} + 1$, de donde $COP_{MF} = COP_{BC} - 1$.",
-    "syllabusReference": "Tema 3, Sección 3.2.2: Relación entre COP de bomba y frigorífica (TEST-T3 preg. 6)."
+    "syllabusReference": "Tema 3, Sección 3.2.2: Relación entre COP de bomba y frigorífica (TEST-T3 preg. 6).",
+    "isGenerated": false
   },
   {
     "id": "t3_q7",
@@ -285,7 +302,8 @@
     ],
     "correctIndex": 3,
     "explanation": "Al expandirse adiabática y reversiblemente ($dp < 0, dS = 0$), el gas se enfría ($dT < 0$). Para un gas perfecto $dH = m c_p\\,dT$, luego $\\Delta H < 0$. El trabajo recibido por el gas es $W < 0$ y $Q = 0$.",
-    "syllabusReference": "Tema 3, Sección 3.3: Evolución isoentrópica de gas perfecto (TEST-T3 preg. 7)."
+    "syllabusReference": "Tema 3, Sección 3.3: Evolución isoentrópica de gas perfecto (TEST-T3 preg. 7).",
+    "isGenerated": false
   },
   {
     "id": "t3_q8",
@@ -301,7 +319,8 @@
     ],
     "correctIndex": 3,
     "explanation": "En una expansión ($dV > 0$) el sistema cede trabajo al exterior, luego según el criterio termodinámico el trabajo comunicado al sistema es $W = -\\int p\\,dV < 0$. Al ser isoterma de gas perfecto ($dT=0$), $\\Delta U = \\Delta H = 0$ y $Q = -W > 0$.",
-    "syllabusReference": "Tema 2 y 3: Expansión isoterma reversible (TEST-T3 preg. 8)."
+    "syllabusReference": "Tema 2 y 3: Expansión isoterma reversible (TEST-T3 preg. 8).",
+    "isGenerated": false
   },
   {
     "id": "t3_q9",
@@ -317,7 +336,8 @@
     ],
     "correctIndex": 0,
     "explanation": "Como $T_3 = T_1 = 300\\text{ K}$, $\\Delta S_{sol} = 0$. Los calores recibidos por el sólido son $Q_{12} = m c (600 - 300) = 300 mc$ desde la fuente a $600\\text{ K}$ y $Q_{23} = -300 mc$ hacia el ambiente a $300\\text{ K}$. Así: $\\sigma_p = -\\frac{300 mc}{600} - \\frac{-300 mc}{300} = -0.5 mc + mc = 0,5\\,mc$.",
-    "syllabusReference": "Tema 3, Sección 3.4: Producción de entropía en intercambio térmico con fuentes (TEST-T3 preg. 9)."
+    "syllabusReference": "Tema 3, Sección 3.4: Producción de entropía en intercambio térmico con fuentes (TEST-T3 preg. 9).",
+    "isGenerated": false
   },
   {
     "id": "t3_q10",
@@ -333,7 +353,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Por el 1º Principio ($Q=0$): $m w = m c_L (T_2 - T_1) \\implies T_2/T_1 = 1 + w/(c_L T_1)$. Al ser adiabático, $\\sigma_p = \\Delta S = m c_L \\ln(T_2/T_1) = m c_L \\ln[1 + w/(c_L T_1)]$.",
-    "syllabusReference": "Tema 3, Sección 3.4: Compresión disipativa de líquidos incompresibles (TEST-T3 preg. 10)."
+    "syllabusReference": "Tema 3, Sección 3.4: Compresión disipativa de líquidos incompresibles (TEST-T3 preg. 10).",
+    "isGenerated": false
   },
   {
     "id": "t3_q11",
@@ -349,7 +370,8 @@
     ],
     "correctIndex": 1,
     "explanation": "De la relación de Gibbs $T\\,ds = dh - v\\,dp$: al ser adiabático y reversible ($ds = 0$), resulta inmediatamente $dh = v_L\\,dp$ (y como $V$ es constante y no hay disipación, $dT=0$).",
-    "syllabusReference": "Tema 3, Sección 3.3: Ecuaciones $T\\,ds$ en sustancias incompresibles (TEST-T3 preg. 11)."
+    "syllabusReference": "Tema 3, Sección 3.3: Ecuaciones $T\\,ds$ en sustancias incompresibles (TEST-T3 preg. 11).",
+    "isGenerated": false
   },
   {
     "id": "t3_q12",
@@ -365,7 +387,8 @@
     ],
     "correctIndex": 0,
     "explanation": "Al ser el líquido incompresible ($dV = 0$), el desplazamiento del émbolo es nulo y no hay trabajo de deformación ($W = -\\int p\\,dV = 0$). Con $Q=0$ y $W=0$, $\\Delta U = m c_L(T_2 - T_1) = 0 \\implies T_2 = T_1$ y $\\sigma = \\Delta S = 0$.",
-    "syllabusReference": "Tema 2 y 3: Modelo de sustancia incompresible (TEST-T3 preg. 12-14)."
+    "syllabusReference": "Tema 2 y 3: Modelo de sustancia incompresible (TEST-T3 preg. 12-14).",
+    "isGenerated": false
   },
   {
     "id": "t3_q13",
@@ -381,7 +404,8 @@
     ],
     "correctIndex": 2,
     "explanation": "El calor que entra al sólido es $Q = m c (T_2 - T_1)$ desde la fuente a $T_2$. Entonces $\\sigma_p = \\Delta S - \\frac{Q}{T_2} = m c \\ln\\frac{T_2}{T_1} - \\frac{m c(T_2 - T_1)}{T_2} = m c \\left[ \\ln\\frac{T_2}{T_1} + \\frac{T_1}{T_2} - 1 \\right]$.",
-    "syllabusReference": "Tema 3, Sección 3.4: Irreversibilidad por transferencia de calor con salto finito (TEST-T3 preg. 18)."
+    "syllabusReference": "Tema 3, Sección 3.4: Irreversibilidad por transferencia de calor con salto finito (TEST-T3 preg. 18).",
+    "isGenerated": false
   },
   {
     "id": "t3_q14",
@@ -397,7 +421,8 @@
     ],
     "correctIndex": 0,
     "explanation": "Ambos sólidos tienen la misma capacidad calorífica total $C = m c = (2m)(c/2)$. Por equilibrio térmico adiabático: $T_f = \\frac{T_1 + T_2}{2}$. Como $Q_{ext}=0$, $\\sigma_p = \\Delta S_1 + \\Delta S_2 = m c \\ln\\frac{T_f}{T_1} + m c \\ln\\frac{T_f}{T_2} = m c \\ln\\left[\\frac{(T_1+T_2)^2}{4 T_1 T_2}\\right]$.",
-    "syllabusReference": "Tema 3, Sección 3.4: Equilibrio térmico entre dos sólidos aislados (TEST-T3 preg. 19)."
+    "syllabusReference": "Tema 3, Sección 3.4: Equilibrio térmico entre dos sólidos aislados (TEST-T3 preg. 19).",
+    "isGenerated": false
   },
   {
     "id": "t3_q15",
@@ -413,7 +438,8 @@
     ],
     "correctIndex": 2,
     "explanation": "En régimen estacionario $dS/dt = 0$, luego $\\dot{\\sigma}_p = \\frac{\\dot{Q}}{T_{frio}} - \\frac{\\dot{Q}}{T_{cal}} = \\frac{1200}{300} - \\frac{1200}{400} = 4 - 3 = 1\\text{ W/K}$. La irreversibilidad es $\\dot{I} = T_\\infty \\dot{\\sigma}_p = 300\\text{ K} \\cdot 1\\text{ W/K} = 300\\text{ W}$.",
-    "syllabusReference": "Tema 3, Sección 3.5: Irreversibilidad y teorema de Gouy-Stodola (TEST-T3 preg. 23)."
+    "syllabusReference": "Tema 3, Sección 3.5: Irreversibilidad y teorema de Gouy-Stodola (TEST-T3 preg. 23).",
+    "isGenerated": false
   },
   {
     "id": "t3_q16",
@@ -429,7 +455,8 @@
     ],
     "correctIndex": 2,
     "explanation": "El calor absorbido es $\\dot{Q}_1 = \\dot{W}/\\eta = 1125/0.30 = 3750\\text{ W}$. El rendimiento máximo (Carnot) es $\\eta_{max} = 1 - 300/900 = 2/3$. Por tanto $\\dot{W}_{max} = \\eta_{max} \\dot{Q}_1 = (2/3) \\cdot 3750 = 2500\\text{ W}$. La irreversibilidad es $2500 - 1125 = 1375\\text{ W}$.",
-    "syllabusReference": "Tema 3, Sección 3.2 y 3.5: Trabajo máximo e irreversibilidad en motores (TEST-T3 preg. 25)."
+    "syllabusReference": "Tema 3, Sección 3.2 y 3.5: Trabajo máximo e irreversibilidad en motores (TEST-T3 preg. 25).",
+    "isGenerated": false
   },
   {
     "id": "t3_q17",
@@ -445,7 +472,8 @@
     ],
     "correctIndex": 3,
     "explanation": "El COP real es $180/120 = 1.5$. El COP de Carnot máximo es $COP_{max} = \\frac{T_C}{T_H - T_C} = \\frac{280}{300 - 280} = 14$. Por tanto, con $120\\text{ W}$ de potencia consumida, el calor máximo extraíble sería $\\dot{Q}_{C,max} = 14 \\cdot 120 = 1680\\text{ W}$.",
-    "syllabusReference": "Tema 3, Sección 3.2.2: Rendimiento máximo de máquinas frigoríficas (TEST-T3 preg. 30)."
+    "syllabusReference": "Tema 3, Sección 3.2.2: Rendimiento máximo de máquinas frigoríficas (TEST-T3 preg. 30).",
+    "isGenerated": false
   },
   {
     "id": "t3_q18",
@@ -461,7 +489,8 @@
     ],
     "correctIndex": 0,
     "explanation": "Para extraer el trabajo máximo, el proceso debe ser reversible y adiabático ($\\Delta S = 0$): $m c \\ln\\frac{T_f}{T} + m c \\ln\\frac{T_f}{2T} + m c \\ln\\frac{T_f}{4T} = m c \\ln\\frac{T_f^3}{8T^3} = 0 \\implies T_f^3 = 8 T^3 \\implies T_f = 2T$. El trabajo recibido será $W = m c (3 T_f - 7T) = -m c T$ (se extrae $m c T$).",
-    "syllabusReference": "Tema 3, Sección 3.5: Trabajo máximo extraíble de sistemas finitos (TEST-T3 preg. 32)."
+    "syllabusReference": "Tema 3, Sección 3.5: Trabajo máximo extraíble de sistemas finitos (TEST-T3 preg. 32).",
+    "isGenerated": false
   },
   {
     "id": "t4_q1",
@@ -477,7 +506,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Por definición de entalpía de remanso $h_0 = h + w^2/2$, para gas perfecto $T_0 = T + \\frac{w^2}{2 c_p}$. La presión de remanso es la que se alcanza tras frenado isoentrópico hasta $w=0$, cumpliendo $p_0/p = (T_0/T)^{\\frac{\\gamma}{\\gamma-1}}$.",
-    "syllabusReference": "Tema 4, Sección 4.3: Magnitudes de remanso (TEST-T4 preg. 1)."
+    "syllabusReference": "Tema 4, Sección 4.3: Magnitudes de remanso (TEST-T4 preg. 1).",
+    "isGenerated": false
   },
   {
     "id": "t4_q2",
@@ -493,7 +523,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Como $a^2 = \\gamma R T$ y $c_p = \\frac{\\gamma R}{\\gamma-1}$, se sustituye $w^2 = M^2 \\gamma R T$ en $T_0 = T + \\frac{w^2}{2 c_p}$, obteniéndose $T_0 = T \\left(1 + \\frac{\\gamma-1}{2} M^2\\right)$.",
-    "syllabusReference": "Tema 4, Sección 4.3: Temperatura de remanso en función del Mach (TEST-T4 preg. 2)."
+    "syllabusReference": "Tema 4, Sección 4.3: Temperatura de remanso en función del Mach (TEST-T4 preg. 2).",
+    "isGenerated": false
   },
   {
     "id": "t4_q3",
@@ -509,7 +540,8 @@
     ],
     "correctIndex": 3,
     "explanation": "Sustituyendo $T_0/T = 1 + \\frac{\\gamma-1}{2} M^2$ en la relación isentrópica $p_0/p = (T_0/T)^{\\frac{\\gamma}{\\gamma-1}}$, se obtiene directamente la expresión de la opción d).",
-    "syllabusReference": "Tema 4, Sección 4.3: Presión de remanso y número de Mach (TEST-T4 preg. 3)."
+    "syllabusReference": "Tema 4, Sección 4.3: Presión de remanso y número de Mach (TEST-T4 preg. 3).",
+    "isGenerated": false
   },
   {
     "id": "t4_q4",
@@ -525,7 +557,8 @@
     ],
     "correctIndex": 1,
     "explanation": "El difusor convierte energía cinética en presión estática ($w_2 < w_1 \\implies p_2 > p_1$). Por definición del rendimiento del difusor desde las condiciones estáticas de entrada $(T_1, p_1)$ hasta remanso a salida $(T_{02}, p_{02})$, resulta la relación de la opción b) (y como es adiabático y sin trabajo, $T_{02} = T_{01}$).",
-    "syllabusReference": "Tema 4, Sección 4.4: Difusores subsónicos y supersónicos (TEST-T4 preg. 4-5)."
+    "syllabusReference": "Tema 4, Sección 4.4: Difusores subsónicos y supersónicos (TEST-T4 preg. 4-5).",
+    "isGenerated": false
   },
   {
     "id": "t4_q5",
@@ -541,7 +574,8 @@
     ],
     "correctIndex": 0,
     "explanation": "El rendimiento adiabático de la turbina es $\\eta = \\frac{T_{01} - T_{02}}{T_{01} - T_{02s}} = \\frac{1 - T_{02}/T_{01}}{1 - (p_{02}/p_{01})^{\\frac{\\gamma-1}{\\gamma}}}$. Despejando $p_{02}/p_{01}$ resulta directamente la expresión de la opción a).",
-    "syllabusReference": "Tema 4, Sección 4.4: Turbinas adiabáticas (TEST-T4 preg. 6)."
+    "syllabusReference": "Tema 4, Sección 4.4: Turbinas adiabáticas (TEST-T4 preg. 6).",
+    "isGenerated": false
   },
   {
     "id": "t4_q6",
@@ -557,7 +591,8 @@
     ],
     "correctIndex": 1,
     "explanation": "En un compresor $\\eta = \\frac{T_{02s} - T_{01}}{T_{02} - T_{01}} = \\frac{(p_{02}/p_{01})^{\\frac{\\gamma-1}{\\gamma}} - 1}{T_{02}/T_{01} - 1}$. Despejando $p_{02}/p_{01}$ aparece la multiplicación por $\\eta$ con exponente positivo $\\frac{\\gamma}{\\gamma-1}$ (opción b).",
-    "syllabusReference": "Tema 4, Sección 4.4: Compresores adiabáticos (TEST-T4 preg. 7)."
+    "syllabusReference": "Tema 4, Sección 4.4: Compresores adiabáticos (TEST-T4 preg. 7).",
+    "isGenerated": false
   },
   {
     "id": "t4_q7",
@@ -573,7 +608,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Una tobera acelera el fluido ($w_2 > w_1$) a costa de disminuir su presión estática ($p_1 > p_2$) y entalpía estática. Si es adiabática $T_{01} = T_{02}$, y si además es isoentrópica se verifica $p_{01} = p_{02}$ y $T_{01}/T_2 = (p_{01}/p_2)^{\\frac{\\gamma-1}{\\gamma}}$.",
-    "syllabusReference": "Tema 4, Sección 4.4: Toberas propulsivas (TEST-T4 preg. 8-9)."
+    "syllabusReference": "Tema 4, Sección 4.4: Toberas propulsivas (TEST-T4 preg. 8-9).",
+    "isGenerated": false
   },
   {
     "id": "t4_q8",
@@ -589,7 +625,8 @@
     ],
     "correctIndex": 1,
     "explanation": "En flujo isoentrópico incompresible $dh_s = v\\,dp = \\Delta p/\\rho_L$. Así $\\eta_B = \\frac{\\Delta p/\\rho_L}{h_2 - h_1}$. Como $\\Delta h = c_L \\Delta T + \\Delta p / \\rho_L = \\frac{\\Delta p}{\\rho_L \\eta_B}$, despejando resulta $\\Delta T = \\frac{\\Delta p}{\\rho_L c_L}\\left(\\frac{1}{\\eta_B} - 1\\right)$.",
-    "syllabusReference": "Tema 4, Sección 4.4: Bombas hidráulicas (TEST-T4 preg. 10-11)."
+    "syllabusReference": "Tema 4, Sección 4.4: Bombas hidráulicas (TEST-T4 preg. 10-11).",
+    "isGenerated": false
   },
   {
     "id": "t4_q9",
@@ -605,7 +642,8 @@
     ],
     "correctIndex": 0,
     "explanation": "Como es adiabático sin trabajo ($T_{02} = T_{01}$), el balance de entropía da $\\dot{\\sigma} = \\dot{m}(s_2 - s_1) = \\dot{m}\\left(c_p \\ln\\frac{T_{02}}{T_{01}} - R_g \\ln\\frac{p_{02}}{p_{01}}\\right) = -\\dot{m} R_g \\ln\\frac{p_{02}}{p_{01}}$. Usando $R_g = c_p \\frac{\\gamma-1}{\\gamma}$ y despejando se obtiene la opción a).",
-    "syllabusReference": "Tema 4, Sección 4.3 y 4.4: Pérdida de presión de remanso por irreversibilidad (TEST-T4 preg. 12)."
+    "syllabusReference": "Tema 4, Sección 4.3 y 4.4: Pérdida de presión de remanso por irreversibilidad (TEST-T4 preg. 12).",
+    "isGenerated": false
   },
   {
     "id": "t4_q10",
@@ -621,7 +659,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Del balance de energía mecánica en volumen de control: $w_{eje} = \\Delta e_m + \\int_1^2 v\\,dp + \\dot{\\epsilon}/\\dot{m}$, de donde $\\dot{\\epsilon}/\\dot{m} = w - \\int_1^2 v\\,dp - \\Delta e_m$. Integrando $v = K p^{-1/n} R_g$ en un politrópico resulta $\\int_1^2 v\\,dp = \\frac{n}{n-1} R_g (T_2 - T_1) = R_g \\frac{T_2-T_1}{\\ln(p_2/p_1)} \\ln(T_2/T_1)$.",
-    "syllabusReference": "Tema 4, Sección 4.2: Balance de energía mecánica en flujos estacionarios (TEST-T4 preg. 13-14)."
+    "syllabusReference": "Tema 4, Sección 4.2: Balance de energía mecánica en flujos estacionarios (TEST-T4 preg. 13-14).",
+    "isGenerated": false
   },
   {
     "id": "t4_q11",
@@ -637,7 +676,8 @@
     ],
     "correctIndex": 2,
     "explanation": "En el tubo de corriente estacionario, adiabático e isoentrópico, se conservan $T_0$ y $p_0$: $T_\\infty + \\frac{w_\\infty^2}{2 c_p} = T_1 + \\frac{w_1^2}{2 c_p}$. Como $w_1 > w_\\infty$, necesariamente $T_1 < T_\\infty$ y por la relación isoentrópica, $p_1 < p_\\infty$.",
-    "syllabusReference": "Tema 4, Sección 4.3: Tubo de corriente y admisión en motores aeronáuticos (TEST-T4 preg. 17)."
+    "syllabusReference": "Tema 4, Sección 4.3: Tubo de corriente y admisión en motores aeronáuticos (TEST-T4 preg. 17).",
+    "isGenerated": false
   },
   {
     "id": "t5_q1",
@@ -653,7 +693,8 @@
     ],
     "correctIndex": 1,
     "explanation": "A presiones suficientemente bajas ($p \\to 0$), el volumen específico crece indefinidamente; las moléculas están tan alejadas que tanto su covolumen propio $b$ como las atracciones intermoleculares $a/v^2$ son despreciables, tendiendo todo gas real a gas ideal ($Z \\to 1$).",
-    "syllabusReference": "Tema 5, Sección 5.1.2: Factor de compresibilidad (termo2017.pdf p. 116)."
+    "syllabusReference": "Tema 5, Sección 5.1.2: Factor de compresibilidad (termo2017.pdf p. 116).",
+    "isGenerated": true
   },
   {
     "id": "t5_q2",
@@ -669,7 +710,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Van der Waals corrige la ecuación de gas ideal restando al volumen el covolumen $b$ (espacio impenetrable de las moléculas) y sumando a la presión el término atractivo $a/v^2$ (presión interna de cohesión). En el punto crítico se cumple $Z_c = 3/8 = 0.375$.",
-    "syllabusReference": "Tema 5, Sección 5.1.1: Ecuación térmica de Van der Waals (termo2017.pdf p. 115)."
+    "syllabusReference": "Tema 5, Sección 5.1.1: Ecuación térmica de Van der Waals (termo2017.pdf p. 115).",
+    "isGenerated": true
   },
   {
     "id": "t5_q3",
@@ -685,7 +727,8 @@
     ],
     "correctIndex": 0,
     "explanation": "Partiendo de la diferencial exacta de la energía libre de Helmholtz $dF = -S\\,dT - p\\,dV$, al igualar las derivadas cruzadas de Schwarz resulta $\\left(\\frac{\\partial (-S)}{\\partial V}\\right)_T = \\left(\\frac{\\partial (-p)}{\\partial T}\\right)_V \\implies \\left(\\frac{\\partial S}{\\partial V}\\right)_T = \\left(\\frac{\\partial p}{\\partial T}\\right)_V$.",
-    "syllabusReference": "Tema 5, Sección 5.2: Potenciales termodinámicos y relaciones de Maxwell (termo2017.pdf p. 124-127)."
+    "syllabusReference": "Tema 5, Sección 5.2: Potenciales termodinámicos y relaciones de Maxwell (termo2017.pdf p. 124-127).",
+    "isGenerated": true
   },
   {
     "id": "t5_q4",
@@ -701,7 +744,8 @@
     ],
     "correctIndex": 1,
     "explanation": "De $du = T\\,ds - p\\,dv$, derivando respecto a $v$ a $T$ constante y aplicando la relación de Maxwell $(\\partial s/\\partial v)_T = (\\partial p/\\partial T)_v$, resulta $\\left(\\frac{\\partial u}{\\partial v}\\right)_T = T\\left(\\frac{\\partial p}{\\partial T}\\right)_v - p$. Para un gas ideal esto da cero (ley de Joule).",
-    "syllabusReference": "Tema 5, Sección 5.3: Ecuaciones energéticas y entálpicas generales (termo2017.pdf p. 128)."
+    "syllabusReference": "Tema 5, Sección 5.3: Ecuaciones energéticas y entálpicas generales (termo2017.pdf p. 128).",
+    "isGenerated": true
   },
   {
     "id": "t6_q1",
@@ -717,7 +761,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Según la regla de las fases de Gibbs ($L = C - F + 2$), para una sustancia pura ($C=1$) con dos fases coexistentes ($F=2$), solo existe un grado de libertad ($L = 1$). Por tanto, dentro de la campana $T$ y $p$ no son independientes. Cualquier propiedad específica se calcula como $y = y_L + x(y_V - y_L)$ con $0 \\le x \\le 1$.",
-    "syllabusReference": "Tema 6, Sección 6.2: Equilibrio de fases y regla de Gibbs (termo2017.pdf p. 150-165)."
+    "syllabusReference": "Tema 6, Sección 6.2: Equilibrio de fases y regla de Gibbs (termo2017.pdf p. 150-165).",
+    "isGenerated": true
   },
   {
     "id": "t6_q2",
@@ -733,7 +778,8 @@
     ],
     "correctIndex": 0,
     "explanation": "A lo largo de la curva de saturación se igualan los potenciales químicos (entalpía libre específica) de ambas fases: $dg_1 = dg_2 \\implies -s_1\\,dT + v_1\\,dp = -s_2\\,dT + v_2\\,dp$, luego $\\frac{dp}{dT} = \\frac{\\Delta s}{\\Delta v} = \\frac{\\Delta h}{T\\,\\Delta v}$.",
-    "syllabusReference": "Tema 6, Sección 6.3: Ecuación de Clapeyron y Clausius-Clapeyron (termo2017.pdf p. 170)."
+    "syllabusReference": "Tema 6, Sección 6.3: Ecuación de Clapeyron y Clausius-Clapeyron (termo2017.pdf p. 170).",
+    "isGenerated": true
   },
   {
     "id": "t6_q3",
@@ -749,7 +795,8 @@
     ],
     "correctIndex": 1,
     "explanation": "El título de vapor es $x = m_v / m_w$, por lo que la fracción másica líquida es $1 - x = 1 - 0,867 = 0,133$. Multiplicando por la masa total: $m_L = (1 - x) m_w = 0,133 \\cdot 5,2\\text{ g} = 0,692\\text{ g}$ (idéntico al apartado b del Extraordinario Junio 2024).",
-    "syllabusReference": "Tema 6, Sección 6.2: Título de vapor y regla de la palanca."
+    "syllabusReference": "Tema 6, Sección 6.2: Título de vapor y regla de la palanca.",
+    "isGenerated": true
   },
   {
     "id": "ord2021_q1",
@@ -765,7 +812,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Para un gas perfecto a presión constante ($p_2 = p_1$), $\\Delta s = c_p \\ln(T_2/T_1) - R_g \\ln(p_2/p_1) = c_p \\ln(T_2/T_1)$. Como la corriente se enfría ($T_2 < T_1$), $\\ln(T_2/T_1) < 0$, luego su entropía específica disminuye.",
-    "syllabusReference": "Tema 3 · Cálculo de variaciones de entropía en gases perfectos"
+    "syllabusReference": "Tema 3 · Cálculo de variaciones de entropía en gases perfectos",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q2",
@@ -781,7 +829,8 @@
     ],
     "correctIndex": 0,
     "explanation": "$T_H = 300\\text{ K}$, $T_C = 240\\text{ K}$. Como $\\text{COP}_{BC} = Q_H / W = 2$, entonces $Q_H = 2W$ y $Q_C = Q_H - W = W = 1{,}8\\text{ kJ}$, luego $Q_H = 3{,}6\\text{ kJ}$. Así $\\sigma_p = Q_H/T_H - Q_C/T_C = 3600/300 - 1800/240 = 12 - 7{,}5 = 4{,}5\\text{ J/K}$.",
-    "syllabusReference": "Tema 3 · Bombas de calor y generación de entropía en ciclos"
+    "syllabusReference": "Tema 3 · Bombas de calor y generación de entropía en ciclos",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q3",
@@ -797,7 +846,8 @@
     ],
     "correctIndex": 1,
     "explanation": "De $dh = T\\,ds + v\\,dp$: $T = (\\partial h/\\partial s)_p = 2csp \\Rightarrow s = T/(2cp)$, y $v = (\\partial h/\\partial p)_s = cs^2 = c\\,(T/(2cp))^2 = T^2/(4cp)$.",
-    "syllabusReference": "Tema 5 · Ecuación fundamental en representación entálpica $h(s,p)$"
+    "syllabusReference": "Tema 5 · Ecuación fundamental en representación entálpica $h(s,p)$",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q4",
@@ -813,7 +863,8 @@
     ],
     "correctIndex": 3,
     "explanation": "En un proceso isotermo ($dT = 0$), $dh = \\left[v - T(\\partial v/\\partial T)_p\\right]dp$. Como $v = RT/p - a/T$, $(\\partial v/\\partial T)_p = R/p + a/T^2$, luego $v - T(\\partial v/\\partial T)_p = -2a/T$. Integrando a $T$ constante: $h_2 - h_1 = -\\frac{2a}{T}(p_2 - p_1)$.",
-    "syllabusReference": "Tema 5 · Variación de entalpía en gases reales ($dh$)"
+    "syllabusReference": "Tema 5 · Variación de entalpía en gases reales ($dh$)",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q5",
@@ -829,7 +880,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Por el Primer Principio con $Q = 0$: $W = \\Delta U = m c_v (T_2 - T_1)$. Usando $c_v = R_g / (\\gamma - 1)$ y $pV = m R_g T$, resulta $W = \\frac{p_2 V_2 - p_1 V_1}{\\gamma - 1}$ (con criterio termodinámico $Q + W = \\Delta U$).",
-    "syllabusReference": "Tema 2 · Primer Principio en procesos adiabáticos de gas perfecto"
+    "syllabusReference": "Tema 2 · Primer Principio en procesos adiabáticos de gas perfecto",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q6",
@@ -845,7 +897,8 @@
     ],
     "correctIndex": 1,
     "explanation": "En el modelo biparamétrico de estados correspondientes, todos los fluidos con las mismas dos variables reducidas (por ejemplo $p_r = p/p_c$ y $T_r = T/T_c$) presentan el mismo factor de compresibilidad $Z$ y la misma tercera variable reducida $v_r$.",
-    "syllabusReference": "Tema 5 · Principio de los estados correspondientes"
+    "syllabusReference": "Tema 5 · Principio de los estados correspondientes",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q7",
@@ -861,7 +914,8 @@
     ],
     "correctIndex": 1,
     "explanation": "A $U$ y $V$ constantes (sistema aislado), el equilibrio estable corresponde al máximo de entropía: cualquier variación virtual compatible con las ligaduras verifica $\\delta S < 0$.",
-    "syllabusReference": "Tema 5 · Criterios de equilibrio y estabilidad"
+    "syllabusReference": "Tema 5 · Criterios de equilibrio y estabilidad",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q8",
@@ -877,7 +931,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Para que el proceso sea adiabático hace falta que transcurra mucho más rápido que el tiempo térmico: $\\tau_P \\ll \\tau_T \\Rightarrow \\frac{mc}{KL} \\ll \\frac{mc}{Kd} \\Rightarrow L \\gg d$.",
-    "syllabusReference": "Tema 1 · Tiempos de relajación y procesos adiabáticos"
+    "syllabusReference": "Tema 1 · Tiempos de relajación y procesos adiabáticos",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q9",
@@ -893,7 +948,8 @@
     ],
     "correctIndex": 2,
     "explanation": "$n = 20 / 41{,}5 \\approx 0{,}4819\\text{ mol}$, $T = 300\\text{ K}$, $V = 0{,}003\\text{ m}^3$. La presión absoluta es $p = n R_u T / V \\approx 0{,}4819 \\cdot 8{,}314 \\cdot 300 / 0{,}003 \\approx 400\\text{ kPa}$. Como el manómetro mide presión relativa ($p - p_{amb}$), marca $400 - 100 = 300\\text{ kPa}$.",
-    "syllabusReference": "Tema 1 · Presión absoluta vs manométrica"
+    "syllabusReference": "Tema 1 · Presión absoluta vs manométrica",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q10",
@@ -909,7 +965,8 @@
     ],
     "correctIndex": 3,
     "explanation": "Cuando el volumen de control se deforma o tiene contorno móvil con velocidad $\\vec{w}_c$, aparece el término adicional $-\\int_{\\partial VC} p\\,(\\vec{n}\\cdot\\vec{w}_c)\\,dA$, que lleva signo negativo tanto en entradas como en salidas.",
-    "syllabusReference": "Tema 4 · Balance de energía en volumen de control deformable"
+    "syllabusReference": "Tema 4 · Balance de energía en volumen de control deformable",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q11",
@@ -925,7 +982,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Para un gas de Van der Waals, $u(T, v) = u_0(T) - a/v$. Al ser un proceso isotermo ($T_2 = T_1$), la parte dependiente de $T$ se cancela y queda $\\Delta U = m(u_2 - u_1) = m(-a/v_2 + a/v_1) = m a (1/v_1 - 1/v_2)$.",
-    "syllabusReference": "Tema 5 · Energía interna del gas de Van der Waals"
+    "syllabusReference": "Tema 5 · Energía interna del gas de Van der Waals",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q12",
@@ -941,7 +999,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Sistema sólido adiabático sin trabajo exterior neto ($Q=0, W=0$): $\\Delta E_c + \\Delta U = 0 \\Rightarrow -\\frac{1}{2} m w_0^2 + m c \\Delta T = 0 \\Rightarrow w_0 = \\sqrt{2 c \\Delta T}$.",
-    "syllabusReference": "Tema 2 · Conservación de energía con fricción interna"
+    "syllabusReference": "Tema 2 · Conservación de energía con fricción interna",
+    "isGenerated": false
   },
   {
     "id": "ord2021_q13",
@@ -957,7 +1016,8 @@
     ],
     "correctIndex": 0,
     "explanation": "En una válvula no hay trabajo ni calor ($\\dot{Q}=0, \\dot{W}=0$) en régimen estacionario, por lo que $h_{t1} = h_{t2}$ (proceso isoentálpico, con caída de presión por irreversibilidad).",
-    "syllabusReference": "Tema 4 · Dispositivos estacionarios: válvulas de estrangulamiento"
+    "syllabusReference": "Tema 4 · Dispositivos estacionarios: válvulas de estrangulamiento",
+    "isGenerated": false
   },
   {
     "id": "t5_hard_1",
@@ -973,7 +1033,8 @@
     ],
     "correctIndex": 0,
     "explanation": "Al calcular $\\left(\\frac{\\partial u}{\\partial v}\\right)_T = T\\left(\\frac{\\partial p}{\\partial T}\\right)_v - p = T\\frac{R_g}{v-b} - p = 0$, resulta que $u = u(T)$ y en un proceso isotermo $\\Delta u = 0$. Sin embargo, $h = u + pv = u(T) + R_g T + b p$, luego a $T$ constante $\\Delta h = b(p_2 - p_1) \\neq 0$.",
-    "syllabusReference": "Tema 5 · Secciones 5.3 y 5.5 (Gas con covolumen puro)"
+    "syllabusReference": "Tema 5 · Secciones 5.3 y 5.5 (Gas con covolumen puro)",
+    "isGenerated": true
   },
   {
     "id": "t5_hard_2",
@@ -989,7 +1050,8 @@
     ],
     "correctIndex": 1,
     "explanation": "De la relación general $c_p - c_v = -T \\frac{(\\partial p/\\partial T)_v^2}{(\\partial p/\\partial v)_T}$: con $(\\partial p/\\partial T)_v = \\frac{R_g}{v-b}$ y $(\\partial p/\\partial v)_T = -\\frac{R_g T}{(v-b)^2} + \\frac{2a}{v^3}$, dividiendo y simplificando se obtiene $c_p - c_v = \\frac{R_g}{1 - \\frac{2a(v-b)^2}{R_g T v^3}}$. Obsérvese que tiende a $\\infty$ en el punto crítico.",
-    "syllabusReference": "Tema 5 · Sección 5.4 (Relación generalizada $c_p - c_v$)"
+    "syllabusReference": "Tema 5 · Sección 5.4 (Relación generalizada $c_p - c_v$)",
+    "isGenerated": true
   },
   {
     "id": "t5_hard_3",
@@ -1005,7 +1067,8 @@
     ],
     "correctIndex": 2,
     "explanation": "En un estrangulamiento $dp \\lt 0$, luego $dT = \\mu_{JT}\\,dp \\lt 0$ exige $\\mu_{JT} > 0$. Como $\\alpha = \\frac{1}{v}(\\partial v/\\partial T)_p$, se tiene $\\mu_{JT} = \\frac{v}{c_p}(T\\alpha - 1) > 0 \\iff T\\alpha > 1$ (interior de la curva de inversión). Para un gas ideal $T\\alpha = 1 \\Rightarrow \\mu_{JT} = 0$.",
-    "syllabusReference": "Tema 5 · Sección 5.4 (Coeficiente y curva de inversión de Joule-Thomson)"
+    "syllabusReference": "Tema 5 · Sección 5.4 (Coeficiente y curva de inversión de Joule-Thomson)",
+    "isGenerated": true
   },
   {
     "id": "t5_hard_4",
@@ -1021,7 +1084,8 @@
     ],
     "correctIndex": 0,
     "explanation": "De $df = -s\\,dT - p\\,dv$ obtenemos $s = -(\\partial f/\\partial T)_v = c(1 + \\ln T) + R_g\\ln(v-b)$. Sustituyendo en $u = f + Ts$ se cancelan los términos logarítmicos y resulta $u(T, v) = c T - \\frac{a}{v}$ (la energía interna del gas de Van der Waals).",
-    "syllabusReference": "Tema 5 · Secciones 5.2 y 5.5 (Potencial de Helmholtz $f(T,v)$)"
+    "syllabusReference": "Tema 5 · Secciones 5.2 y 5.5 (Potencial de Helmholtz $f(T,v)$)",
+    "isGenerated": true
   },
   {
     "id": "t5_hard_5",
@@ -1037,7 +1101,8 @@
     ],
     "correctIndex": 1,
     "explanation": "La pendiente inicial de la isoterma en el diagrama $Z$-$p$ es $(\\partial Z/\\partial p)_{T, p\\to 0} = B(T)$. La temperatura de Boyle anula el segundo coeficiente del virial: $B(T_B) = 0 \\implies b_0 - \\frac{a_0}{T_B^2} = 0 \\implies T_B = \\sqrt{\\frac{a_0}{b_0}}$.",
-    "syllabusReference": "Tema 5 · Sección 5.1 (Ecuación del virial y temperatura de Boyle)"
+    "syllabusReference": "Tema 5 · Sección 5.1 (Ecuación del virial y temperatura de Boyle)",
+    "isGenerated": true
   },
   {
     "id": "t5_hard_6",
@@ -1053,7 +1118,8 @@
     ],
     "correctIndex": 1,
     "explanation": "De $ds = \\frac{c_p}{T}dT - \\left(\\frac{\\partial v}{\\partial T}\\right)_p dp$, aplicando la igualdad de derivadas cruzadas de Schwarz (diferencial exacta): $\\frac{1}{T}\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p \\implies \\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -T\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p$.",
-    "syllabusReference": "Tema 5 · Sección 5.4 (Dependencia de $c_p$ con la presión)"
+    "syllabusReference": "Tema 5 · Sección 5.4 (Dependencia de $c_p$ con la presión)",
+    "isGenerated": true
   },
   {
     "id": "t5_hard_7",
@@ -1069,7 +1135,8 @@
     ],
     "correctIndex": 2,
     "explanation": "Despejando $v = \\frac{R_g T}{p} - \\frac{a}{T}$: $\\left(\\frac{\\partial v}{\\partial T}\\right)_p = \\frac{R_g}{p} + \\frac{a}{T^2}$, y derivando de nuevo $\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p = -\\frac{2a}{T^3}$. Por tanto, $\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -T\\left(-\\frac{2a}{T^3}\\right) = +\\frac{2a}{T^2}$.",
-    "syllabusReference": "Tema 5 · Secciones 5.4 y 5.5 (Aplicación a ecuaciones viriales de examen)"
+    "syllabusReference": "Tema 5 · Secciones 5.4 y 5.5 (Aplicación a ecuaciones viriales de examen)",
+    "isGenerated": true
   },
   {
     "id": "t5_hard_8",
@@ -1085,7 +1152,8 @@
     ],
     "correctIndex": 0,
     "explanation": "De las relaciones de Maxwell y el teorema de la cadena se demuestra que $\\frac{\\kappa_T}{\\kappa_s} = \\frac{c_p}{c_v} = \\gamma \\ge 1$ y $\\kappa_T - \\kappa_s = \\frac{T v \\alpha^2}{c_p} \\ge 0$. Físicamente, al comprimir adiabáticamente la sustancia se calienta y ofrece mayor resistencia que a $T$ constante, luego $\\kappa_s \\le \\kappa_T$.",
-    "syllabusReference": "Tema 5 · Secciones 5.2 y 5.4 (Compresibilidades $\\kappa_T$ y $\\kappa_s$)"
+    "syllabusReference": "Tema 5 · Secciones 5.2 y 5.4 (Compresibilidades $\\kappa_T$ y $\\kappa_s$)",
+    "isGenerated": true
   },
   {
     "id": "t6_hard_1",
@@ -1101,7 +1169,8 @@
     ],
     "correctIndex": 1,
     "explanation": "En la fusión siempre se absorbe calor ($\\Delta h = h_l - h_s > 0$), pero para el agua $\\Delta v = v_l - v_s \\lt 0$. Por tanto, $\\frac{dp}{dT} = \\frac{\\Delta h}{T\\,\\Delta v} \\lt 0$: la curva de fusión en el diagrama $p$-$T$ tiene pendiente negativa y aumentar la presión rebaja el punto de fusión.",
-    "syllabusReference": "Tema 6 · Sección 6.4 (Ecuación de Clapeyron y anomalía del agua)"
+    "syllabusReference": "Tema 6 · Sección 6.4 (Ecuación de Clapeyron y anomalía del agua)",
+    "isGenerated": true
   },
   {
     "id": "t6_hard_2",
@@ -1117,7 +1186,8 @@
     ],
     "correctIndex": 0,
     "explanation": "Partiendo de $\\frac{dp}{dT} = \\frac{h_{lv}}{T(v_v - v_l)}$, lejos del punto crítico se aproxima $v_v - v_l \\approx v_v$ y se modela el vapor como gas ideal $v_v \\approx R_g T / p$, obteniendo $\\frac{1}{p}\\frac{dp}{dT} = \\frac{h_{lv}}{R_g T^2}$. Cerca del punto crítico esta aproximación falla.",
-    "syllabusReference": "Tema 6 · Sección 6.4 (Hipótesis de Clausius-Clapeyron)"
+    "syllabusReference": "Tema 6 · Sección 6.4 (Hipótesis de Clausius-Clapeyron)",
+    "isGenerated": true
   },
   {
     "id": "t6_hard_3",
@@ -1133,7 +1203,8 @@
     ],
     "correctIndex": 1,
     "explanation": "En el diagrama $T$-$v$, una línea vertical (isócora) situada a la izquierda del punto crítico ($v \\lt v_c$) corta la rama izquierda de la campana (línea de líquido saturado, $x = 0$) al subir $T$. Por tanto, el vapor acaba condensando por completo y el título disminuye hasta $x = 0$.",
-    "syllabusReference": "Tema 6 · Secciones 6.5 y 6.6 (Evoluciones isócoras en la campana de saturación)"
+    "syllabusReference": "Tema 6 · Secciones 6.5 y 6.6 (Evoluciones isócoras en la campana de saturación)",
+    "isGenerated": true
   },
   {
     "id": "t6_hard_4",
@@ -1149,7 +1220,8 @@
     ],
     "correctIndex": 1,
     "explanation": "A $T$ y $p$ constantes, el equilibrio corresponde al mínimo de la energía libre de Gibbs total $G = m^\\alpha g^\\alpha + m^\\beta g^\\beta$. De $\\delta G = 0$ con masa total fija ($\\delta m^\\alpha = -\\delta m^\\beta$) resulta el equilibrio térmico ($T^\\alpha = T^\\beta$), mecánico ($p^\\alpha = p^\\beta$) y material ($\\mu^\\alpha = \\mu^\\beta$, o $g^\\alpha = g^\\beta$).",
-    "syllabusReference": "Tema 6 · Secciones 6.1 y 6.2 (Criterios de equilibrio de fases y potencial químico)"
+    "syllabusReference": "Tema 6 · Secciones 6.1 y 6.2 (Criterios de equilibrio de fases y potencial químico)",
+    "isGenerated": true
   },
   {
     "id": "t6_hard_5",
@@ -1165,7 +1237,8 @@
     ],
     "correctIndex": 1,
     "explanation": "La ecuación de Gibbs-Duhem vincula las diferenciales de las variables intensivas: $d\\mu = -s\\,dT + v\\,dp$ (en base molar o específica). Esto demuestra que en una fase pura solo hay 2 variables intensivas independientes ($L = 1 - 1 + 2 = 2$).",
-    "syllabusReference": "Tema 6 · Sección 6.1 (Ecuación de Euler y relación de Gibbs-Duhem)"
+    "syllabusReference": "Tema 6 · Sección 6.1 (Ecuación de Euler y relación de Gibbs-Duhem)",
+    "isGenerated": true
   },
   {
     "id": "t6_hard_6",
@@ -1181,7 +1254,8 @@
     ],
     "correctIndex": 0,
     "explanation": "La estabilidad térmica requiere $c_v = T(\\partial s/\\partial T)_v > 0$ (si entra calor sube $T$) y la estabilidad mecánica requiere $\\kappa_T = -\\frac{1}{v}(\\partial v/\\partial p)_T > 0$, es decir $(\\partial p/\\partial v)_T \\lt 0$ (al comprimir aumenta la presión). En la zona espinodal de Van der Waals donde $(\\partial p/\\partial v)_T > 0$, la fase es inestable y se separa en líquido + vapor.",
-    "syllabusReference": "Tema 6 · Sección 6.2 (Condiciones de estabilidad térmica y mecánica)"
+    "syllabusReference": "Tema 6 · Sección 6.2 (Condiciones de estabilidad térmica y mecánica)",
+    "isGenerated": true
   },
   {
     "id": "t6_hard_7",
@@ -1197,7 +1271,8 @@
     ],
     "correctIndex": 1,
     "explanation": "Aplicando la regla de las fases de Gibbs $L = C - F + 2 = 1 - 3 + 2 = 0$. Al ser cero los grados de libertad, las tres fases solo pueden coexistir en un estado intensivo único e irrepetible (para el agua: $273{,}16\\text{ K}$ y $611{,}657\\text{ Pa}$).",
-    "syllabusReference": "Tema 6 · Sección 6.3 (Regla de las fases de Gibbs y punto triple)"
+    "syllabusReference": "Tema 6 · Sección 6.3 (Regla de las fases de Gibbs y punto triple)",
+    "isGenerated": true
   },
   {
     "id": "t6_hard_8",
@@ -1213,6 +1288,7 @@
     ],
     "correctIndex": 0,
     "explanation": "Como $m_L = (1 - x)m$, la masa total es $m = \\frac{m_L}{1 - x}$ y la masa de vapor $m_v = x m = m_L\\frac{x}{1 - x}$. Sumando los volúmenes de ambas fases: $V = m_L v_l + m_v v_v = m_L\\left[v_l + \\frac{x}{1 - x} v_v\\right]$. Esta identidad es clave en problemas como Enero 2019.",
-    "syllabusReference": "Tema 6 · Secciones 6.5 y 6.6 (Relaciones de masa y volumen en campana)"
+    "syllabusReference": "Tema 6 · Secciones 6.5 y 6.6 (Relaciones de masa y volumen en campana)",
+    "isGenerated": true
   }
 ]

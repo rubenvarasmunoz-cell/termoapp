@@ -12,10 +12,11 @@ window.Mode1Test = {
   answeredCount: 0,
   userAnswers: {}, // { [index]: selectedOptionIndex }
   selectedTemas: new Set([1, 2, 3, 4, 5, 6]),
+  excludeGenerated: false,
 
   async init() {
     try {
-      const resp = await fetch('data/test_questions.json?v=20261230a');
+      const resp = await fetch('data/test_questions.json?v=20261231a');
       this.questions = await resp.json();
     } catch (e) {
       console.error('Error cargando preguntas de test:', e);
@@ -90,12 +91,23 @@ window.Mode1Test = {
         this.filterAndReset(true);
       };
     }
+
+    const excludeGenCb = document.getElementById('toggle-exclude-generated');
+    if (excludeGenCb) {
+      excludeGenCb.checked = this.excludeGenerated;
+      excludeGenCb.onchange = () => {
+        this.excludeGenerated = excludeGenCb.checked;
+        this.filterAndReset();
+      };
+    }
   },
 
   filterAndReset(shuffle = false) {
-    this.filteredQuestions = this.questions.filter((q) =>
-      this.selectedTemas.has(q.tema)
-    );
+    this.filteredQuestions = this.questions.filter((q) => {
+      if (!this.selectedTemas.has(q.tema)) return false;
+      if (this.excludeGenerated && q.isGenerated) return false;
+      return true;
+    });
     if (shuffle) {
       for (let i = this.filteredQuestions.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -135,12 +147,21 @@ window.Mode1Test = {
     if (!container) return;
 
     if (this.filteredQuestions.length === 0) {
+      const emptyMsg =
+        this.excludeGenerated && this.selectedTemas.size > 0
+          ? 'No hay preguntas oficiales disponibles para los temas seleccionados.'
+          : 'No hay preguntas disponibles para los temas seleccionados.';
+      const emptyHint =
+        this.excludeGenerated && this.selectedTemas.size > 0
+          ? 'Desactiva «Solo preguntas oficiales (sin generadas)» o selecciona otros temas.'
+          : 'Selecciona al menos un tema en los filtros superiores para comenzar.';
       container.innerHTML = `
         <div class="sky-card text-center py-12 rounded-2xl p-8">
-          <p class="text-sky-900 font-semibold text-lg mb-2">No hay preguntas disponibles para los temas seleccionados.</p>
-          <p class="text-sm text-slate-600">Selecciona al menos un tema en los filtros superiores para comenzar.</p>
+          <p class="text-sky-900 font-semibold text-lg mb-2">${emptyMsg}</p>
+          <p class="text-sm text-slate-600">${emptyHint}</p>
         </div>
       `;
+      this.updateScoreboard();
       return;
     }
 
