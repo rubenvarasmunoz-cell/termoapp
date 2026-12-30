@@ -958,5 +958,261 @@
     "correctIndex": 0,
     "explanation": "En una válvula no hay trabajo ni calor ($\\dot{Q}=0, \\dot{W}=0$) en régimen estacionario, por lo que $h_{t1} = h_{t2}$ (proceso isoentálpico, con caída de presión por irreversibilidad).",
     "syllabusReference": "Tema 4 · Dispositivos estacionarios: válvulas de estrangulamiento"
+  },
+  {
+    "id": "t5_hard_1",
+    "tema": 5,
+    "temaTitle": "Tema 5: Comportamiento pvT, Potenciales y Relaciones Generalizadas",
+    "source": "Nivel Examen ETSIAE · Tema 5",
+    "question": "Un gas real obedece la ecuación térmica de estado $p(v - b) = R_g T$ (con $b > 0$ constante). Para una expansión isoterma reversible desde $v_1$ hasta $v_2$, ¿cuál de las siguientes afirmaciones es correcta?",
+    "options": [
+      "a) $\\Delta u = 0$, pero $\\Delta h = b(p_2 - p_1) \\neq 0$.",
+      "b) $\\Delta u = 0$ y $\\Delta h = 0$, exactamente igual que un gas ideal.",
+      "c) $\\Delta u = -b(p_2 - p_1)$ y $\\Delta h = 0$.",
+      "d) $\\Delta u = R_g T \\ln\\frac{v_2 - b}{v_1 - b}$ y $\\Delta s = 0$."
+    ],
+    "correctIndex": 0,
+    "explanation": "Al calcular $\\left(\\frac{\\partial u}{\\partial v}\\right)_T = T\\left(\\frac{\\partial p}{\\partial T}\\right)_v - p = T\\frac{R_g}{v-b} - p = 0$, resulta que $u = u(T)$ y en un proceso isotermo $\\Delta u = 0$. Sin embargo, $h = u + pv = u(T) + R_g T + b p$, luego a $T$ constante $\\Delta h = b(p_2 - p_1) \\neq 0$.",
+    "syllabusReference": "Tema 5 · Secciones 5.3 y 5.5 (Gas con covolumen puro)"
+  },
+  {
+    "id": "t5_hard_2",
+    "tema": 5,
+    "temaTitle": "Tema 5: Comportamiento pvT, Potenciales y Relaciones Generalizadas",
+    "source": "Nivel Examen ETSIAE · Tema 5",
+    "question": "Para un gas de Van der Waals $\\left(p + \\frac{a}{v^2}\\right)(v - b) = R_g T$, ¿cuánto vale la diferencia entre sus capacidades térmicas específicas $c_p - c_v$?",
+    "options": [
+      "a) $c_p - c_v = R_g$, independientemente de $a$ y $b$.",
+      "b) $c_p - c_v = \\frac{R_g}{1 - \\frac{2a(v-b)^2}{R_g T v^3}}$",
+      "c) $c_p - c_v = R_g\\left(1 - \\frac{2a}{R_g T v}\\right)$",
+      "d) $c_p - c_v = R_g \\frac{v}{v - b}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "De la relación general $c_p - c_v = -T \\frac{(\\partial p/\\partial T)_v^2}{(\\partial p/\\partial v)_T}$: con $(\\partial p/\\partial T)_v = \\frac{R_g}{v-b}$ y $(\\partial p/\\partial v)_T = -\\frac{R_g T}{(v-b)^2} + \\frac{2a}{v^3}$, dividiendo y simplificando se obtiene $c_p - c_v = \\frac{R_g}{1 - \\frac{2a(v-b)^2}{R_g T v^3}}$. Obsérvese que tiende a $\\infty$ en el punto crítico.",
+    "syllabusReference": "Tema 5 · Sección 5.4 (Relación generalizada $c_p - c_v$)"
+  },
+  {
+    "id": "t5_hard_3",
+    "tema": 5,
+    "temaTitle": "Tema 5: Comportamiento pvT, Potenciales y Relaciones Generalizadas",
+    "source": "Nivel Examen ETSIAE · Tema 5",
+    "question": "En el coeficiente de Joule-Thomson $\\mu_{JT} = \\left(\\frac{\\partial T}{\\partial p}\\right)_h = \\frac{1}{c_p}\\left[T\\left(\\frac{\\partial v}{\\partial T}\\right)_p - v\\right]$, un gas real se **enfría** al expandirse a través de una válvula de estrangulamiento ($dp \\lt 0$) cuando:",
+    "options": [
+      "a) $\\mu_{JT} \\lt 0$, es decir, cuando $T\\alpha \\lt 1$.",
+      "b) $\\mu_{JT} = 0$, lo que ocurre para cualquier gas a alta presión.",
+      "c) $\\mu_{JT} > 0$, es decir, cuando el coeficiente de dilatación térmica verifica $T\\alpha > 1$.",
+      "d) Siempre se enfría, porque toda expansión isoentálpica reduce la temperatura."
+    ],
+    "correctIndex": 2,
+    "explanation": "En un estrangulamiento $dp \\lt 0$, luego $dT = \\mu_{JT}\\,dp \\lt 0$ exige $\\mu_{JT} > 0$. Como $\\alpha = \\frac{1}{v}(\\partial v/\\partial T)_p$, se tiene $\\mu_{JT} = \\frac{v}{c_p}(T\\alpha - 1) > 0 \\iff T\\alpha > 1$ (interior de la curva de inversión). Para un gas ideal $T\\alpha = 1 \\Rightarrow \\mu_{JT} = 0$.",
+    "syllabusReference": "Tema 5 · Sección 5.4 (Coeficiente y curva de inversión de Joule-Thomson)"
+  },
+  {
+    "id": "t5_hard_4",
+    "tema": 5,
+    "temaTitle": "Tema 5: Comportamiento pvT, Potenciales y Relaciones Generalizadas",
+    "source": "Nivel Examen ETSIAE · Tema 5",
+    "question": "La ecuación fundamental de un sistema simple compresible en representación de Helmholtz es $f(T, v) = -c T \\ln T - R_g T \\ln(v - b) - \\frac{a}{v}$. ¿Cuál es la ecuación calórica para su energía interna específica $u(T, v)$?",
+    "options": [
+      "a) $u(T, v) = c T - \\frac{a}{v}$",
+      "b) $u(T, v) = c T + \\frac{a}{v}$",
+      "c) $u(T, v) = c T - R_g T \\ln(v - b)$",
+      "d) $u(T, v) = c T(1 - \\ln T) - \\frac{a}{v}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "De $df = -s\\,dT - p\\,dv$ obtenemos $s = -(\\partial f/\\partial T)_v = c(1 + \\ln T) + R_g\\ln(v-b)$. Sustituyendo en $u = f + Ts$ se cancelan los términos logarítmicos y resulta $u(T, v) = c T - \\frac{a}{v}$ (la energía interna del gas de Van der Waals).",
+    "syllabusReference": "Tema 5 · Secciones 5.2 y 5.5 (Potencial de Helmholtz $f(T,v)$)"
+  },
+  {
+    "id": "t5_hard_5",
+    "tema": 5,
+    "temaTitle": "Tema 5: Comportamiento pvT, Potenciales y Relaciones Generalizadas",
+    "source": "Nivel Examen ETSIAE · Tema 5",
+    "question": "Un gas real sigue el desarrollo del virial truncado $Z = 1 + B(T)\\,p$ con $B(T) = b_0 - \\frac{a_0}{T^2}$. ¿A qué temperatura (temperatura de Boyle $T_B$) coincide su comportamiento inicial a bajas presiones con el de un gas ideal ($(\\partial Z/\\partial p)_{T, p\\to 0} = 0$)?",
+    "options": [
+      "a) $T_B = \\frac{a_0}{b_0}$",
+      "b) $T_B = \\sqrt{\\frac{a_0}{b_0}}$",
+      "c) $T_B = \\sqrt{\\frac{2 a_0}{b_0}}$",
+      "d) No existe temperatura de Boyle para esta ecuación."
+    ],
+    "correctIndex": 1,
+    "explanation": "La pendiente inicial de la isoterma en el diagrama $Z$-$p$ es $(\\partial Z/\\partial p)_{T, p\\to 0} = B(T)$. La temperatura de Boyle anula el segundo coeficiente del virial: $B(T_B) = 0 \\implies b_0 - \\frac{a_0}{T_B^2} = 0 \\implies T_B = \\sqrt{\\frac{a_0}{b_0}}$.",
+    "syllabusReference": "Tema 5 · Sección 5.1 (Ecuación del virial y temperatura de Boyle)"
+  },
+  {
+    "id": "t5_hard_6",
+    "tema": 5,
+    "temaTitle": "Tema 5: Comportamiento pvT, Potenciales y Relaciones Generalizadas",
+    "source": "Nivel Examen ETSIAE · Tema 5",
+    "question": "Respecto a la variación de la capacidad calorífica a presión constante con la presión, $\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T$, para una sustancia simple compresible cualquiera se cumple:",
+    "options": [
+      "a) $\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = T\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p$",
+      "b) $\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -T\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p$",
+      "c) $\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -T\\left(\\frac{\\partial^2 p}{\\partial T^2}\\right)_v$",
+      "d) $\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = 0$ siempre que $p$ sea moderada."
+    ],
+    "correctIndex": 1,
+    "explanation": "De $ds = \\frac{c_p}{T}dT - \\left(\\frac{\\partial v}{\\partial T}\\right)_p dp$, aplicando la igualdad de derivadas cruzadas de Schwarz (diferencial exacta): $\\frac{1}{T}\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p \\implies \\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -T\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p$.",
+    "syllabusReference": "Tema 5 · Sección 5.4 (Dependencia de $c_p$ con la presión)"
+  },
+  {
+    "id": "t5_hard_7",
+    "tema": 5,
+    "temaTitle": "Tema 5: Comportamiento pvT, Potenciales y Relaciones Generalizadas",
+    "source": "Nivel Examen ETSIAE · Tema 5",
+    "question": "Para un gas real que cumple $p v = R_g T - \\frac{a p}{T}$ ($a > 0$ constante), ¿cuál es el valor de $\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T$?",
+    "options": [
+      "a) $0$, pues $v$ es lineal en $p$.",
+      "b) $-\\frac{2 a}{T^2}$",
+      "c) $+\\frac{2 a}{T^2}$",
+      "d) $-\\frac{a}{T^2}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Despejando $v = \\frac{R_g T}{p} - \\frac{a}{T}$: $\\left(\\frac{\\partial v}{\\partial T}\\right)_p = \\frac{R_g}{p} + \\frac{a}{T^2}$, y derivando de nuevo $\\left(\\frac{\\partial^2 v}{\\partial T^2}\\right)_p = -\\frac{2a}{T^3}$. Por tanto, $\\left(\\frac{\\partial c_p}{\\partial p}\\right)_T = -T\\left(-\\frac{2a}{T^3}\\right) = +\\frac{2a}{T^2}$.",
+    "syllabusReference": "Tema 5 · Secciones 5.4 y 5.5 (Aplicación a ecuaciones viriales de examen)"
+  },
+  {
+    "id": "t5_hard_8",
+    "tema": 5,
+    "temaTitle": "Tema 5: Comportamiento pvT, Potenciales y Relaciones Generalizadas",
+    "source": "Nivel Examen ETSIAE · Tema 5",
+    "question": "Entre los coeficientes de compresibilidad isotermo $\\kappa_T = -\\frac{1}{v}\\left(\\frac{\\partial v}{\\partial p}\\right)_T$ e isoentrópico $\\kappa_s = -\\frac{1}{v}\\left(\\frac{\\partial v}{\\partial p}\\right)_s$ de cualquier sustancia estable se verifica siempre:",
+    "options": [
+      "a) $\\frac{\\kappa_T}{\\kappa_s} = \\frac{c_p}{c_v} \\ge 1$, por lo que $\\kappa_T \\ge \\kappa_s > 0$.",
+      "b) $\\frac{\\kappa_T}{\\kappa_s} = \\frac{c_v}{c_p} \\le 1$, por lo que $\\kappa_s \\ge \\kappa_T > 0$.",
+      "c) $\\kappa_T - \\kappa_s = R_g T / p^2$ para cualquier líquido o sólido.",
+      "d) $\\kappa_T = \\kappa_s$ en cualquier proceso cuasiestático."
+    ],
+    "correctIndex": 0,
+    "explanation": "De las relaciones de Maxwell y el teorema de la cadena se demuestra que $\\frac{\\kappa_T}{\\kappa_s} = \\frac{c_p}{c_v} = \\gamma \\ge 1$ y $\\kappa_T - \\kappa_s = \\frac{T v \\alpha^2}{c_p} \\ge 0$. Físicamente, al comprimir adiabáticamente la sustancia se calienta y ofrece mayor resistencia que a $T$ constante, luego $\\kappa_s \\le \\kappa_T$.",
+    "syllabusReference": "Tema 5 · Secciones 5.2 y 5.4 (Compresibilidades $\\kappa_T$ y $\\kappa_s$)"
+  },
+  {
+    "id": "t6_hard_1",
+    "tema": 6,
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "source": "Nivel Examen ETSIAE · Tema 6",
+    "question": "Para el agua en la transición sólido-líquido (fusión del hielo), el volumen específico del hielo es mayor que el del agua líquida ($v_s > v_l$). Según la ecuación de Clapeyron $\\frac{dp}{dT} = \\frac{\\Delta h}{T\\,\\Delta v}$, al aumentar la presión:",
+    "options": [
+      "a) La pendiente $dp/dT$ es positiva y la temperatura de fusión aumenta.",
+      "b) La pendiente $dp/dT$ es negativa y la temperatura de fusión disminuye.",
+      "c) La temperatura de fusión no depende de la presión porque $L = 0$.",
+      "d) El calor latente de fusión se hace negativo."
+    ],
+    "correctIndex": 1,
+    "explanation": "En la fusión siempre se absorbe calor ($\\Delta h = h_l - h_s > 0$), pero para el agua $\\Delta v = v_l - v_s \\lt 0$. Por tanto, $\\frac{dp}{dT} = \\frac{\\Delta h}{T\\,\\Delta v} \\lt 0$: la curva de fusión en el diagrama $p$-$T$ tiene pendiente negativa y aumentar la presión rebaja el punto de fusión.",
+    "syllabusReference": "Tema 6 · Sección 6.4 (Ecuación de Clapeyron y anomalía del agua)"
+  },
+  {
+    "id": "t6_hard_2",
+    "tema": 6,
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "source": "Nivel Examen ETSIAE · Tema 6",
+    "question": "Para deducir la ecuación aproximada de Clausius-Clapeyron $\\frac{d(\\ln p_{\\text{sat}})}{dT} = \\frac{h_{lv}}{R_g T^2}$ a partir de la ecuación exacta de Clapeyron, ¿qué hipótesis son necesarias?",
+    "options": [
+      "a) Que el volumen específico del líquido sea despreciable frente al del vapor ($v_l \\ll v_v$) y que el vapor saturado se comporte como gas ideal ($v_v \\approx R_g T / p$).",
+      "b) Que el proceso sea isoentrópico y el líquido sea compresible.",
+      "c) Que estemos muy cerca del punto crítico donde $v_l \\approx v_v$.",
+      "d) Que el calor latente $h_{lv}$ sea nulo y la presión crítica sea infinita."
+    ],
+    "correctIndex": 0,
+    "explanation": "Partiendo de $\\frac{dp}{dT} = \\frac{h_{lv}}{T(v_v - v_l)}$, lejos del punto crítico se aproxima $v_v - v_l \\approx v_v$ y se modela el vapor como gas ideal $v_v \\approx R_g T / p$, obteniendo $\\frac{1}{p}\\frac{dp}{dT} = \\frac{h_{lv}}{R_g T^2}$. Cerca del punto crítico esta aproximación falla.",
+    "syllabusReference": "Tema 6 · Sección 6.4 (Hipótesis de Clausius-Clapeyron)"
+  },
+  {
+    "id": "t6_hard_3",
+    "tema": 6,
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "source": "Nivel Examen ETSIAE · Tema 6",
+    "question": "Un depósito rígido y cerrado contiene agua en equilibrio bifásico (líquido + vapor) con un volumen específico medio $v$ menor que el volumen crítico ($v \\lt v_c$). Si se calienta el depósito progresivamente a volumen constante:",
+    "options": [
+      "a) Todo el líquido se evaporará antes de alcanzar la temperatura crítica, pasando a vapor sobrecalentado.",
+      "b) El nivel de líquido ascenderá hasta que todo el depósito quede lleno de líquido saturado (el vapor condensa completamente).",
+      "c) El sistema pasará obligatoriamente por el punto crítico.",
+      "d) El título de vapor $x$ permanecerá constante durante todo el calentamiento."
+    ],
+    "correctIndex": 1,
+    "explanation": "En el diagrama $T$-$v$, una línea vertical (isócora) situada a la izquierda del punto crítico ($v \\lt v_c$) corta la rama izquierda de la campana (línea de líquido saturado, $x = 0$) al subir $T$. Por tanto, el vapor acaba condensando por completo y el título disminuye hasta $x = 0$.",
+    "syllabusReference": "Tema 6 · Secciones 6.5 y 6.6 (Evoluciones isócoras en la campana de saturación)"
+  },
+  {
+    "id": "t6_hard_4",
+    "tema": 6,
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "source": "Nivel Examen ETSIAE · Tema 6",
+    "question": "En un sistema monocomponente ($C = 1$) que alcanza el equilibrio estable a temperatura $T$ y presión $p$ constantes, ¿qué condiciones simultáneas deben cumplirse entre dos fases coexistentes $\\alpha$ y $\\beta$?",
+    "options": [
+      "a) $u^\\alpha = u^\\beta$, $v^\\alpha = v^\\beta$ y $s^\\alpha = s^\\beta$.",
+      "b) $T^\\alpha = T^\\beta$, $p^\\alpha = p^\\beta$ y $g^\\alpha(T, p) = g^\\beta(T, p)$ (igualdad de potenciales químicos $\\mu^\\alpha = \\mu^\\beta$).",
+      "c) $h^\\alpha = h^\\beta$ y $c_p^\\alpha = c_p^\\beta$.",
+      "d) $f^\\alpha = f^\\beta$ y $x = 0{,}5$."
+    ],
+    "correctIndex": 1,
+    "explanation": "A $T$ y $p$ constantes, el equilibrio corresponde al mínimo de la energía libre de Gibbs total $G = m^\\alpha g^\\alpha + m^\\beta g^\\beta$. De $\\delta G = 0$ con masa total fija ($\\delta m^\\alpha = -\\delta m^\\beta$) resulta el equilibrio térmico ($T^\\alpha = T^\\beta$), mecánico ($p^\\alpha = p^\\beta$) y material ($\\mu^\\alpha = \\mu^\\beta$, o $g^\\alpha = g^\\beta$).",
+    "syllabusReference": "Tema 6 · Secciones 6.1 y 6.2 (Criterios de equilibrio de fases y potencial químico)"
+  },
+  {
+    "id": "t6_hard_5",
+    "tema": 6,
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "source": "Nivel Examen ETSIAE · Tema 6",
+    "question": "Según la relación de Gibbs-Duhem para un sistema homogéneo de un solo componente ($S\\,dT - V\\,dp + N\\,d\\mu = 0$), ¿qué implica sobre las variables intensivas $(T, p, \\mu)$?",
+    "options": [
+      "a) Las tres variables intensivas $(T, p, \\mu)$ pueden variarse de forma completamente independiente.",
+      "b) No son todas independientes: fijadas $T$ y $p$, el potencial químico queda determinado mediante $d\\mu = -s\\,dT + v\\,dp$.",
+      "c) El potencial químico $\\mu$ es siempre una constante universal independiente de $T$ y $p$.",
+      "d) Solo se aplica a gases ideales en el punto triple."
+    ],
+    "correctIndex": 1,
+    "explanation": "La ecuación de Gibbs-Duhem vincula las diferenciales de las variables intensivas: $d\\mu = -s\\,dT + v\\,dp$ (en base molar o específica). Esto demuestra que en una fase pura solo hay 2 variables intensivas independientes ($L = 1 - 1 + 2 = 2$).",
+    "syllabusReference": "Tema 6 · Sección 6.1 (Ecuación de Euler y relación de Gibbs-Duhem)"
+  },
+  {
+    "id": "t6_hard_6",
+    "tema": 6,
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "source": "Nivel Examen ETSIAE · Tema 6",
+    "question": "Las condiciones necesarias de **estabilidad intrínseca** (térmica y mecánica) para una fase homogénea simple compresible exigen que:",
+    "options": [
+      "a) $c_v > 0$ y $\\left(\\frac{\\partial p}{\\partial v}\\right)_T \\lt 0$ (es decir, $\\kappa_T > 0$).",
+      "b) $c_v > 0$ y $\\left(\\frac{\\partial p}{\\partial v}\\right)_T > 0$.",
+      "c) $c_p \\lt c_v$ y $\\alpha > 0$ obligatoriamente.",
+      "d) $\\left(\\frac{\\partial^2 u}{\\partial s^2}\\right)_v \\lt 0$ y $\\kappa_T \\lt 0$."
+    ],
+    "correctIndex": 0,
+    "explanation": "La estabilidad térmica requiere $c_v = T(\\partial s/\\partial T)_v > 0$ (si entra calor sube $T$) y la estabilidad mecánica requiere $\\kappa_T = -\\frac{1}{v}(\\partial v/\\partial p)_T > 0$, es decir $(\\partial p/\\partial v)_T \\lt 0$ (al comprimir aumenta la presión). En la zona espinodal de Van der Waals donde $(\\partial p/\\partial v)_T > 0$, la fase es inestable y se separa en líquido + vapor.",
+    "syllabusReference": "Tema 6 · Sección 6.2 (Condiciones de estabilidad térmica y mecánica)"
+  },
+  {
+    "id": "t6_hard_7",
+    "tema": 6,
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "source": "Nivel Examen ETSIAE · Tema 6",
+    "question": "En el punto triple de una sustancia pura ($C = 1$, coexistencia de sólido, líquido y vapor, $F = 3$), ¿cuántos grados de libertad $L$ predice la regla de las fases de Gibbs y qué significa físicamente?",
+    "options": [
+      "a) $L = 1$: se puede elegir la presión y queda fijada la temperatura.",
+      "b) $L = 0$: el punto triple es invariante, con un único par fijo $(T_{\\text{tr}}, p_{\\text{tr}})$ para cada sustancia.",
+      "c) $L = 2$: se pueden fijar $T$ y $p$ arbitrariamente.",
+      "d) $L = 3$: hay una variable libre por cada fase."
+    ],
+    "correctIndex": 1,
+    "explanation": "Aplicando la regla de las fases de Gibbs $L = C - F + 2 = 1 - 3 + 2 = 0$. Al ser cero los grados de libertad, las tres fases solo pueden coexistir en un estado intensivo único e irrepetible (para el agua: $273{,}16\\text{ K}$ y $611{,}657\\text{ Pa}$).",
+    "syllabusReference": "Tema 6 · Sección 6.3 (Regla de las fases de Gibbs y punto triple)"
+  },
+  {
+    "id": "t6_hard_8",
+    "tema": 6,
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "source": "Nivel Examen ETSIAE · Tema 6",
+    "question": "En una mezcla bifásica de agua-vapor a presión $p$, si el volumen específico de la fase líquida es $v_l$ y el de la fase vapor es $v_v$, y se conoce que la masa de líquido es $m_L$ con título de vapor $x$, el volumen total ocupado por la mezcla es:",
+    "options": [
+      "a) $V = m_L\\left[v_l + \\frac{x}{1 - x} v_v\\right]$",
+      "b) $V = m_L\\left[v_l + x(v_v - v_l)\\right]$",
+      "c) $V = \\frac{m_L}{x}\\left[(1 - x)v_l + x v_v\\right]$",
+      "d) $V = m_L (1 - x)(v_l + v_v)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Como $m_L = (1 - x)m$, la masa total es $m = \\frac{m_L}{1 - x}$ y la masa de vapor $m_v = x m = m_L\\frac{x}{1 - x}$. Sumando los volúmenes de ambas fases: $V = m_L v_l + m_v v_v = m_L\\left[v_l + \\frac{x}{1 - x} v_v\\right]$. Esta identidad es clave en problemas como Enero 2019.",
+    "syllabusReference": "Tema 6 · Secciones 6.5 y 6.6 (Relaciones de masa y volumen en campana)"
   }
 ]

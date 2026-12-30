@@ -33,7 +33,7 @@ Cuando el alumno te haga preguntas o suba una captura de un ejercicio o enunciad
     try {
       const [kbRes, testRes, examRes] = await Promise.all([
         fetch('data/knowledge_base.json?v=20261206a'),
-        fetch('data/test_questions.json?v=20261206a'),
+        fetch('data/test_questions.json?v=20261230a'),
         fetch('data/exams_bank.json?v=20261206a')
       ]);
       if (kbRes.ok) this.knowledgeBase = await kbRes.json();
