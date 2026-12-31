@@ -1290,5 +1290,1195 @@
     "explanation": "Como $m_L = (1 - x)m$, la masa total es $m = \\frac{m_L}{1 - x}$ y la masa de vapor $m_v = x m = m_L\\frac{x}{1 - x}$. Sumando los volúmenes de ambas fases: $V = m_L v_l + m_v v_v = m_L\\left[v_l + \\frac{x}{1 - x} v_v\\right]$. Esta identidad es clave en problemas como Enero 2019.",
     "syllabusReference": "Tema 6 · Secciones 6.5 y 6.6 (Relaciones de masa y volumen en campana)",
     "isGenerated": true
+  },
+  {
+    "id": "pei1_2526_q1",
+    "tema": 2,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 1)",
+    "temaTitle": "Tema 2: Primer Principio de la Termodinámica",
+    "question": "Se tienen $10\\ \\text{g}$ de un gas perfecto con $R_g = 250\\ \\text{J}\\,\\text{kg}^{-1}\\text{K}^{-1}$ y $c_p = 1000\\ \\text{J}\\,\\text{kg}^{-1}\\text{K}^{-1}$ que experimenta un proceso a presión constante en el que su temperatura sube $8\\ ^\\circ\\text{C}$. La variación de energía interna del gas es:",
+    "options": [
+      "$60\\ \\text{J}$",
+      "$80\\ \\text{J}$",
+      "$30\\ \\text{J}$",
+      "$8000\\ \\text{J}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Para un gas perfecto se cumple la relación de Mayer $c_v = c_p - R_g = 1000 - 250 = 750\\ \\text{J}/(\\text{kg}\\cdot\\text{K})$. La energía interna sólo depende de $T$ en cualquier proceso (incluido a presión constante): $\\Delta U = m c_v \\Delta T = 0{,}01 \\times 750 \\times 8 = 60\\ \\text{J}$.",
+    "syllabusReference": "Tema 2: Primer Principio y gases perfectos ($du = c_v dT$ y relación de Mayer $c_p - c_v = R_g$).",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q2",
+    "tema": 3,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 2)",
+    "temaTitle": "Tema 3: Segundo Principio y Entropía",
+    "question": "Tres sólidos indeformables y caloríficamente perfectos se encuentran térmicamente aislados del exterior. Los tres tienen la misma masa $m = 0{,}5\\ \\text{kg}$ y el mismo calor específico $c = 2\\ \\text{kJ}/(\\text{kg}\\cdot\\text{K})$. Sus temperaturas son inicialmente $8\\ \\text{K}$, $20\\ \\text{K}$ y $50\\ \\text{K}$. El trabajo máximo que se podría obtener de este sistema aprovechando la diferencia de temperatura entre los sólidos es:",
+    "options": [
+      "$18\\ \\text{kJ}$",
+      "$180\\ \\text{kJ}$",
+      "$9\\ \\text{kJ}$",
+      "$80\\ \\text{kJ}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "El trabajo máximo corresponde a un proceso reversible y adiabático ($\\Delta S = 0$) hasta una temperatura final común $T_f$: $m c \\ln\\frac{T_f^3}{T_1 T_2 T_3} = 0 \\Rightarrow T_f = (8 \\cdot 20 \\cdot 50)^{1/3} = 8000^{1/3} = 20\\ \\text{K}$. Como $mc = 1\\ \\text{kJ/K}$, $W_{\\max} = -\\Delta U = mc\\,[T_1 + T_2 + T_3 - 3T_f] = 1\\cdot(78 - 60) = 18\\ \\text{kJ}$.",
+    "syllabusReference": "Tema 3: Trabajo máximo entre cuerpos a distinta temperatura y entropía de sólidos incompresibles.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q3",
+    "tema": 3,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 3)",
+    "temaTitle": "Tema 3: Segundo Principio y Entropía",
+    "question": "Para un sistema que describe un ciclo termodinámico cerrado intercambiando calor con varias fuentes a distintas temperaturas, la desigualdad de Clausius establece que:",
+    "options": [
+      "$\\oint_{\\text{ciclo}} \\frac{\\delta Q}{T_{FT}} = 0$ para cualquier ciclo real.",
+      "$\\oint_{\\text{ciclo}} \\frac{\\delta Q}{T_{FT}} \\ge 0$, con $T_{FT} = T_{\\text{sistema}}$ en ciclos irreversibles.",
+      "$\\oint_{\\text{ciclo}} \\frac{\\delta Q}{T_{FT}} \\le 0$, siendo la igualdad válida sólo para ciclos reversibles.",
+      "$\\oint_{\\text{ciclo}} \\frac{\\delta Q}{T_{FT}} = \\Delta S_{\\text{sis}}$ en todos los casos."
+    ],
+    "correctIndex": 2,
+    "explanation": "El teorema/desigualdad de Clausius afirma que para cualquier ciclo cerrado $\\oint \\frac{\\delta Q}{T_{FT}} \\le 0$, donde $T_{FT}$ es la temperatura de la fuente térmica que cede $\\delta Q$. El signo igual sólo se alcanza cuando el ciclo es reversible (sin generación de entropía).",
+    "syllabusReference": "Tema 3: Desigualdad de Clausius y segundo principio para ciclos.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q4",
+    "tema": 3,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 4)",
+    "temaTitle": "Tema 3: Segundo Principio y Entropía",
+    "question": "Una bomba de calor funciona entre dos fuentes térmicas de temperaturas $27\\ ^\\circ\\text{C}$ y $-33\\ ^\\circ\\text{C}$ con un $\\text{COP}$ de $2$. En cada ciclo la máquina extrae un calor $Q = 1{,}8\\ \\text{kJ}$ de la fuente de menor temperatura. La producción de entropía en cada ciclo es:",
+    "options": [
+      "$2\\ \\text{J/K}$",
+      "$4{,}5\\ \\text{J/K}$",
+      "$3\\ \\text{J/K}$",
+      "$1{,}5\\ \\text{J/K}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "En Kelvin, $T_H = 300\\ \\text{K}$ y $T_C = 240\\ \\text{K}$. Para una bomba de calor, $\\text{COP} = \\frac{Q_H}{W} = \\frac{Q_H}{Q_H - Q_C} = 2 \\Rightarrow Q_H = 2Q_C = 3{,}6\\ \\text{kJ}$. Al ser cíclica ($\\Delta S_{\\text{máq}} = 0$), la producción de entropía es $\\sigma_p = \\frac{Q_H}{T_H} - \\frac{Q_C}{T_C} = \\frac{3600}{300} - \\frac{1800}{240} = 12 - 7{,}5 = 4{,}5\\ \\text{J/K}$.",
+    "syllabusReference": "Tema 3: Máquinas térmicas inversas (bomba de calor) y generación de entropía.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q5",
+    "tema": 4,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 5)",
+    "temaTitle": "Tema 4: Volúmenes de Control",
+    "question": "En el paso de un fluido a través de una válvula de estrangulamiento, se puede afirmar:",
+    "options": [
+      "La presión y la temperatura permanecen constantes.",
+      "El fluido baja la velocidad y aumenta su presión.",
+      "La presión estática disminuye y la de remanso aumenta.",
+      "La entalpía de remanso en la sección de entrada es igual a la de salida."
+    ],
+    "correctIndex": 3,
+    "explanation": "En régimen estacionario, adiabático ($Q = 0$), sin trabajo en el eje ($W_e = 0$) y con $\\Delta z \\approx 0$, el primer principio en volumen de control reduce directamente a $h_{01} = h_{02}$ (la entalpía de remanso se conserva, aunque la presión caiga y haya irreversibilidad).",
+    "syllabusReference": "Tema 4: Dispositivos de flujo estacionario — válvula de estrangulamiento.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q6",
+    "tema": 3,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 6)",
+    "temaTitle": "Tema 3: Segundo Principio y Entropía",
+    "question": "Una máquina térmica cíclica irreversible intercambia calor con dos fuentes térmicas, una a alta temperatura $(T_H, Q_H)$ y otra a baja temperatura $(T_o, Q_o)$. El rendimiento $\\eta$ vale:",
+    "options": [
+      "$\\eta = 1 - \\frac{T_o}{T_H}$",
+      "$\\eta = 1 - \\frac{T_o}{T_H} - \\frac{T_o \\sigma_p}{Q_H}$",
+      "$\\eta = 1 - \\frac{T_o}{T_H} - \\frac{T_o \\Delta S}{Q_H}$",
+      "$\\eta = 1 - \\frac{Q_o}{T_H}$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Del balance de entropía en un ciclo ($\\Delta S_{\\text{ciclo}} = 0$), $\\frac{Q_H}{T_H} - \\frac{Q_o}{T_o} + \\sigma_p = 0 \\Rightarrow Q_o = T_o\\left(\\frac{Q_H}{T_H} + \\sigma_p\\right)$. Sustituyendo en $\\eta = 1 - \\frac{Q_o}{Q_H}$ resulta $\\eta = 1 - \\frac{T_o}{T_H} - \\frac{T_o \\sigma_p}{Q_H}$ (el término $\\frac{T_o \\sigma_p}{Q_H}$ cuantifica la pérdida por irreversibilidades).",
+    "syllabusReference": "Tema 3: Rendimiento de máquinas térmicas irreversibles y entropía generada $\\sigma_p$.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q7",
+    "tema": 3,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 7)",
+    "temaTitle": "Tema 3: Segundo Principio y Entropía",
+    "question": "Un bloque sólido, caloríficamente perfecto, se desliza sobre un plano horizontal adiabático con rozamiento hasta detenerse, aumentando su temperatura. Tomando como sistema únicamente el bloque, se puede afirmar que en el proceso:",
+    "options": [
+      "La entropía del bloque aumenta y la producción de entropía es positiva.",
+      "La entropía del bloque permanece constante porque el proceso es adiabático.",
+      "La entropía del bloque disminuye al transformarse energía mecánica en interna.",
+      "La producción de entropía es nula porque no hay intercambio de calor con el entorno."
+    ],
+    "correctIndex": 0,
+    "explanation": "El rozamiento disipa energía cinética en energía interna del bloque, elevando su temperatura ($T_2 > T_1$). Como el sólido es incompresible y caloríficamente perfecto, $\\Delta S = m c \\ln(T_2/T_1) > 0$. Al no haber flujo de calor ($Q = 0$), toda esa variación procede de irreversibilidad interna: $\\sigma_p = \\Delta S > 0$.",
+    "syllabusReference": "Tema 3: Principio de incremento de entropía y procesos adiabáticos irreversibles.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q8",
+    "tema": 4,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 8)",
+    "temaTitle": "Tema 4: Volúmenes de Control",
+    "question": "El rendimiento adiabático de un difusor que utiliza como fluido un gas perfecto es:",
+    "options": [
+      "$\\dfrac{1 - \\left(\\frac{p_2}{p_{01}}\\right)^{\\frac{\\gamma-1}{\\gamma}}}{1 - \\frac{T_2}{T_{01}}}$",
+      "$\\dfrac{\\frac{T_{02}}{T_1} - 1}{\\left(\\frac{p_{02}}{p_1}\\right)^{\\frac{\\gamma-1}{\\gamma}} - 1}$",
+      "$\\dfrac{\\left(\\frac{p_{02}}{p_1}\\right)^{\\frac{\\gamma-1}{\\gamma}} - 1}{\\frac{T_{01}}{T_1} - 1}$",
+      "$\\dfrac{1 - \\frac{T_2}{T_{01}}}{1 - \\left(\\frac{p_2}{p_{01}}\\right)^{\\frac{\\gamma-1}{\\gamma}}}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "El rendimiento adiabático de un difusor compara el aumento de entalpía isoentrópico hasta la presión de remanso de salida $p_{02}$ con el aumento real ($h_{02} = h_{01}$): $\\eta_D = \\frac{h_{02s} - h_1}{h_{01} - h_1} = \\frac{T_{02s}/T_1 - 1}{T_{01}/T_1 - 1} = \\frac{(p_{02}/p_1)^{(\\gamma-1)/\\gamma} - 1}{T_{01}/T_1 - 1}$. (La opción d corresponde al rendimiento de una tobera.)",
+    "syllabusReference": "Tema 4: Rendimiento adiabático de difusores y magnitudes de remanso.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q9",
+    "tema": 1,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 9)",
+    "temaTitle": "Tema 1: Conceptos y Definiciones",
+    "question": "Sea un sistema termodinámico en el que el trabajo de deformación reversible elemental $\\delta W_d$ se puede expresar como $\\delta W_d = -p\\,dV + \\sigma\\,dA$, donde $p$ es la presión, $V$ indica el volumen, $\\sigma$ es la tensión superficial y $A$ indica el área. El número de propiedades termodinámicas intensivas independientes en ese sistema es:",
+    "options": [
+      "$2$",
+      "$3$",
+      "$1$",
+      "$4$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Según el Postulado de Estado, el número de propiedades intensivas independientes de un sistema en equilibrio es $n + 1$, siendo $n$ el número de modos independientes de trabajo reversible cuasiestático. Aquí hay $2$ modos ($-p\\,dV$ y $+\\sigma\\,dA$), por lo que se necesitan $2 + 1 = 3$ propiedades intensivas independientes.",
+    "syllabusReference": "Tema 1: Postulado de estado y modos de trabajo de deformación reversible.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q10",
+    "tema": 4,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 10)",
+    "temaTitle": "Tema 4: Volúmenes de Control",
+    "question": "El rendimiento adiabático de una tobera por la que circula un gas real se puede definir comparando su variación de entalpía con la de una tobera isoentrópica de la siguiente forma:",
+    "options": [
+      "$\\dfrac{h_1 - h_{02}}{h_1 - h_{2s}}$",
+      "$\\dfrac{h_{01} - h_{2s}}{h_{01} - h_2}$",
+      "$\\dfrac{h_{01} - h_2}{h_{01} - h_{2s}}$",
+      "$\\dfrac{h_1 - h_{02s}}{h_1 - h_{02}}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "En una tobera adiabática, la energía cinética real obtenida es $w_2^2/2 = h_{01} - h_2$, mientras que en la expansión isoentrópica hasta la misma presión estática de salida $p_2$ se obtendría $w_{2s}^2/2 = h_{01} - h_{2s}$. Por tanto, $\\eta_T = \\frac{h_{01} - h_2}{h_{01} - h_{2s}} \\le 1$.",
+    "syllabusReference": "Tema 4: Rendimiento adiabático de toberas para gas real.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q11",
+    "tema": 1,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 11)",
+    "temaTitle": "Tema 1: Conceptos y Definiciones",
+    "question": "Sabiendo que $\\Phi$ es una función exclusivamente de la temperatura $T$, indique cuál de las siguientes funciones es compatible con $\\Phi$ para que $z$ sea una propiedad si $dz = p^2(\\Phi + 1)\\,dT + 2pT\\Phi\\,dp$:",
+    "options": [
+      "$\\Phi = \\ln T$",
+      "$\\Phi = \\sqrt{T}$",
+      "$\\Phi = T^2$",
+      "$\\Phi = e^T$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Para que $z$ sea una propiedad, $dz = M\\,dT + N\\,dp$ debe ser diferencial exacta (teorema de Schwarz): $\\left.\\frac{\\partial M}{\\partial p}\\right|_T = \\left.\\frac{\\partial N}{\\partial T}\\right|_p$. Esto da $2p(\\Phi + 1) = 2p(\\Phi + T\\Phi') \\Rightarrow T\\Phi' = 1 \\Rightarrow \\Phi' = \\frac{1}{T} \\Rightarrow \\Phi(T) = \\ln T + C$.",
+    "syllabusReference": "Tema 1: Propiedades termodinámicas y diferenciales exactas (criterio de Schwarz).",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q12",
+    "tema": 1,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 12)",
+    "temaTitle": "Tema 1: Conceptos y Definiciones",
+    "question": "Se duplica la masa de un sistema simple manteniendo constantes todas sus propiedades intensivas. ¿Cuál de las siguientes afirmaciones es correcta?:",
+    "options": [
+      "La energía interna del sistema se duplica.",
+      "La presión del sistema se duplica.",
+      "El volumen específico del sistema se duplica.",
+      "El volumen permanece constante."
+    ],
+    "correctIndex": 0,
+    "explanation": "Las propiedades extensivas (como la energía interna $U$ y el volumen $V$) son proporcionales a la masa, mientras que las intensivas (como presión $p$, temperatura $T$ y volumen específico $v = V/m$) no varían al escalar la masa del sistema.",
+    "syllabusReference": "Tema 1: Propiedades extensivas e intensivas (termo2017.pdf Cap. 1).",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q13",
+    "tema": 1,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 13)",
+    "temaTitle": "Tema 1: Conceptos y Definiciones",
+    "question": "Un gas se encuentra contenido en un cilindro provisto de un émbolo sin rozamiento. Se hace evolucionar al sistema muy lentamente entre dos estados de equilibrio. El proceso puede considerarse cuasi-estático porque:",
+    "options": [
+      "La velocidad del émbolo es siempre nula.",
+      "La desviación respecto del equilibrio termodinámico es en cada instante infinitesimal.",
+      "El sistema no intercambia ni calor ni trabajo con el entorno.",
+      "El proceso es reversible."
+    ],
+    "correctIndex": 1,
+    "explanation": "Un proceso cuasiestático se caracteriza porque ocurre lo bastante despacio frente a los tiempos de relajación del sistema como para que éste permanezca en todo instante infinitesimalmente próximo al equilibrio termodinámico.",
+    "syllabusReference": "Tema 1: Procesos cuasiestáticos y tiempos de relajación.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q14",
+    "tema": 4,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 14)",
+    "temaTitle": "Tema 4: Volúmenes de Control",
+    "question": "El rendimiento adiabático de una bomba por la que circula un líquido incompresible caloríficamente perfecto de calor específico $c_l$ y volumen específico $v_l$ viene dado por la expresión:",
+    "options": [
+      "$\\eta_B = \\dfrac{v_l \\Delta p}{c_l \\Delta T - v_l \\Delta p}$",
+      "$\\eta_B = \\dfrac{v_l \\Delta p}{c_l \\Delta p - v_l \\Delta T}$",
+      "$\\eta_B = \\dfrac{v_l \\Delta p}{c_l \\Delta T + v_l \\Delta p}$",
+      "$\\eta_B = \\dfrac{v_l \\Delta T}{c_l \\Delta p + v_l \\Delta T}$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Para un líquido incompresible caloríficamente perfecto, $\\Delta h = \\Delta u + v_l \\Delta p = c_l \\Delta T + v_l \\Delta p$. En la compresión isoentrópica, $\\Delta s = c_l \\ln(T_{2s}/T_1) = 0 \\Rightarrow \\Delta T_s = 0$, así que $\\Delta h_s = v_l \\Delta p$. Por ello, $\\eta_B = \\frac{\\Delta h_s}{\\Delta h} = \\frac{v_l \\Delta p}{c_l \\Delta T + v_l \\Delta p}$.",
+    "syllabusReference": "Tema 4: Bombas con líquido incompresible y rendimiento adiabático.",
+    "isGenerated": false
+  },
+  {
+    "id": "pei1_2526_q15",
+    "tema": 2,
+    "source": "TEORIA-PEI-1 2025-2026 (Preg. 15)",
+    "temaTitle": "Tema 2: Primer Principio de la Termodinámica",
+    "question": "Un sólido caloríficamente perfecto, de masa $m$ y capacidad térmica específica $c$, con todas sus paredes adiabáticas excepto su base. Inicialmente en reposo ($w_1 = 0$) cae desde una altura $h$ y se detiene al impactar contra un plano horizontal adiabático indeformable. Se puede despreciar el rozamiento con el aire. El incremento de temperatura del sólido es:",
+    "options": [
+      "$\\Delta T = \\dfrac{2gh}{c} - \\dfrac{w^2}{c}$",
+      "$\\Delta T = \\dfrac{gh}{mc}$",
+      "$\\Delta T = \\dfrac{mgh}{2c}$",
+      "$\\Delta T = \\dfrac{gh}{c}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "El plano es indeformable y adiabático, por lo que no hay trabajo ($W = 0$) ni calor ($Q = 0$) hacia el sólido. El primer principio establece $\\Delta U + \\Delta E_c + \\Delta E_p = 0 \\Rightarrow m c \\Delta T + 0 - m g h = 0 \\Rightarrow \\Delta T = \\frac{gh}{c}$.",
+    "syllabusReference": "Tema 2: Primer Principio para sistemas cerrados con energía mecánica.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q1",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 1)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "La ecuación térmica de estado de un gas es $\\frac{pv}{RT} = 1 + \\frac{ap}{T^{1/2}}$. Para este gas se verifica:",
+    "options": [
+      "$dh = c_p\\,dT - \\frac{1}{2}aRT^{1/2}\\,dp$",
+      "$dh = c_p\\,dT + \\frac{1}{2}aRT^{1/2}\\,dp$",
+      "$dh = c_p\\,dT + \\frac{3}{2}aRT^{1/2}\\,dp$",
+      "$dh = c_p\\,dT - \\frac{3}{2}aRT^{1/2}\\,dp$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Despejando, $v = \\frac{RT}{p} + aRT^{1/2}$. Derivando a $p$ constante: $\\left.\\frac{\\partial v}{\\partial T}\\right|_p = \\frac{R}{p} + \\frac{1}{2}aRT^{-1/2}$. Entonces $v - T\\left.\\frac{\\partial v}{\\partial T}\\right|_p = \\frac{1}{2}aRT^{1/2}$, por lo que $dh = c_p\\,dT + \\left[v - T\\left.\\frac{\\partial v}{\\partial T}\\right|_p\\right]dp = c_p\\,dT + \\frac{1}{2}aRT^{1/2}\\,dp$.",
+    "syllabusReference": "Tema 5: Ecuaciones $T\\,ds$ y diferencial general de la entalpía $dh(T, p)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q2",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 2)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "La ecuación térmica de estado de un gas es $\\frac{pv}{RT} = 1 + \\frac{ap}{T^{1/2}}$. El coeficiente de Joule-Thomson de este gas es:",
+    "options": [
+      "$\\mu_{JT} = -aRT^{1/2}/(2c_p)$",
+      "$\\mu_{JT} = -3aRT^{1/2}/(2c_p)$",
+      "$\\mu_{JT} = aRT^{1/2}/(2c_p)$",
+      "$\\mu_{JT} = 3aRT^{1/2}/(2c_p)$"
+    ],
+    "correctIndex": 0,
+    "explanation": "De $dh = c_p\\,dT + \\left[v - T\\left.\\frac{\\partial v}{\\partial T}\\right|_p\\right]dp = 0$ se obtiene $\\mu_{JT} = \\left.\\frac{\\partial T}{\\partial p}\\right|_h = \\frac{1}{c_p}\\left[T\\left.\\frac{\\partial v}{\\partial T}\\right|_p - v\\right]$. Como $v - T\\left.\\frac{\\partial v}{\\partial T}\\right|_p = \\frac{1}{2}aRT^{1/2}$, resulta $\\mu_{JT} = -\\frac{aRT^{1/2}}{2c_p}$. (Corrección respecto al resaltado del PDF, confirmada por la clave oficial: A.)",
+    "syllabusReference": "Tema 5: Efecto Joule-Thomson y coeficiente $\\mu_{JT}$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q3",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 3)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "La ecuación térmica de estado de un gas es $\\frac{pv}{RT} = 1 + \\frac{ap}{T^{1/2}}$. Del $c_p$ de este gas se puede afirmar:",
+    "options": [
+      "Es constante.",
+      "Su derivada con respecto a la presión es inversamente proporcional a la raíz cuadrada de la temperatura.",
+      "Su derivada con respecto a la presión es proporcional a la raíz cuadrada de la temperatura.",
+      "Su derivada con respecto a la temperatura es inversamente proporcional a la raíz cuadrada de ésta."
+    ],
+    "correctIndex": 1,
+    "explanation": "La dependencia de $c_p$ con la presión viene dada por $\\left.\\frac{\\partial c_p}{\\partial p}\\right|_T = -T\\left.\\frac{\\partial^2 v}{\\partial T^2}\\right|_p$. Con $v = \\frac{RT}{p} + aRT^{1/2}$ se tiene $\\left.\\frac{\\partial^2 v}{\\partial T^2}\\right|_p = -\\frac{1}{4}aRT^{-3/2}$, luego $\\left.\\frac{\\partial c_p}{\\partial p}\\right|_T = \\frac{1}{4}\\frac{aR}{T^{1/2}} \\propto T^{-1/2}$.",
+    "syllabusReference": "Tema 5: Variación de las capacidades térmicas específicas con $p$ y $v$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q4",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 4)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Si $c$ es una constante, indica cuál de las siguientes funciones NO es un potencial termodinámico:",
+    "options": [
+      "$g = cT^3/v$",
+      "$h = cs^2/p^{1/2}$",
+      "$u = cs^4/v$",
+      "$a = cT^2/v^{1/2}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cada potencial termodinámico es ecuación fundamental únicamente en sus variables naturales: $u(s, v)$, $h(s, p)$, $a(T, v)$ y $g(T, p)$. La función $g(T, v)$ no está expresada en las variables naturales $(T, p)$ de la energía libre de Gibbs, por lo que no define un potencial termodinámico completo.",
+    "syllabusReference": "Tema 5: Potenciales termodinámicos y sus variables naturales.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q5",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 5)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "De un determinado sistema simple monocomponente se conoce la relación $u = as^3/v$, donde $a$ es una constante. La capacidad térmica específica a volumen constante del sistema es:",
+    "options": [
+      "$2/s$",
+      "$2s$",
+      "$as/2$",
+      "$s/2$"
+    ],
+    "correctIndex": 3,
+    "explanation": "De $du = T\\,ds - p\\,dv$ se obtiene $T = \\left.\\frac{\\partial u}{\\partial s}\\right|_v = \\frac{3as^2}{v}$ y $\\left.\\frac{\\partial T}{\\partial s}\\right|_v = \\frac{6as}{v}$. Por tanto, $c_v = T\\left.\\frac{\\partial s}{\\partial T}\\right|_v = \\frac{T}{(\\partial T/\\partial s)_v} = \\frac{3as^2/v}{6as/v} = \\frac{s}{2}$.",
+    "syllabusReference": "Tema 5: Propiedades derivadas del potencial energía interna $u(s, v)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q6",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 6)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Indica cuál de las siguientes definiciones es correcta:",
+    "options": [
+      "$\\alpha = -\\frac{1}{v}\\left.\\frac{\\partial v}{\\partial T}\\right|_p$",
+      "$\\alpha = \\frac{1}{v}\\left.\\frac{\\partial v}{\\partial T}\\right|_p$",
+      "$\\alpha = \\frac{1}{v}\\left.\\frac{\\partial v}{\\partial p}\\right|_T$",
+      "$\\alpha = -\\frac{1}{v}\\left.\\frac{\\partial v}{\\partial p}\\right|_T$"
+    ],
+    "correctIndex": 1,
+    "explanation": "El coeficiente de dilatación cúbica (expansión isóbara) se define como $\\alpha = \\frac{1}{v}\\left.\\frac{\\partial v}{\\partial T}\\right|_p$. (La opción d define el coeficiente de compresibilidad isotermo $\\kappa_T$.)",
+    "syllabusReference": "Tema 5: Coeficientes termodinámicos $\\alpha$, $\\kappa_T$ y $\\beta$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q7",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 7)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "El coeficiente de compresibilidad isotermo para un gas perfecto es:",
+    "options": [
+      "$1/T$",
+      "$1/p$",
+      "$-1/T$",
+      "$-1/p$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Por definición, $\\kappa_T = -\\frac{1}{v}\\left.\\frac{\\partial v}{\\partial p}\\right|_T$ (positivo por estabilidad). Para un gas perfecto ($v = R_g T / p$), $\\left.\\frac{\\partial v}{\\partial p}\\right|_T = -\\frac{R_g T}{p^2}$, luego $\\kappa_T = -\\frac{p}{R_g T}\\left(-\\frac{R_g T}{p^2}\\right) = \\frac{1}{p}$. (Corrección respecto al resaltado del PDF, confirmada por la clave oficial: B.)",
+    "syllabusReference": "Tema 5: Coeficiente de compresibilidad isotermo $\\kappa_T$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q8",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 8)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "El comportamiento de una sustancia simple compresible viene dado por el potencial termodinámico de Gibbs $g = k_0 + k_1 T^2 + k_2 p^2$. La ecuación térmica de estado para esta sustancia viene dada por:",
+    "options": [
+      "$v = 2k_2 p$",
+      "$v = 2k_1 p / T$",
+      "$v = 2k_2 k_1 T p$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 0,
+    "explanation": "Puesto que $dg = -s\\,dT + v\\,dp$, el volumen específico se obtiene derivando respecto a $p$ a $T$ constante: $v = \\left.\\frac{\\partial g}{\\partial p}\\right|_T = 2k_2 p$.",
+    "syllabusReference": "Tema 5: Propiedades derivadas del potencial de Gibbs $g(T, p)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q9",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 9)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "El comportamiento de una sustancia simple compresible viene dado por el potencial termodinámico de Gibbs $g = k_0 + k_1 T^2 + k_2 p^2$. El calor específico a presión constante de esa sustancia viene dado por:",
+    "options": [
+      "$c_p = 2k_2 p$",
+      "$c_p = -2k_1 T$",
+      "$c_p = 2k_2 k_1 T / p$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 1,
+    "explanation": "De $dg = -s\\,dT + v\\,dp$ se obtiene $s = -\\left.\\frac{\\partial g}{\\partial T}\\right|_p = -2k_1 T$. Por tanto, $c_p = T\\left.\\frac{\\partial s}{\\partial T}\\right|_p = -T\\left.\\frac{\\partial^2 g}{\\partial T^2}\\right|_p = -2k_1 T$.",
+    "syllabusReference": "Tema 5: Cálculo de $s$ y $c_p$ a partir del potencial de Gibbs $g(T, p)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q10",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 10)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Indica cuál de las siguientes igualdades es una relación de Maxwell:",
+    "options": [
+      "$\\left.\\frac{\\partial T}{\\partial v}\\right|_s = \\left.\\frac{\\partial p}{\\partial s}\\right|_v$",
+      "$\\left.\\frac{\\partial s}{\\partial v}\\right|_T = -\\left.\\frac{\\partial p}{\\partial T}\\right|_v$",
+      "$\\left.\\frac{\\partial v}{\\partial s}\\right|_p = \\left.\\frac{\\partial T}{\\partial p}\\right|_s$",
+      "$\\left.\\frac{\\partial s}{\\partial p}\\right|_T = \\left.\\frac{\\partial v}{\\partial T}\\right|_p$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Aplicando la igualdad de derivadas cruzadas a $dh = T\\,ds + v\\,dp$ se obtiene $\\left.\\frac{\\partial T}{\\partial p}\\right|_s = \\left.\\frac{\\partial v}{\\partial s}\\right|_p$. Las otras tres opciones tienen el signo cambiado.",
+    "syllabusReference": "Tema 5: Relaciones de Maxwell obtenidas de $du$, $dh$, $da$ y $dg$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q11",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 11)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Para un sistema compresible simple la variación de $u$ (energía interna) con $p$ a volumen específico constante en función de $c_v$, $\\alpha$ (coeficiente de dilatación) y $\\kappa_T$ (coeficiente de compresibilidad isotermo) se expresa mediante:",
+    "options": [
+      "$\\left.\\frac{\\partial u}{\\partial p}\\right|_v = \\dfrac{c_v \\kappa_T}{\\alpha}$",
+      "$\\left.\\frac{\\partial u}{\\partial p}\\right|_v = \\dfrac{\\kappa_T}{\\alpha c_v}$",
+      "$\\left.\\frac{\\partial u}{\\partial p}\\right|_v = \\dfrac{c_v \\kappa_T}{\\alpha^2}$",
+      "$\\left.\\frac{\\partial u}{\\partial p}\\right|_v = \\dfrac{\\kappa_T}{\\alpha}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Por la regla de la cadena a $v$ constante: $\\left.\\frac{\\partial u}{\\partial p}\\right|_v = \\left.\\frac{\\partial u}{\\partial T}\\right|_v \\left.\\frac{\\partial T}{\\partial p}\\right|_v = c_v \\cdot \\frac{\\kappa_T}{\\alpha}$, ya que de la relación cíclica $\\left.\\frac{\\partial p}{\\partial T}\\right|_v = -\\frac{(\\partial v/\\partial T)_p}{(\\partial v/\\partial p)_T} = \\frac{\\alpha}{\\kappa_T}$.",
+    "syllabusReference": "Tema 5: Relación cíclica entre $\\alpha$, $\\kappa_T$ y derivadas parciales de $u$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q12",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 12)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "La relación $\\left.\\frac{\\partial u}{\\partial v}\\right|_T$ se puede expresar como:",
+    "options": [
+      "$v\\left.\\frac{\\partial p}{\\partial v}\\right|_T - p$",
+      "$T\\left.\\frac{\\partial p}{\\partial T}\\right|_v - p$",
+      "$T\\left.\\frac{\\partial p}{\\partial T}\\right|_v + p$",
+      "$T\\left.\\frac{\\partial v}{\\partial T}\\right|_p - v$"
+    ],
+    "correctIndex": 1,
+    "explanation": "De $du = T\\,ds - p\\,dv$ derivando respecto a $v$ a $T$ constante y aplicando la relación de Maxwell $\\left.\\frac{\\partial s}{\\partial v}\\right|_T = \\left.\\frac{\\partial p}{\\partial T}\\right|_v$, se obtiene la ecuación de estado energética: $\\left.\\frac{\\partial u}{\\partial v}\\right|_T = T\\left.\\frac{\\partial p}{\\partial T}\\right|_v - p$.",
+    "syllabusReference": "Tema 5: Ecuaciones $T\\,ds$ y diferencial de $u(T, v)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q13",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 13)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Para que la entalpía de un gas sólo dependa de la temperatura es necesario y suficiente que la ecuación térmica de estado sea de la forma:",
+    "options": [
+      "$vT = \\varphi(p)$",
+      "$v = \\varphi(p) + T$",
+      "$v = \\varphi(p) T$",
+      "$v = \\ln\\!\\left[\\frac{T}{\\varphi(p)}\\right]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Como $\\left.\\frac{\\partial h}{\\partial p}\\right|_T = v - T\\left.\\frac{\\partial v}{\\partial T}\\right|_p$, exigir que sea nula equivale a $\\frac{dv}{v}\\Big|_p = \\frac{dT}{T}\\Big|_p$, cuya integral a $p$ constante es $v = \\varphi(p)\\,T$.",
+    "syllabusReference": "Tema 5: Condición para que $h = h(T)$ (gases semiperfectos y perfectos).",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q14",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 14)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "El cociente entre los calores específicos a presión constante $c_p$ y a volumen constante $c_v$ puede ser expresado mediante:",
+    "options": [
+      "$c_p / c_v = R_g$",
+      "$c_p / c_v = \\alpha R_g$",
+      "$c_p / c_v = \\alpha R_g / \\kappa_T$",
+      "$c_p / c_v = \\kappa_T / \\kappa_s$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Una relación general válida para cualquier sustancia simple compresible es $\\gamma = \\frac{c_p}{c_v} = \\frac{\\kappa_T}{\\kappa_s}$, donde $\\kappa_T$ y $\\kappa_s$ son las compresibilidades isoterma e isoentrópica respectivamente.",
+    "syllabusReference": "Tema 5: Relaciones generalizadas entre $c_p$, $c_v$, $\\kappa_T$ y $\\kappa_s$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q15",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 15)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "La expresión de $\\left.\\frac{\\partial h}{\\partial u}\\right|_s$ en función de $p$, $\\gamma$ y $\\kappa_T$ viene dada por:",
+    "options": [
+      "$\\gamma p / \\kappa_T$",
+      "$\\gamma / (p \\kappa_T)$",
+      "$\\gamma p^2 / \\kappa_T$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 1,
+    "explanation": "De $dh = T\\,ds + v\\,dp$ y $du = T\\,ds - p\\,dv$ a $s$ constante se tiene $\\left.\\frac{\\partial h}{\\partial p}\\right|_s = v$ y $\\left.\\frac{\\partial u}{\\partial v}\\right|_s = -p$. Así, $\\left.\\frac{\\partial h}{\\partial u}\\right|_s = \\frac{v}{-p}\\left.\\frac{\\partial p}{\\partial v}\\right|_s = \\frac{1}{p\\left(-\\frac{1}{v}\\left.\\frac{\\partial v}{\\partial p}\\right|_s\\right)} = \\frac{1}{p\\kappa_s} = \\frac{\\gamma}{p\\kappa_T}$.",
+    "syllabusReference": "Tema 5: Relaciones termodinámicas generalizadas con $\\kappa_s$ y $\\kappa_T$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q16",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 16)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "La velocidad del sonido para un sistema simple compresible es $c = \\left[\\left(\\frac{\\partial p}{\\partial \\rho}\\right)_s\\right]^{1/2}$. Su expresión para un gas de Van der Waals puede escribirse en la forma:",
+    "options": [
+      "$c = \\sqrt{\\gamma\\left[\\frac{RTv}{(v-b)^2} - \\frac{2a}{v^2}\\right]}$",
+      "$c = \\sqrt{R_g T \\gamma}$",
+      "$c = \\sqrt{v R_g T}$",
+      "$c = \\sqrt{\\gamma\\left[\\frac{RTv^2}{(v-b)^2} - \\frac{2a}{v}\\right]}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Como $\\rho = 1/v$, $c^2 = -v^2\\left.\\frac{\\partial p}{\\partial v}\\right|_s = -\\gamma v^2\\left.\\frac{\\partial p}{\\partial v}\\right|_T$. En Van der Waals, $p = \\frac{RT}{v-b} - \\frac{a}{v^2}$, así que $\\left.\\frac{\\partial p}{\\partial v}\\right|_T = -\\frac{RT}{(v-b)^2} + \\frac{2a}{v^3}$. Multiplicando por $-\\gamma v^2$ se obtiene $c = \\sqrt{\\gamma\\left[\\frac{RTv^2}{(v-b)^2} - \\frac{2a}{v}\\right]}$.",
+    "syllabusReference": "Tema 5: Velocidad del sonido en gases reales y ecuación de Van der Waals.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q17",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 17)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Indica cuál de las siguientes expresiones NO es correcta:",
+    "options": [
+      "$c_p = T\\left.\\frac{\\partial s}{\\partial T}\\right|_p$",
+      "$c_p = T\\left.\\frac{\\partial h}{\\partial T}\\right|_p$",
+      "$c_p = \\left.\\frac{\\partial h}{\\partial T}\\right|_p$",
+      "$c_p = \\left.\\frac{\\partial h}{\\partial s}\\right|_p \\left.\\frac{\\partial s}{\\partial T}\\right|_p$"
+    ],
+    "correctIndex": 1,
+    "explanation": "Las definiciones correctas son $c_p = \\left.\\frac{\\partial h}{\\partial T}\\right|_p = T\\left.\\frac{\\partial s}{\\partial T}\\right|_p = \\left.\\frac{\\partial h}{\\partial s}\\right|_p \\left.\\frac{\\partial s}{\\partial T}\\right|_p$ (puesto que $\\left.\\frac{\\partial h}{\\partial s}\\right|_p = T$). La opción b multiplica erróneamente $\\left.\\frac{\\partial h}{\\partial T}\\right|_p$ por $T$.",
+    "syllabusReference": "Tema 5: Definiciones de $c_p$ y relaciones con $h$ y $s$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q18",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 18)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Para un determinado sistema simple monocomponente se conoce la relación $a = a(T, v) = -KT^{3/2}v^{1/2}$, siendo $a$ el potencial termodinámico de Helmholtz y donde $K$ es una constante positiva ($K > 0$). Para este sistema la capacidad térmica específica a volumen constante $c_v$ es:",
+    "options": [
+      "$\\frac{3}{4}KT^{1/2}v^{1/2}$",
+      "$-\\frac{3}{4}KT^{3/2}v^{1/2}$",
+      "$-\\frac{1}{4}KT^{-3/2}v^{1/2}$",
+      "$\\frac{1}{4}KT^{-3/2}v^{1/2}$"
+    ],
+    "correctIndex": 0,
+    "explanation": "De $da = -s\\,dT - p\\,dv$ se tiene $s = -\\left.\\frac{\\partial a}{\\partial T}\\right|_v = \\frac{3}{2}KT^{1/2}v^{1/2}$. Entonces $c_v = T\\left.\\frac{\\partial s}{\\partial T}\\right|_v = T\\cdot\\frac{3}{4}KT^{-1/2}v^{1/2} = \\frac{3}{4}KT^{1/2}v^{1/2}$.",
+    "syllabusReference": "Tema 5: Propiedades derivadas del potencial de Helmholtz $a(T, v)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q19",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 19)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Para una hipotética sustancia $\\alpha = (v - a)/(Tv)$ y $\\kappa_T = 3(v - a)/(4pv)$. Adoptando un estado de referencia en el que son conocidos $(T^0, p^0, v^0)$, la ecuación térmica de estado para esta sustancia viene dada por:",
+    "options": [
+      "$v = (v^0 - a)\\frac{T}{T^0}\\left[\\frac{p^0}{p}\\right]^{3/4}$",
+      "$v = a + (v^0 - a)\\frac{T}{T^0}\\left[\\frac{p^0}{p}\\right]^{3/4}$",
+      "$v = a + \\frac{T}{T^0}\\left[\\frac{p^0}{p}\\right]^{3/4}$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 1,
+    "explanation": "Como $dv = v\\alpha\\,dT - v\\kappa_T\\,dp = \\frac{v-a}{T}\\,dT - \\frac{3(v-a)}{4p}\\,dp$, dividiendo por $(v-a)$ e integrando desde $(T^0, p^0, v^0)$ resulta $\\ln\\frac{v-a}{v^0-a} = \\ln\\frac{T}{T^0} - \\frac{3}{4}\\ln\\frac{p}{p^0}$, luego $v = a + (v^0 - a)\\frac{T}{T^0}\\left(\\frac{p^0}{p}\\right)^{3/4}$.",
+    "syllabusReference": "Tema 5: Integración de la ecuación térmica de estado a partir de $\\alpha$ y $\\kappa_T$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q20",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 20)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "La expresión que define la diferencia de capacidades térmicas específicas $(c_p - c_v)$ para una sustancia simple compresible es:",
+    "options": [
+      "$c_p - c_v = T^2\\left.\\frac{\\partial v}{\\partial T}\\right|_p \\left.\\frac{\\partial p}{\\partial T}\\right|_v$",
+      "$c_p - c_v = T\\left.\\frac{\\partial T}{\\partial v}\\right|_p \\left.\\frac{\\partial p}{\\partial T}\\right|_v$",
+      "$c_p - c_v = T\\left.\\frac{\\partial v}{\\partial T}\\right|_p \\left.\\frac{\\partial p}{\\partial T}\\right|_v$",
+      "$c_p - c_v = T\\left.\\frac{\\partial v}{\\partial T}\\right|_p \\left.\\frac{\\partial T}{\\partial p}\\right|_v$"
+    ],
+    "correctIndex": 2,
+    "explanation": "A partir de las ecuaciones $T\\,ds$ se obtiene la fórmula general de Mayer: $c_p - c_v = -T\\left.\\frac{\\partial p}{\\partial v}\\right|_T \\left(\\left.\\frac{\\partial v}{\\partial T}\\right|_p\\right)^2 = T\\left.\\frac{\\partial v}{\\partial T}\\right|_p \\left.\\frac{\\partial p}{\\partial T}\\right|_v = \\frac{Tv\\alpha^2}{\\kappa_T}$.",
+    "syllabusReference": "Tema 5: Diferencia de calores específicos $c_p - c_v$ para gases reales.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q21",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 21)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Las expresiones para $c_p(T, p)$ y $c_v(T, v)$ en función del conocimiento de la ecuación térmica de estado a partir de los datos $c_p^0(T) = c_p(T, p^0)$ y $c_v^0(T) = c_v(T, v^0)$, respectivamente, pueden obtenerse mediante las expresiones:",
+    "options": [
+      "$c_p(T,p) = c_p^0(T) - \\int_{p^0}^{p} \\left.\\frac{\\partial^2 v}{\\partial T^2}\\right|_p dp$ y $c_v(T,v) = c_v^0(T) + T^2\\int_{v^0}^{v} \\left.\\frac{\\partial^2 p}{\\partial T^2}\\right|_v dv$",
+      "$c_p(T,p) = c_p^0(T) - T\\int_{p^0}^{p} \\left.\\frac{\\partial^2 v}{\\partial T^2}\\right|_p dp$ y $c_v(T,v) = c_v^0(T) + T\\int_{v^0}^{v} \\left.\\frac{\\partial^2 p}{\\partial T^2}\\right|_v dv$",
+      "$c_p(T,p) = c_p^0(T) - \\int_{p^0}^{p} \\left.\\frac{\\partial^2 v}{\\partial T^2}\\right|_p dp$ y $c_v(T,v) = c_v^0(T) - p\\int_{p^0}^{p} \\left.\\frac{\\partial^2 v}{\\partial T^2}\\right|_p dp$",
+      "Ninguna de las anteriores."
+    ],
+    "correctIndex": 1,
+    "explanation": "Usando las relaciones de Maxwell en $ds(T, p)$ y $ds(T, v)$ se obtienen $\\left.\\frac{\\partial c_p}{\\partial p}\\right|_T = -T\\left.\\frac{\\partial^2 v}{\\partial T^2}\\right|_p$ y $\\left.\\frac{\\partial c_v}{\\partial v}\\right|_T = T\\left.\\frac{\\partial^2 p}{\\partial T^2}\\right|_v$. Integrando isotérmicamente desde los estados de referencia $p^0$ y $v^0$ resulta la opción b.",
+    "syllabusReference": "Tema 5: Cálculo de $c_p(T, p)$ y $c_v(T, v)$ mediante la ecuación térmica.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q22",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 22)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "De la capacidad térmica específica a volumen constante de un gas de Van der Waals se puede afirmar:",
+    "options": [
+      "Que siempre es constante.",
+      "Su derivada con respecto al volumen específico es inversamente proporcional al cuadrado de la temperatura.",
+      "Depende siempre sólo de la temperatura.",
+      "Su derivada con respecto al volumen específico es inversamente proporcional al cuadrado del volumen específico."
+    ],
+    "correctIndex": 2,
+    "explanation": "Para un gas de Van der Waals, $p = \\frac{RT}{v-b} - \\frac{a}{v^2}$ es lineal en $T$, por lo que $\\left.\\frac{\\partial^2 p}{\\partial T^2}\\right|_v = 0$. Así $\\left.\\frac{\\partial c_v}{\\partial v}\\right|_T = T\\left.\\frac{\\partial^2 p}{\\partial T^2}\\right|_v = 0$: $c_v$ no depende de $v$, aunque sí puede depender de $T$ (no tiene por qué ser constante). (Corrección respecto al resaltado del PDF, confirmada por la clave oficial: C.)",
+    "syllabusReference": "Tema 5: Propiedades calóricas del gas de Van der Waals.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q23",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 23)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Un gas se comporta de acuerdo a la ecuación térmica de estado $pv = RT - ap/T$, en la que $a$ es un parámetro que no depende de $T$. Al someter a este gas a un proceso de estrangulamiento pasando adiabáticamente por una válvula o tapón poroso:",
+    "options": [
+      "Siempre aumentará la temperatura del gas.",
+      "Siempre disminuirá la temperatura del gas.",
+      "El comportamiento de la temperatura depende del signo del parámetro $a$.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 2,
+    "explanation": "Con $v = \\frac{RT}{p} - \\frac{a}{T}$ se tiene $\\left.\\frac{\\partial v}{\\partial T}\\right|_p = \\frac{R}{p} + \\frac{a}{T^2}$, por lo que $\\mu_{JT} = \\frac{1}{c_p}\\left[T\\left.\\frac{\\partial v}{\\partial T}\\right|_p - v\\right] = \\frac{2a}{c_p T}$. Como $a$ no especifica signo, el cambio de temperatura ($\\Delta T \\approx \\mu_{JT}\\Delta p$ con $\\Delta p \\lt 0$) depende del signo de $a$.",
+    "syllabusReference": "Tema 5: Coeficiente de Joule-Thomson y signo del cambio de temperatura en estrangulamiento.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q24",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 24)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Para un gas de Van der Waals $\\left(p + \\frac{a}{v^2}\\right)(v - b) = RT$, el valor de la temperatura máxima de inversión (temperatura de la curva de inversión cuando $p \\to 0$) es:",
+    "options": [
+      "$T_{MI} = \\dfrac{2a}{Rb}$",
+      "$T_{MI} = \\dfrac{2a}{b}$",
+      "$T_{MI} = \\dfrac{a}{Rb}$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 0,
+    "explanation": "La curva de inversión satisface $\\mu_{JT} = 0 \\Leftrightarrow T\\left.\\frac{\\partial v}{\\partial T}\\right|_p - v = 0 \\Leftrightarrow T\\left.\\frac{\\partial p}{\\partial T}\\right|_v + v\\left.\\frac{\\partial p}{\\partial v}\\right|_T = 0$. En Van der Waals esto da $T_i = \\frac{2a}{Rb}\\left(\\frac{v-b}{v}\\right)^2$. En el límite $p \\to 0$ ($v \\to \\infty$), se obtiene la temperatura máxima de inversión $T_{MI} = \\frac{2a}{Rb}$.",
+    "syllabusReference": "Tema 5: Curva de inversión de Joule-Thomson para Van der Waals.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p1_q25",
+    "tema": 5,
+    "source": "TEST-T5 Parte 1 (Preg. 25)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "De una sustancia se conoce $c_v$ y la ecuación térmica de estado $pv = RT - ap^2$, en la que $a$ es una constante positiva y $R$ la constante universal de los gases. El coeficiente de Joule-Thomson puede ser expresado por:",
+    "options": [
+      "$\\mu_{JT} = \\dfrac{ap}{c_v - R\\left(\\frac{v+p}{v+2ap}\\right)}$",
+      "$\\mu_{JT} = \\dfrac{ap^2}{c_v + R\\left(\\frac{v+ap}{v+2ap}\\right)}$",
+      "$\\mu_{JT} = \\dfrac{ap}{c_v + R\\left(\\frac{v+ap}{v+2ap}\\right)}$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 2,
+    "explanation": "Con $v = \\frac{RT}{p} - ap$, $\\left.\\frac{\\partial v}{\\partial T}\\right|_p = \\frac{R}{p}$, luego $T\\left.\\frac{\\partial v}{\\partial T}\\right|_p - v = ap$ y $\\mu_{JT} = \\frac{ap}{c_p}$. Además, $T = \\frac{pv + ap^2}{R}$ da $\\left.\\frac{\\partial p}{\\partial T}\\right|_v = \\frac{R}{v + 2ap}$, así que $c_p - c_v = T\\left.\\frac{\\partial v}{\\partial T}\\right|_p \\left.\\frac{\\partial p}{\\partial T}\\right|_v = R\\frac{v + ap}{v + 2ap}$, obteniéndose la opción c.",
+    "syllabusReference": "Tema 5: Cálculo combinado de $\\mu_{JT}$ y $c_p - c_v$ a partir de la ecuación térmica.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q26",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 26)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "El comportamiento de una sustancia simple compresible viene dado por el potencial termodinámico $h = \\frac{as^2}{\\ln(p/p^0)} + cp$, en el que $a$, $c$ y $p^0$ son constantes. El coeficiente de dilatación viene dado por:",
+    "options": [
+      "$\\alpha = T / [T - 4acp]$",
+      "$\\alpha = 2T / [T^2 - acp]$",
+      "$\\alpha = T / [T^2 - 4acp]$",
+      "$\\alpha = 2T / [T^2 - 4acp]$"
+    ],
+    "correctIndex": 3,
+    "explanation": "De $dh = T\\,ds + v\\,dp$: $T = \\left.\\frac{\\partial h}{\\partial s}\\right|_p = \\frac{2as}{\\ln(p/p^0)} \\Rightarrow s = \\frac{T\\ln(p/p^0)}{2a}$ y $v = \\left.\\frac{\\partial h}{\\partial p}\\right|_s = -\\frac{as^2}{p\\ln^2(p/p^0)} + c = c - \\frac{T^2}{4ap}$. Así $\\left.\\frac{\\partial v}{\\partial T}\\right|_p = -\\frac{T}{2ap}$ y $\\alpha = \\frac{1}{v}\\left.\\frac{\\partial v}{\\partial T}\\right|_p = \\frac{-T/(2ap)}{(4acp - T^2)/(4ap)} = \\frac{2T}{T^2 - 4acp}$.",
+    "syllabusReference": "Tema 5: Propiedades y coeficiente $\\alpha$ derivados de la entalpía $h(s, p)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q27",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 27)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Conocido el potencial de Gibbs $g = g(T, p)$ se podría determinar el $c_v$ por la expresión:",
+    "options": [
+      "$c_v = T\\left(\\dfrac{(g_{Tp})^2}{g_{pp}} - g_{TT}\\right)$",
+      "$c_v = T\\left(\\dfrac{(g_{Tp})^2}{g_{Tpp}} - g_{TT}\\right)$",
+      "$c_v = T\\left(\\dfrac{(g_{Tp})^2}{g_{pp}} - (g_{TT})^2\\right)$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 0,
+    "explanation": "Con $s = -g_T$ y $v = g_p$, se tiene $c_p = -Tg_{TT}$, $\\left.\\frac{\\partial v}{\\partial T}\\right|_p = g_{Tp}$ y $\\left.\\frac{\\partial v}{\\partial p}\\right|_T = g_{pp}$. De $c_p - c_v = -T\\frac{(\\partial v/\\partial T)_p^2}{(\\partial v/\\partial p)_T} = -T\\frac{(g_{Tp})^2}{g_{pp}}$ resulta $c_v = T\\left(\\frac{(g_{Tp})^2}{g_{pp}} - g_{TT}\\right)$.",
+    "syllabusReference": "Tema 5: Capacidades caloríficas en función de derivadas segundas de $g(T, p)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q28",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 28)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "El comportamiento de una sustancia simple compresible es conocido a través del potencial termodinámico de Helmholtz $a = a(T, v)$. El coeficiente de compresibilidad isotermo está expresado por:",
+    "options": [
+      "$\\kappa_T = \\dfrac{-1}{va_{vv}}$",
+      "$\\kappa_T = \\dfrac{1}{va_{vT}}$",
+      "$\\kappa_T = \\dfrac{1}{va_{vv}}$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 2,
+    "explanation": "Como $da = -s\\,dT - p\\,dv$, se tiene $p = -a_v$ y $\\left.\\frac{\\partial p}{\\partial v}\\right|_T = -a_{vv}$. Por tanto, $\\kappa_T = -\\frac{1}{v}\\left.\\frac{\\partial v}{\\partial p}\\right|_T = -\\frac{1}{v(-a_{vv})} = \\frac{1}{va_{vv}}$.",
+    "syllabusReference": "Tema 5: Coeficiente $\\kappa_T$ derivado del potencial de Helmholtz $a(T, v)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q29",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 29)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "El comportamiento de una sustancia simple compresible es conocido a través del potencial termodinámico de Helmholtz $a = a(T, v)$. El coeficiente de dilatación está expresado por:",
+    "options": [
+      "$\\alpha = \\dfrac{-a_{vT}}{va_{vv}}$",
+      "$\\alpha = \\dfrac{-1}{va_{vT}}$",
+      "$\\alpha = \\dfrac{-a_{vv}}{va_{vT}}$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 0,
+    "explanation": "De $p = -a_v$ se obtienen $\\left.\\frac{\\partial p}{\\partial T}\\right|_v = -a_{vT}$ y $\\left.\\frac{\\partial p}{\\partial v}\\right|_T = -a_{vv}$. Por la relación cíclica, $\\alpha = \\frac{1}{v}\\left.\\frac{\\partial v}{\\partial T}\\right|_p = -\\frac{1}{v}\\frac{(\\partial p/\\partial T)_v}{(\\partial p/\\partial v)_T} = -\\frac{1}{v}\\frac{-a_{vT}}{-a_{vv}} = \\frac{-a_{vT}}{va_{vv}}$.",
+    "syllabusReference": "Tema 5: Coeficiente $\\alpha$ derivado del potencial de Helmholtz $a(T, v)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q30",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 30)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "El comportamiento de una sustancia simple compresible es conocido a través del potencial termodinámico de Helmholtz $a = a(T, v)$. El calor específico a presión constante está expresado por:",
+    "options": [
+      "$c_p = T\\left(\\dfrac{(a_{vT})^2}{a_{vv}} - a_{TT}\\right)$",
+      "$c_p = T\\left(\\dfrac{a_{vT}}{a_{vv}} - a_{TT}\\right)$",
+      "$c_p = T\\left(\\dfrac{(a_{vT})^2}{a_{vv}} + a_{TT}\\right)$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 0,
+    "explanation": "Con $c_v = -Ta_{TT}$, $\\alpha = -\\frac{a_{vT}}{va_{vv}}$ y $\\kappa_T = \\frac{1}{va_{vv}}$, sustituyendo en $c_p = c_v + \\frac{Tv\\alpha^2}{\\kappa_T}$ se obtiene $c_p = -Ta_{TT} + Tv\\frac{a_{vT}^2/(v^2 a_{vv}^2)}{1/(va_{vv})} = T\\left(\\frac{(a_{vT})^2}{a_{vv}} - a_{TT}\\right)$.",
+    "syllabusReference": "Tema 5: Cálculo de $c_p$ a partir del potencial de Helmholtz $a(T, v)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q31",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 31)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "El factor de compresibilidad para un gas perfecto:",
+    "options": [
+      "Depende sólo de la temperatura.",
+      "Depende sólo de la presión.",
+      "Depende de las variables reducidas.",
+      "Siempre vale 1."
+    ],
+    "correctIndex": 3,
+    "explanation": "El factor de compresibilidad se define como $Z = \\frac{pv}{R_g T}$. Para un gas perfecto ($pv = R_g T$), $Z = 1$ en todos los estados termodinámicos.",
+    "syllabusReference": "Tema 5: Factor de compresibilidad $Z$ y desviación respecto al gas ideal.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q32",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 32)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "En un diagrama de Amagat $(pv, p)$, se define la curva de Boyle como el lugar geométrico de los puntos en los que:",
+    "options": [
+      "La isoterma en el diagrama es horizontal.",
+      "$\\left.\\frac{\\partial(pv)}{\\partial p}\\right|_T = 0$",
+      "$\\left.\\frac{\\partial(pv)}{\\partial T}\\right|_p = 0$",
+      "Ninguna definición anterior es correcta."
+    ],
+    "correctIndex": 1,
+    "explanation": "La curva de Boyle es el lugar geométrico de los estados con $\\left.\\frac{\\partial Z}{\\partial p}\\right|_T = 0$. Como $Z = \\frac{pv}{RT}$ y $T$ es constante en la derivada, equivale exactamente a $\\left.\\frac{\\partial(pv)}{\\partial p}\\right|_T = 0$.",
+    "syllabusReference": "Tema 5: Diagrama de Amagat y curva de Boyle.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q33",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 33)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Se define la temperatura de Boyle como aquella temperatura para la que:",
+    "options": [
+      "Cuando $p \\to 0$ se anula la pendiente de la correspondiente isoterma en el diagrama $(Z, p)$.",
+      "La isoterma en el diagrama $(Z, p)$ es horizontal.",
+      "La correspondiente isoterma en el diagrama $(Z, p)$ tiene un máximo.",
+      "Cuando $p \\to 0$ se verifica $\\left.\\frac{\\partial Z}{\\partial T}\\right|_p = 0$."
+    ],
+    "correctIndex": 0,
+    "explanation": "La temperatura de Boyle $T_B$ es aquella en la que el segundo coeficiente virial se anula ($B(T_B) = 0$), es decir, $\\lim_{p \\to 0} \\left.\\frac{\\partial Z}{\\partial p}\\right|_T = 0$: la pendiente inicial de la isoterma $T_B$ en $(Z, p)$ es nula.",
+    "syllabusReference": "Tema 5: Temperatura de Boyle y desarrollo virial.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q34",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 34)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "La curva de inversión es:",
+    "options": [
+      "En un diagrama $(Z, p_r)$ el lugar geométrico de los puntos $\\left.\\frac{\\partial Z}{\\partial p_r}\\right|_{T_r} = 0$.",
+      "En un diagrama $(Z, p_r)$ el lugar geométrico de los puntos con temperatura de Boyle nula.",
+      "En un diagrama $(T, p)$ el lugar geométrico de los puntos con volumen residual nulo.",
+      "En un diagrama $(T, p)$ el lugar geométrico de los puntos con coeficiente de Joule-Thomson nulo."
+    ],
+    "correctIndex": 3,
+    "explanation": "La curva de inversión en el plano $(T, p)$ separa las regiones donde un estrangulamiento enfría ($\\mu_{JT} > 0$) de aquéllas donde calienta ($\\mu_{JT} \\lt 0$); por tanto es el lugar geométrico de $\\mu_{JT} = 0$.",
+    "syllabusReference": "Tema 5: Curva de inversión de Joule-Thomson.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q35",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 35)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "La diferencia entre el coeficiente de dilatación isóbaro de un gas real, $\\alpha$, y un gas semiperfecto, $\\alpha^*$, viene dada por la expresión:",
+    "options": [
+      "$\\alpha - \\alpha^* = \\left.\\frac{\\partial Z}{\\partial T}\\right|_p$",
+      "$\\alpha - \\alpha^* = -\\frac{1}{Z}\\left.\\frac{\\partial Z}{\\partial T}\\right|_p$",
+      "$\\alpha - \\alpha^* = \\frac{1}{Z}\\left.\\frac{\\partial Z}{\\partial T}\\right|_p$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 2,
+    "explanation": "Derivando $v = \\frac{ZRT}{p}$ respecto a $T$ a $p$ constante: $\\alpha = \\frac{1}{v}\\left.\\frac{\\partial v}{\\partial T}\\right|_p = \\frac{1}{T} + \\frac{1}{Z}\\left.\\frac{\\partial Z}{\\partial T}\\right|_p$. Como para gas ideal/semiperfecto $\\alpha^* = \\frac{1}{T}$, resulta $\\alpha - \\alpha^* = \\frac{1}{Z}\\left.\\frac{\\partial Z}{\\partial T}\\right|_p$.",
+    "syllabusReference": "Tema 5: Coeficientes termodinámicos en función del factor de compresibilidad $Z$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q36",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 36)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "De la diferencia entre el coeficiente de compresibilidad isotermo (escrito «isobaro» por errata en el original) del gas real, $\\kappa_T$, y el de un gas semiperfecto, $\\kappa_T^*$, se puede asegurar:",
+    "options": [
+      "$\\kappa_T - \\kappa_T^* = 0$, sobre los estados de la curva de Boyle.",
+      "$\\kappa_T - \\kappa_T^* > 0$, cuando la pendiente de las isotermas en un diagrama $(Z, p)$ sea positiva.",
+      "$\\kappa_T - \\kappa_T^* \\lt 0$, cuando la pendiente de las isotermas en un diagrama $(Z, p)$ sea negativa.",
+      "Ninguna de las anteriores."
+    ],
+    "correctIndex": 0,
+    "explanation": "Derivando $v = \\frac{ZRT}{p}$ respecto a $p$ a $T$ constante: $\\kappa_T = -\\frac{1}{v}\\left.\\frac{\\partial v}{\\partial p}\\right|_T = \\frac{1}{p} - \\frac{1}{Z}\\left.\\frac{\\partial Z}{\\partial p}\\right|_T$. Como $\\kappa_T^* = \\frac{1}{p}$, se cumple $\\kappa_T - \\kappa_T^* = -\\frac{1}{Z}\\left.\\frac{\\partial Z}{\\partial p}\\right|_T$, que se anula exactamente sobre la curva de Boyle.",
+    "syllabusReference": "Tema 5: Relación entre $\\kappa_T$ y la pendiente de las isotermas en $(Z, p)$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q37",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 37)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "De la diferencia entre el coeficiente de compresibilidad isotermo (escrito «isobaro» por errata en el original) del gas real, $\\kappa_T$, y el de un gas semiperfecto, $\\kappa_T^*$, en el límite de bajas presiones ($p \\to 0$) a temperatura constante $T$, se puede asegurar:",
+    "options": [
+      "Depende de la presión.",
+      "Se anula sobre la isoterma de Boyle.",
+      "Es independiente del volumen residual a la temperatura $T$.",
+      "Ninguna de las anteriores."
+    ],
+    "correctIndex": 1,
+    "explanation": "Como $\\kappa_T - \\kappa_T^* = -\\frac{1}{Z}\\left.\\frac{\\partial Z}{\\partial p}\\right|_T$, en el límite $p \\to 0$ ($Z \\to 1$) queda $-\\lim_{p \\to 0}\\left.\\frac{\\partial Z}{\\partial p}\\right|_T = -\\frac{B(T)}{RT}$, que no depende de $p$ pero sí del volumen residual, y se anula precisamente cuando $T = T_B$ (temperatura/isoterma de Boyle).",
+    "syllabusReference": "Tema 5: Límite de bajas presiones, volumen residual y temperatura de Boyle.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q38",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 38)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Si de un gas se conoce su ecuación térmica de estado $pv = RT + aRp/T^{2/3}$ (con $a$ una constante positiva y $R$ la constante universal de los gases) y su capacidad térmica específica $c_p(T, p^0) = k$, la variación de entalpía entre dos estados $1$ y $2$ viene dada por:",
+    "options": [
+      "$k(T_2 - T_1) + \\frac{5}{3}aR\\left(\\frac{p_2 - p_1}{T_2^{2/3}}\\right)$",
+      "$k(T_2 - T_1) - \\frac{5}{3}aR\\left(\\frac{p_2 - p^0}{T_2^{2/3}} - \\frac{p_1 - p^0}{T_1^{2/3}}\\right)$",
+      "$k(T_2 - T_1) + \\frac{5}{3}aR\\left(\\frac{p_2 - p^0}{T_2^{2/3}} - \\frac{p_1 - p^0}{T_1^{2/3}}\\right)$",
+      "$k(T_2 - T_1) + \\frac{5}{3}aR\\left(\\frac{T_2^{2/3}}{p_2 - p^0} - \\frac{T_1^{2/3}}{p_1 - p^0}\\right)$"
+    ],
+    "correctIndex": 2,
+    "explanation": "Con $v = \\frac{RT}{p} + \\frac{aR}{T^{2/3}}$ se obtiene $v - T\\left.\\frac{\\partial v}{\\partial T}\\right|_p = \\frac{5}{3}\\frac{aR}{T^{2/3}}$. Integrando $dh = c_p\\,dT + \\left[v - T\\left.\\frac{\\partial v}{\\partial T}\\right|_p\\right]dp$ por el camino $(T_1, p_1) \\to (T_1, p^0) \\to (T_2, p^0) \\to (T_2, p_2)$ resulta $k(T_2 - T_1) + \\frac{5}{3}aR\\left(\\frac{p_2 - p^0}{T_2^{2/3}} - \\frac{p_1 - p^0}{T_1^{2/3}}\\right)$.",
+    "syllabusReference": "Tema 5: Integración de la entalpía de un gas real con referencia $p^0$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q39",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 39)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Si de un gas se conoce su ecuación térmica de estado $pv = RT + aRp/T^{2/3}$ (con $a$ una constante positiva y $R$ la constante universal de los gases) y su capacidad térmica específica $c_p(T, p^0) = k$, la variación de entropía entre dos estados $1$ y $2$ viene dada por:",
+    "options": [
+      "$k\\ln\\!\\left[\\frac{T_2}{T_1}\\right] + \\frac{2}{3}aR\\left(\\frac{p_2 - p^0}{T_2^{5/3}} - \\frac{p_1 - p^0}{T_1^{5/3}}\\right)$",
+      "$k\\ln\\!\\left[\\frac{T_2}{T_1}\\right] - R\\ln\\!\\left[\\frac{p_2}{p_1}\\right] + \\frac{5}{3}aR\\left(\\frac{p_2 - p^0}{T_2^{5/3}} - \\frac{p_1 - p^0}{T_1^{5/3}}\\right)$",
+      "$k\\ln\\!\\left[\\frac{T_2}{T_1}\\right] - R\\ln\\!\\left[\\frac{p_2}{p_1}\\right] + \\frac{2}{3}aR\\left(\\frac{p_2 - p^0}{T_2^{2/3}} - \\frac{p_1 - p^0}{T_1^{2/3}}\\right)$",
+      "$k\\ln\\!\\left[\\frac{T_2}{T_1}\\right] - R\\ln\\!\\left[\\frac{p_2}{p_1}\\right] + \\frac{2}{3}aR\\left(\\frac{p_2 - p^0}{T_2^{5/3}} - \\frac{p_1 - p^0}{T_1^{5/3}}\\right)$"
+    ],
+    "correctIndex": 3,
+    "explanation": "De $ds = \\frac{c_p}{T}\\,dT - \\left.\\frac{\\partial v}{\\partial T}\\right|_p dp$ con $-\\left.\\frac{\\partial v}{\\partial T}\\right|_p = -\\frac{R}{p} + \\frac{2}{3}\\frac{aR}{T^{5/3}}$, integrando por el mismo camino $(T_1, p_1) \\to (T_1, p^0) \\to (T_2, p^0) \\to (T_2, p_2)$ se obtiene $k\\ln\\frac{T_2}{T_1} - R\\ln\\frac{p_2}{p_1} + \\frac{2}{3}aR\\left(\\frac{p_2 - p^0}{T_2^{5/3}} - \\frac{p_1 - p^0}{T_1^{5/3}}\\right)$.",
+    "syllabusReference": "Tema 5: Integración de la entropía de un gas real con referencia $p^0$.",
+    "isGenerated": false
+  },
+  {
+    "id": "t5_p2_q40",
+    "tema": 5,
+    "source": "TEST-T5 Parte 2 (Preg. 40)",
+    "temaTitle": "Tema 5: Gases Reales y Relaciones Generalizadas",
+    "question": "Si de un gas se conoce su ecuación térmica de estado $pv = RT + aRp/T^{2/3}$ (con $a$ una constante positiva y $R$ la constante universal de los gases) y su capacidad térmica específica $c_p(T, p^0) = k$, el coeficiente de Joule-Thomson para este gas es:",
+    "options": [
+      "$\\mu_{JT} > 0$, siempre.",
+      "$\\mu_{JT} \\lt 0$, siempre.",
+      "$\\mu_{JT} = 0$.",
+      "Ninguna de las anteriores es correcta ya que el signo de $\\mu_{JT}$ depende del intervalo de presiones en el que se trabaje."
+    ],
+    "correctIndex": 1,
+    "explanation": "Como $T\\left.\\frac{\\partial v}{\\partial T}\\right|_p - v = -\\frac{5}{3}\\frac{aR}{T^{2/3}}$ y $a > 0$, $R > 0$, $T > 0$ y $c_p > 0$ por estabilidad, se deduce que $\\mu_{JT} = -\\frac{5}{3}\\frac{aR}{c_p T^{2/3}} \\lt 0$ siempre (no presenta curva de inversión y siempre se calienta al estrangularse).",
+    "syllabusReference": "Tema 5: Signo del coeficiente de Joule-Thomson en gases reales.",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q1",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 1)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "El potencial químico de un sistema monocomponente constituido por más de una fase se define por:",
+    "options": [
+      "$\\mu_i = -\\left.\\frac{\\partial G}{\\partial N_i}\\right|_{T,p,N_{j(j\\ne i)}}$",
+      "$\\mu_i = \\left.\\frac{\\partial H}{\\partial S}\\right|_{S,p,N_{j(j\\ne i)}}$",
+      "$\\mu_i = -\\left.\\frac{\\partial A}{\\partial N_i}\\right|_{T,V,N_{j(j\\ne i)}}$",
+      "$\\mu_i = \\left.\\frac{\\partial U}{\\partial N_i}\\right|_{S,V,N_{j(j\\ne i)}}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "De las diferenciales de los cuatro potenciales en sistemas abiertos ($dU = T\\,dS - p\\,dV + \\sum \\mu_i dN_i$, $dG = -S\\,dT + V\\,dp + \\sum \\mu_i dN_i$, $dA = -S\\,dT - p\\,dV + \\sum \\mu_i dN_i$), todas las derivadas respecto a $N_i$ llevan signo positivo. Por eso sólo la opción d tiene el signo y variables correctos.",
+    "syllabusReference": "Tema 6: Sistemas abiertos, potencial químico y diferenciales de los potenciales.",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q2",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 2)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "La ecuación de Gibbs-Duhem:",
+    "options": [
+      "$S\\,dT - V\\,dp + \\sum_{i=1}^{n} N_i\\,d\\mu_i = 0$",
+      "$S\\,dT + V\\,dp + \\sum_{i=1}^{n} N_i\\,d\\mu_i = 0$",
+      "$S\\,dT - V\\,dp + \\sum_{i=1}^{n} \\mu_i\\,dN_i = 0$",
+      "$S\\,dT + V\\,dp + \\sum_{i=1}^{n} \\mu_i\\,dN_i = 0$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Diferenciando la relación de Euler $U = TS - pV + \\sum_{i=1}^n \\mu_i N_i$ y restando la relación fundamental $dU = T\\,dS - p\\,dV + \\sum_{i=1}^n \\mu_i\\,dN_i$ se obtiene la ecuación de Gibbs-Duhem: $S\\,dT - V\\,dp + \\sum_{i=1}^n N_i\\,d\\mu_i = 0$.",
+    "syllabusReference": "Tema 6: Relación de Euler y ecuación de Gibbs-Duhem.",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q3",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 3)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "De todas las situaciones con idéntica energía interna y volumen en las que se puede encontrar un sistema cerrado, la correspondiente al equilibrio termodinámico es aquella para la que:",
+    "options": [
+      "La entropía es máxima.",
+      "La energía es máxima.",
+      "La entropía es mínima.",
+      "La energía es mínima."
+    ],
+    "correctIndex": 0,
+    "explanation": "Para un sistema cerrado y aislado ($U, V, m$ constantes), el segundo principio impone $dS \\ge 0$ en cualquier evolución espontánea; por tanto el estado de equilibrio estable corresponde al máximo de entropía.",
+    "syllabusReference": "Tema 6: Principio de máxima entropía y criterios de equilibrio.",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q4",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 4)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "De todas las situaciones en las que se mantienen constantes la entropía, el volumen y la masa, la correspondiente al equilibrio termodinámico de un sistema cerrado es aquella para la que:",
+    "options": [
+      "La energía interna es mínima.",
+      "La energía interna es máxima.",
+      "La entropía es mínima.",
+      "La energía interna es constante."
+    ],
+    "correctIndex": 0,
+    "explanation": "El criterio de equilibrio equivalente al de máxima entropía es el principio de mínima energía: manteniendo constantes $(S, V, m)$, el equilibrio corresponde al mínimo de la energía interna $U$.",
+    "syllabusReference": "Tema 6: Principio de mínima energía interna y criterios de equilibrio.",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q5",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 5)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "De entre todas las situaciones en las que se puede encontrar un sistema cerrado y que tengan la misma temperatura y el mismo volumen, la correspondiente al equilibrio termodinámico es aquella para la que:",
+    "options": [
+      "El potencial de Helmholtz es máximo.",
+      "El potencial de Gibbs es máximo.",
+      "El potencial de Helmholtz es mínimo.",
+      "La entropía es mínima."
+    ],
+    "correctIndex": 2,
+    "explanation": "En un sistema cerrado a $T$ y $V$ constantes, toda evolución espontánea cumple $dA_{T,V} \\le 0$. Por tanto, el estado de equilibrio estable es aquél donde el potencial de Helmholtz $A$ es mínimo.",
+    "syllabusReference": "Tema 6: Criterios de equilibrio mediante potenciales ($A$ a $T,V$ y $G$ a $T,p$).",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q6",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 6)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "Como consecuencia de la estabilidad intrínseca de un sistema simple compresible se puede afirmar que:",
+    "options": [
+      "$c_p \\ge c_v > 0 \\quad \\text{y} \\quad \\left.\\frac{\\partial v}{\\partial p}\\right|_T \\le \\left.\\frac{\\partial v}{\\partial p}\\right|_S \\lt 0$",
+      "$c_p \\ge c_v > 0 \\quad \\text{y} \\quad \\left.\\frac{\\partial p}{\\partial v}\\right|_T \\le \\left.\\frac{\\partial p}{\\partial v}\\right|_S \\lt 0$",
+      "$c_p \\ge c_v > 0 \\quad \\text{y} \\quad \\left.\\frac{\\partial v}{\\partial p}\\right|_T \\ge \\left.\\frac{\\partial v}{\\partial p}\\right|_S > 0$",
+      "$c_p \\ge c_v > 0 \\quad \\text{y} \\quad \\left.\\frac{\\partial p}{\\partial v}\\right|_T \\ge \\left.\\frac{\\partial p}{\\partial v}\\right|_S > 0$"
+    ],
+    "correctIndex": 0,
+    "explanation": "La estabilidad térmica exige $c_v > 0$ y la mecánica $\\kappa_T > 0$ (i.e. $\\left.\\frac{\\partial v}{\\partial p}\\right|_T \\lt 0$). Como $c_p - c_v = \\frac{Tv\\alpha^2}{\\kappa_T} \\ge 0$, se cumple $c_p \\ge c_v > 0$, y como $\\frac{\\kappa_T}{\\kappa_s} = \\frac{c_p}{c_v} \\ge 1$, queda $\\kappa_T \\ge \\kappa_s > 0 \\Rightarrow \\left.\\frac{\\partial v}{\\partial p}\\right|_T \\le \\left.\\frac{\\partial v}{\\partial p}\\right|_S \\lt 0$.",
+    "syllabusReference": "Tema 6: Condiciones de estabilidad intrínseca (térmica y mecánica).",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q7",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 7)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "La ecuación de Clapeyron y la aproximación de ésta que hizo Clausius para el equilibrio líquido-vapor en las proximidades del punto triple viene dada por la expresión:",
+    "options": [
+      "$\\ln\\!\\left[\\frac{p^*(T)}{p^*(T_{PT})}\\right] = \\left.\\frac{h_{LV}}{R_V}\\right|_{T_{PT}}\\left[\\frac{1}{T_{PT}} + \\frac{1}{T}\\right]$",
+      "$\\ln\\!\\left[\\frac{p^*(T)}{p^*(T_{PT})}\\right] = \\left.\\frac{h_{LV}}{R_V}\\right|_{T_{PT}}\\left[\\frac{1}{(T_{PT})^2} - \\frac{1}{T^2}\\right]$",
+      "$\\ln\\!\\left[\\frac{p^*(T)}{p^*(T_{PT})}\\right] = \\left.\\frac{h_{LV}}{R_V}\\right|_{T_{PT}}\\left[\\frac{1}{T_{PT}} - \\frac{1}{T}\\right]$",
+      "$\\ln\\!\\left[\\frac{p^*(T)}{p^*(T_{PT})}\\right] = -\\left.\\frac{h_{LV}}{R_V}\\right|_{T_{PT}}\\left[\\frac{1}{T_{PT}} - \\frac{1}{T}\\right]$"
+    ],
+    "correctIndex": 2,
+    "explanation": "En Clausius-Clapeyron ($v_V \\gg v_L$, vapor como gas ideal $v_V = R_V T / p^*$): $\\frac{dp^*}{p^*} = \\frac{h_{LV}}{R_V}\\frac{dT}{T^2}$. Integrando de $T_{PT}$ a $T$ (con $\\int \\frac{dT}{T^2} = -\\frac{1}{T}$): $\\ln\\frac{p^*(T)}{p^*(T_{PT})} = \\left.\\frac{h_{LV}}{R_V}\\right|_{T_{PT}}\\left[\\frac{1}{T_{PT}} - \\frac{1}{T}\\right]$. Al subir $T > T_{PT}$, $p^*(T) > p^*(T_{PT})$, por lo que el signo es positivo. (Corrección respecto al resaltado erróneo d del PDF.)",
+    "syllabusReference": "Tema 6: Ecuación de Clapeyron y aproximación de Clausius-Clapeyron.",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q8",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 8)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "¿Qué ocurre con la $T_{\\text{fusión}}$ al aumentar la presión sobre el hielo (agua sólida)? Supongamos que las variaciones de $h_{sl}$ y $v_{sl}$ en el entorno del punto triple son pequeñas.",
+    "options": [
+      "Aumenta al aumentar la presión sobre el hielo.",
+      "Aumenta a presión constante sobre el hielo.",
+      "Disminuye al aumentar la presión sobre el hielo.",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 2,
+    "explanation": "El agua se contrae al fundir ($v_L \\lt v_S \\Rightarrow v_{sl} = v_L - v_S \\lt 0$). Por la ecuación de Clapeyron, $\\left.\\frac{dp}{dT}\\right|_{SL} = \\frac{h_{SL}}{T(v_L - v_S)} \\lt 0$: la línea de fusión tiene pendiente negativa en el diagrama $(p, T)$, luego aumentar $p$ disminuye $T_{\\text{fusión}}$.",
+    "syllabusReference": "Tema 6: Pendiente de la curva de fusión del agua (anomalía del hielo).",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q9",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 9)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "La ecuación de Clapeyron para el cambio de fase líquido-vapor en el caso general de modelo de estados correspondientes viene expresada por la forma:",
+    "options": [
+      "$\\left.\\frac{dp_R}{p_R}\\right|_{\\text{sat}} = \\frac{h_{fg}}{RT_c(Z_g - Z_f)}\\frac{dT_R}{T_R^2}$",
+      "$\\left.\\frac{dp_R}{p_R}\\right|_{\\text{sat}} = \\frac{h_{fg}}{(Z_g - Z_f)}\\frac{dT_R}{T_R^2}$",
+      "$\\left.\\frac{dp_R}{p_R}\\right|_{\\text{sat}} = \\frac{h_{fg}}{RT_c(Z_g - Z_f)}\\frac{dT_R}{T_R}$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 0,
+    "explanation": "Sustituyendo $v_g - v_f = (Z_g - Z_f)\\frac{RT}{p}$ en la ecuación de Clapeyron $\\left.\\frac{dp}{dT}\\right|_{\\text{sat}} = \\frac{h_{fg}}{T(v_g - v_f)}$ y adimensionalizando con $p = p_c p_R$ y $T = T_c T_R$ se obtiene $\\left.\\frac{dp_R}{p_R}\\right|_{\\text{sat}} = \\frac{h_{fg}}{RT_c(Z_g - Z_f)}\\frac{dT_R}{T_R^2}$.",
+    "syllabusReference": "Tema 6: Ecuación de Clapeyron en variables reducidas (estados correspondientes).",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q10",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 10)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "La entalpía de vaporización $h_{fg}$, en el caso general de modelo de estados correspondientes, puede ser estimada en la forma:",
+    "options": [
+      "$h_{fg} = kRT_c(Z_g - Z_f)$ con $k \\approx 6$",
+      "$h_{fg} = kR(Z_g - Z_f)$ con $k \\approx 2$",
+      "$h_{fg} = kRT_c Z_f$ con $k \\approx 6$",
+      "Ninguna de las anteriores es correcta."
+    ],
+    "correctIndex": 0,
+    "explanation": "En el modelo de estados correspondientes, la pendiente adimensional $\\frac{d\\ln p_R}{d(1/T_R)} = -\\frac{h_{fg}}{RT_c(Z_g - Z_f)} \\approx -k$ resulta aproximadamente constante ($k \\approx 6$), lo que permite estimar $h_{fg} \\approx kRT_c(Z_g - Z_f)$.",
+    "syllabusReference": "Tema 6: Estimación de $h_{fg}$ por el principio de estados correspondientes.",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q11",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 11)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "Un objeto se encuentra colocado sobre una superficie de hielo. La temperatura de esta superficie es $T_h$, ligeramente inferior a la del punto triple del agua, $T_{PT}$. La presión del objeto sobre la superficie helada es $p_{\\text{obj}} = p_\\infty + m_{\\text{obj}} g / A$, siendo $A$ la superficie proyectada del objeto sobre el hielo. Si se conocen las propiedades del agua en el punto triple $(T_{PT}, p_{PT}, v_L, v_S, h_{SL})$, la temperatura $T$ de saturación correspondiente a esta presión del objeto viene dada por la expresión:",
+    "options": [
+      "$T_{PT}\\exp\\!\\left[\\frac{(p_{\\text{obj}} - p_{PT})(v_L - v_S)}{h_{SL}}\\right]$",
+      "$T_{PT}\\left[\\frac{(p_{\\text{obj}} - p_{PT})(v_L - v_S)}{h_{SL}}\\right]$",
+      "$T_{PT}\\exp\\!\\left[\\frac{h_{SL}(p_{\\text{obj}} - p_{PT})}{(v_L - v_S)}\\right]$",
+      "$T_{PT}\\exp\\!\\left[\\frac{(p_{\\text{obj}} - p_{PT})}{h_{SL}(v_L - v_S)}\\right]$"
+    ],
+    "correctIndex": 0,
+    "explanation": "Integrando la ecuación de Clapeyron para el cambio sólido-líquido $\\frac{dp}{dT} = \\frac{h_{SL}}{T(v_L - v_S)}$ con $h_{SL}$ y $(v_L - v_S)$ constantes desde $(T_{PT}, p_{PT})$ hasta $(T, p_{\\text{obj}})$ se obtiene $p_{\\text{obj}} - p_{PT} = \\frac{h_{SL}}{v_L - v_S}\\ln\\frac{T}{T_{PT}}$, de donde $T = T_{PT}\\exp\\!\\left[\\frac{(p_{\\text{obj}} - p_{PT})(v_L - v_S)}{h_{SL}}\\right]$.",
+    "syllabusReference": "Tema 6: Integración de Clapeyron para el equilibrio sólido-líquido.",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q12",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 12)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "Un objeto se encuentra colocado sobre una superficie de hielo a temperatura $T_h$ ligeramente inferior a la del punto triple del agua, $T_{PT}$, ejerciendo una presión $p_{\\text{obj}} = p_\\infty + m_{\\text{obj}} g / A$. Sea $T$ la temperatura de saturación sólido-líquido correspondiente a $p_{\\text{obj}}$. El hielo en el que se apoya el objeto fundirá:",
+    "options": [
+      "Siempre.",
+      "Sólo si $T \\lt T_h \\lt T_{PT}$.",
+      "Sólo si $T_h \\lt T \\lt T_{PT}$.",
+      "No fundirá nunca."
+    ],
+    "correctIndex": 1,
+    "explanation": "Como en el agua $v_L - v_S \\lt 0$, aumentar la presión reduce la temperatura de fusión por debajo de $T_{PT}$ ($T \\lt T_{PT}$). El hielo a temperatura $T_h$ se encontrará en la región líquida del diagrama $(p, T)$ —y por tanto fundirá— sólo si $T_h$ queda por encima de la nueva temperatura de fusión: $T \\lt T_h \\lt T_{PT}$.",
+    "syllabusReference": "Tema 6: Regulación del hielo (fusión por aumento de presión en el diagrama $p$-$T$).",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q13",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 13)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "De la ecuación de Clapeyron se deduce que en el entorno del punto triple:",
+    "options": [
+      "$\\left.\\frac{dp}{dT}\\right|_{s,v} \\lt \\left.\\frac{dp}{dT}\\right|_{l,v}$",
+      "$\\left.\\frac{dp}{dT}\\right|_{s,v} \\lt 0$",
+      "$\\left.\\frac{dp}{dT}\\right|_{s,v} > \\left.\\frac{dp}{dT}\\right|_{l,v}$",
+      "Ninguna de las anteriores."
+    ],
+    "correctIndex": 2,
+    "explanation": "En el punto triple se cumple $h_{sv} = h_{sl} + h_{lv} > h_{lv}$ (todos positivos) y $v_v - v_s \\approx v_v \\approx v_v - v_l$. Por la ecuación de Clapeyron $\\left.\\frac{dp}{dT}\\right| = \\frac{h_{12}}{T(v_2 - v_1)}$, la curva de sublimación $(s,v)$ tiene mayor pendiente que la de vaporización $(l,v)$: $\\left.\\frac{dp}{dT}\\right|_{s,v} > \\left.\\frac{dp}{dT}\\right|_{l,v}$.",
+    "syllabusReference": "Tema 6: Pendientes de las curvas de coexistencia en el punto triple.",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q14",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 14)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "Se tiene $1\\ \\text{kg}$ de una sustancia en un sistema bifásico con calidad de vapor $0{,}8$. El volumen específico del líquido saturado es $0{,}001\\ \\text{m}^3/\\text{kg}$ y el de vapor saturado $50\\ \\text{m}^3/\\text{kg}$. El volumen total que ocupa el sistema es:",
+    "options": [
+      "$50\\ \\text{m}^3$",
+      "$20\\ \\text{m}^3$",
+      "$60\\ \\text{m}^3$",
+      "$40\\ \\text{m}^3$"
+    ],
+    "correctIndex": 3,
+    "explanation": "En la zona bifásica líquido-vapor, $v = (1 - x)v_f + xv_g = 0{,}2(0{,}001) + 0{,}8(50) = 40{,}0002\\ \\text{m}^3/\\text{kg}$. Como $m = 1\\ \\text{kg}$, el volumen total es $V = mv \\approx 40\\ \\text{m}^3$.",
+    "syllabusReference": "Tema 6: Título (calidad de vapor) y propiedades en la zona de vapor húmedo.",
+    "isGenerated": false
+  },
+  {
+    "id": "t6_official_q15",
+    "tema": 6,
+    "source": "TEST-T6 (Preg. 15)",
+    "temaTitle": "Tema 6: Equilibrio y Transiciones de Fase",
+    "question": "La entropía en la zona de vapor húmedo la podemos calcular como:",
+    "options": [
+      "$h = h_g + (1 - x)h_{fg}$",
+      "$s = x \\cdot s_g - (1 - x)s_{fg}$",
+      "$h = h_f - x \\cdot h_{fg}$",
+      "$s = s_g - (1 - x)s_{fg}$"
+    ],
+    "correctIndex": 3,
+    "explanation": "Partiendo de $s = (1 - x)s_f + xs_g$ y sustituyendo $s_f = s_g - s_{fg}$ (con $s_{fg} = s_g - s_f$) se obtiene $s = s_g - (1 - x)s_{fg}$ (equivalentemente $s = s_f + xs_{fg}$).",
+    "syllabusReference": "Tema 6: Propiedades termodinámicas en la campana de vapor húmedo.",
+    "isGenerated": false
   }
 ]
