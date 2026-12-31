@@ -13,6 +13,8 @@ window.Mode1Test = {
   userAnswers: {}, // { [index]: selectedOptionIndex }
   selectedTemas: new Set([1, 2, 3, 4, 5, 6]),
   excludeGenerated: false,
+  questionLimit: null, // null = todas, entero > 0 = límite equitativo por tema
+  lastPoolSize: 0,
 
   async init() {
     try {
@@ -100,22 +102,95 @@ window.Mode1Test = {
         this.filterAndReset();
       };
     }
+
+    const countSelect = document.getElementById('test-count-select');
+    const customInput = document.getElementById('test-count-custom');
+    if (countSelect) {
+      countSelect.onchange = () => {
+        const val = countSelect.value;
+        if (val === 'all') {
+          if (customInput) customInput.classList.add('hidden');
+          this.questionLimit = null;
+          this.filterAndReset();
+        } else if (val === 'custom') {
+          if (customInput) {
+            customInput.classList.remove('hidden');
+            customInput.focus();
+            const parsed = parseInt(customInput.value, 10);
+            this.questionLimit = !isNaN(parsed) && parsed >= 1 ? parsed : 1;
+            customInput.value = this.questionLimit;
+          } else {
+            this.questionLimit = 12;
+          }
+          this.filterAndReset();
+        } else {
+          if (customInput) customInput.classList.add('hidden');
+          this.questionLimit = parseInt(val, 10);
+          this.filterAndReset();
+        }
+      };
+    }
+    if (customInput) {
+      const handleCustom = () => {
+        if (countSelect && countSelect.value !== 'custom') return;
+        const parsed = parseInt(customInput.value, 10);
+        if (!isNaN(parsed) && parsed >= 1) {
+          this.questionLimit = parsed;
+          this.filterAndReset();
+        }
+      };
+      customInput.oninput = handleCustom;
+      customInput.onchange = handleCustom;
+    }
+  },
+
+  shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  },
+
+  selectEquitableQuestions(pool, limit) {
+    const buckets = new Map();
+    pool.forEach((q) => {
+      if (!buckets.has(q.tema)) buckets.set(q.tema, []);
+      buckets.get(q.tema).push(q);
+    });
+
+    buckets.forEach((list) => this.shuffleArray(list));
+    const temaOrder = this.shuffleArray(Array.from(buckets.keys()));
+
+    const picked = [];
+    while (picked.length < limit) {
+      let addedInPass = false;
+      for (const tema of temaOrder) {
+        if (picked.length >= limit) break;
+        const bucket = buckets.get(tema);
+        if (bucket && bucket.length > 0) {
+          picked.push(bucket.pop());
+          addedInPass = true;
+        }
+      }
+      if (!addedInPass) break;
+    }
+
+    return this.shuffleArray(picked);
   },
 
   filterAndReset(shuffle = false) {
-    this.filteredQuestions = this.questions.filter((q) => {
+    const pool = this.questions.filter((q) => {
       if (!this.selectedTemas.has(q.tema)) return false;
       if (this.excludeGenerated && q.isGenerated) return false;
       return true;
     });
-    if (shuffle) {
-      for (let i = this.filteredQuestions.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [this.filteredQuestions[i], this.filteredQuestions[j]] = [
-          this.filteredQuestions[j],
-          this.filteredQuestions[i]
-        ];
-      }
+    this.lastPoolSize = pool.length;
+
+    if (this.questionLimit !== null && this.questionLimit > 0 && pool.length > 0) {
+      this.filteredQuestions = this.selectEquitableQuestions(pool, this.questionLimit);
+    } else {
+      this.filteredQuestions = shuffle ? this.shuffleArray([...pool]) : pool;
     }
     this.currentIndex = 0;
     this.score = 0;
@@ -139,6 +214,24 @@ window.Mode1Test = {
     if (barEl) {
       const pct = total > 0 ? ((this.currentIndex + 1) / total) * 100 : 0;
       barEl.style.width = pct + '%';
+    }
+    const distEl = document.getElementById('test-distribution-text');
+    if (distEl) {
+      if (this.questionLimit !== null && total > 0) {
+        const counts = new Map();
+        this.filteredQuestions.forEach((q) => {
+          counts.set(q.tema, (counts.get(q.tema) || 0) + 1);
+        });
+        const parts = Array.from(counts.keys())
+          .sort((a, b) => a - b)
+          .map((t) => `T${t}: ${counts.get(t)}`);
+        const maxNote = this.questionLimit > this.lastPoolSize ? ' · máx. disponibles' : '';
+        distEl.textContent = `⚖️ Reparto equitativo (${total} preg.${maxNote}): ${parts.join(' · ')}`;
+        distEl.classList.remove('hidden');
+      } else {
+        distEl.textContent = '';
+        distEl.classList.add('hidden');
+      }
     }
   },
 
